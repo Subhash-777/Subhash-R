@@ -104,10 +104,10 @@ export const SYSTEM_SUMMARY_LINES = [
 ];
 
 export const NOTIFICATIONS = [
-  'New project deployed: RGB-Thermal-Pedestrian-Detection ⭐',
+  'New project deployed: MedSentry Mobile Healthcare App ⭐',
+  'LUXUDIES jewellery e-commerce storefront live 💎',
+  'Skylark BI Agent: Gemini tool-calling analytics live 🤖',
   'Research paper indexed on IEEE Xplore ✅',
-  'GitHub star received on RGB-Thermal (+23) 🌟',
   'New IEEE member since Jan 2025 📋',
-  'Hackathon submission: Focus_Flow_AI — HackTide 🚀',
   'Best Research Paper Award — IConSCEPT 2024 🏆',
 ];

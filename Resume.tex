@@ -82,7 +82,7 @@
 
 % ── ONE-LINE TITLE ──────────────────────────────────────────────────
 \begin{center}
-  \small\textit{Full Stack Developer \ $\cdot$ \ Backend Systems \ $\cdot$ \ AI Integration \ $\cdot$ \ Published IEEE Researcher}
+  \small\textit{Full Stack Developer \ $\cdot$ \ Mobile Systems \ $\cdot$ \ AI Agents \ $\cdot$ \ Published IEEE Researcher}
 \end{center}
 \vspace{-10pt}
 
@@ -101,13 +101,13 @@
 \section{Technical Skills}
 \resumeSubHeadingListStart
   \item\small{
-    \textbf{Languages:} Python, JavaScript, TypeScript, Java, SQL, C++ \\
-    \textbf{Frontend:} React.js, Next.js, React Native, Vite, Tailwind CSS, Responsive UI Design \\
-    \textbf{Backend:} Node.js, Express.js, FastAPI, REST APIs, WebSockets, JWT Authentication, OAuth 2.0 \\
-    \textbf{Databases:} PostgreSQL, MongoDB, MySQL, Redis \\
-    \textbf{DevOps \& Cloud:} Docker, Git, GitHub Actions, CI/CD, AWS (S3, EC2), Linux \\
-    \textbf{Data \& Streaming:} Apache Kafka, Apache Spark, Hadoop, HDFS, Real-Time Analytics \\
-    \textbf{AI \& LLM:} Ollama, LangChain, OpenAI API, OCR, Prompt Engineering
+    \textbf{Languages:} TypeScript, JavaScript, Python, SQL, C \\
+    \textbf{Frontend:} Next.js 16/14 (App Router), React, React Native (Expo), Vite, Tailwind CSS (v4), Zustand, Framer Motion \\
+    \textbf{Backend:} Node.js, Express.js, FastAPI, REST APIs, WebSockets (Socket.IO), GraphQL, Edge Functions, JWT Authentication \\
+    \textbf{Databases \& Storage:} PostgreSQL (Supabase), MySQL, MongoDB, Supabase Storage, pg\_trgm \\
+    \textbf{DevOps, Cloud \& Tools:} Docker, Docker Compose, Git, GitHub Actions (CI/CD, Cron), Nginx, Linux (Debian/Ubuntu), Vercel, MLflow, DVC \\
+    \textbf{AI, ML \& Perception:} PyTorch, Gemini API (Function/Tool-Calling, Multimodal), ML Kit OCR, scikit-learn, OpenCV, RoBERTa, WavLM, Librosa \\
+    \textbf{Testing \& Quality:} pytest, ESLint, Zod, WCAG Accessibility Auditing
   }
 \resumeSubHeadingListEnd
 
@@ -116,31 +116,30 @@
 \resumeSubHeadingListStart
 
   \resumeProjectHeading
-    {\textbf{Focus Flow AI: Productivity Intelligence Platform} \\
-     \small\textit{Next.js, TypeScript, FastAPI, Ollama (LLaMA 3), Firebase, Docker, OAuth 2.0}
-     \href{https://github.com/Subhash-777}{\, \small[\faGithub]}}{Dec 2025 -- Jan 2026}
+    {\textbf{MedSentry: AI-Assisted Medication \& Antibiotic-Stewardship App} \\
+     \small\textit{React Native (Expo), TypeScript, Supabase (PostgreSQL, Edge Functions), Gemini API, ML Kit, GitHub Actions}
+     \href{https://github.com/Subhash-777/MedSentry}{\, \small[\faGithub]}}{Jul 2026 -- Oct 2026}
   \resumeItemListStart
-    \resumeItem{Architected a full-stack AI productivity platform integrating Google Calendar and Gmail APIs via OAuth 2.0; built a FastAPI backend delivering LLM-driven cognitive load inference via Ollama (LLaMA 3) at sub-300ms API response latency.}
-    \resumeItem{Engineered a Dockerized multi-service stack (Next.js frontend, FastAPI server, LLM inference); implemented Firebase real-time sync for session and concurrent multi-user workflow management across the platform.}
+    \resumeItem{Architected a mobile healthcare platform (21 screens) on Supabase PostgreSQL: 19 migrations, 20 tables and 52 Row-Level Security policy statements isolating caregiver/family data; Edge Functions power the AI router and admin API.}
+    \resumeItem{Built a hybrid prescription-OCR pipeline (on-device ML Kit + Gemini vision fallback) with \texttt{pg\_trgm} fuzzy drug matching; gated by GitHub Actions CI, a 44-case clinical-safety evaluation suite and 12 test/verification scripts.}
   \resumeItemListEnd
 
   \resumeProjectHeading
-    {\textbf{Smart-City Real-Time Traffic Intelligence System} \\
-     \small\textit{Apache Kafka, Spark Streaming, Hadoop, HDFS, MongoDB, Python, scikit-learn}
-     \href{https://github.com/Subhash-777}{\, \small[\faGithub]}}{2025}
+    {\textbf{LUXUDIES: Luxury Jewellery E-Commerce Platform} \\
+     \small\textit{Next.js 16, TypeScript, Tailwind CSS v4, Supabase (PostgreSQL, Auth, Storage), Paytm, Zustand, Framer Motion}
+     \href{https://github.com/Subhash-777/luxudies}{\, \small[\faGithub]}}{Jun 2026 -- Oct 2026}
   \resumeItemListStart
-    \resumeItem{Architected a distributed streaming pipeline ingesting 10,000+ IoT events/sec via Apache Kafka with Spark Streaming jobs for real-time congestion classification, reducing event-to-alert latency by 40\% over batch baselines across a 5-tier severity model.}
-    \resumeItem{Designed an HDFS-backed data lake with MongoDB operational storage; trained ML classifiers achieving 89\% congestion prediction accuracy; exposed insights via a REST API layer serving live monitoring dashboards.}
+    \resumeItem{Built a full-stack storefront on Next.js 16 (App Router) and Supabase: catalogue, cart/wishlist (Zustand), checkout, order tracking and an admin panel (products, orders, customers, banners) over 15 tables with 37 RLS policies.}
+    \resumeItem{Implemented email/password, phone-OTP and Google OAuth sign-in and a Paytm payment flow through server-side initiate/callback API routes; delivered a mobile-first, Framer Motion UI.}
   \resumeItemListEnd
 
   \resumeProjectHeading
-    {\textbf{E-Commerce Legal Metrology Compliance Platform} \\
-     \small\textit{React (Vite), TypeScript, Node.js, Express.js, MySQL, Docker, Tesseract OCR}
-     \href{https://github.com/Subhash-777}{\, \small[\faGithub]}}{Aug -- Sep 2024}
+    {\textbf{Skylark BI Agent: LLM Tool-Calling Analytics over monday.com} \\
+     \small\textit{Next.js 14, TypeScript, Gemini 2.5 Flash, Supabase PostgreSQL, monday.com GraphQL API, Recharts, Vercel Cron}
+     \href{https://github.com/Subhash-777/skylark-bi-agent}{\, \small[\faGithub]}}{Aug 2026}
   \resumeItemListStart
-    \resumeItem{Developed a production-grade full-stack compliance system with a React/TypeScript SPA and Node.js/Express REST API; integrated Tesseract OCR achieving 94\% field-accuracy, validating 500+ product listings against 15+ legal metrology regulations.}
-    \vspace{-4mm}
-    \resumeItem{Implemented RBAC, PDF report export, and a normalized MySQL schema; containerized the full stack with Docker, enabling reproducible deployment and streamlined development-to-staging CI workflows.}
+    \resumeItem{Built an LLM tool-calling BI agent (Gemini 2.5 Flash, 4 tools) that answers founder-level questions by generating parameterized SQL over a Postgres mirror instead of prompt-stuffing raw data; results render as interactive Recharts charts.}
+    \resumeItem{Engineered a monday.com GraphQL$\to$Supabase sync on a 30-minute Vercel Cron with data-quality handling (phantom header rows, typo normalisation, multi-select tokenisation), per-column coverage tracking and a PDF/Markdown executive digest.}
   \resumeItemListEnd
 
 \resumeSubHeadingListEnd
@@ -171,19 +170,19 @@
   \resumeProjectHeading
     {\textbf{Best Research Paper Award} $|$ \emph{IConSCEPT 2024, IEEE International Conference, NIT-PY, India}}{2024}
     \resumeItemListStart
-      \resumeItem{Recognized for original cryptographic research among 200+ submitted papers across IEEE signal processing tracks.}
+      \resumeItem{Awarded for original cryptographic research on QR code encryption using LU decomposition and PCA.}
     \resumeItemListEnd
 
   \resumeProjectHeading
     {\textbf{2nd Place — Coders of the Black Pearl} $|$ \emph{Neuroinx Club (Karur Vysya Bank), Amrita Vishwa Vidyapeetham}}{2024}
     \resumeItemListStart
-      \resumeItem{Secured 2nd place among 80+ participants demonstrating algorithmic problem-solving under competitive time constraints.}
+      \resumeItem{Secured 2nd place in a university-wide algorithmic coding and competitive problem-solving contest.}
     \resumeItemListEnd
 
   \resumeProjectHeading
-    {\textbf{Top 4 Finalist — Shaastra Robosoccer} $|$ \emph{Shaastra 2025, IIT Madras}}{Jan 2025}
+    {\textbf{Finalist — Shaastra Robosoccer} $|$ \emph{Shaastra 2025, IIT Madras}}{Jan 2025}
     \resumeItemListStart
-      \resumeItem{Placed among the top 4 of 100+ national university teams; built autonomous navigation and real-time object-tracking systems.}
+      \resumeItem{Placed among the finalist teams at IIT Madras Shaastra, engineering autonomous navigation and real-time tracking.}
     \resumeItemListEnd
 
 \resumeSubHeadingListEnd

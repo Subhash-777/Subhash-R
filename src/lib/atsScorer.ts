@@ -1,95 +1,75 @@
 // src/lib/atsScorer.ts
+// ATS keyword lists and scoring algorithm aligned to v3 repo-verified strategy
 import { ProjectBankEntry } from '@/data/projectBank';
 
-// ATS keyword lists per role category
-// Reference: ProjectBank_ATS_Strategy.md Part C
 const ROLE_KEYWORDS: Record<string, string[]> = {
   'Full Stack Developer': [
-    'REST API', 'Node.js', 'React.js', 'Next.js', 'TypeScript', 'Docker',
-    'PostgreSQL', 'MongoDB', 'FastAPI', 'OAuth 2.0', 'full-stack',
-    'microservices', 'CI/CD', 'WebSockets', 'JWT', 'Express.js', 'Vite',
-    'Tailwind CSS', 'Firebase', 'Redis', 'RBAC', 'containerization',
-    'REST API deployment', 'SPA', 'real-time sync', 'multi-service architecture',
+    'Next.js', 'TypeScript', 'React Native', 'Expo', 'Supabase', 'PostgreSQL',
+    'Row-Level Security', 'Edge Functions', 'Tailwind CSS', 'REST API', 'GraphQL',
+    'Gemini', 'full-stack', 'Zustand', 'GitHub Actions', 'Node.js', 'Express.js',
+    'FastAPI', 'OAuth', 'JWT', 'payment gateway', 'CI/CD', 'Docker Compose',
   ],
   'Full Stack (Current Live)': [
-    'REST API', 'Node.js', 'React.js', 'Next.js', 'TypeScript', 'Docker',
-    'PostgreSQL', 'MongoDB', 'FastAPI', 'OAuth 2.0', 'full-stack',
-    'microservices', 'CI/CD', 'WebSockets', 'JWT', 'Express.js', 'Vite',
-    'Tailwind CSS', 'Firebase', 'Redis', 'RBAC', 'containerization',
+    'Next.js', 'TypeScript', 'React Native', 'Expo', 'Supabase', 'PostgreSQL',
+    'Row-Level Security', 'Edge Functions', 'Tailwind CSS', 'REST API', 'GraphQL',
+    'Gemini', 'full-stack', 'Zustand', 'GitHub Actions', 'OAuth', 'JWT',
+    'payment gateway', 'LLM tool calling', 'OCR',
   ],
   'Backend Engineer': [
-    'Node.js', 'Express.js', 'REST API', 'WebSockets', 'Redis', 'MongoDB',
-    'Docker', 'JWT', 'RBAC', 'high-concurrency', 'async processing',
-    'Apache Kafka', 'distributed systems', 'PostgreSQL', 'MySQL', 'FastAPI',
-    'event-driven architecture', 'streaming pipeline', 'backend systems',
-    'job queuing', 'aggregation pipeline', 'real-time',
+    'Node.js', 'Express.js', 'PostgreSQL', 'Supabase', 'MySQL', 'MongoDB',
+    'Connection Pooling', 'Socket.IO', 'WebSockets', 'JWT', 'REST API',
+    'Docker Compose', 'Nginx', 'GraphQL', 'FastAPI', 'Apache Kafka',
+    'Spark Structured Streaming', 'ETL / sync pipeline', 'Edge Functions',
   ],
   'Frontend Engineer': [
-    'Next.js', 'React.js', 'Vite', 'TypeScript', 'SSR', 'SSG',
-    'code splitting', 'lazy loading', 'component architecture', 'state management',
-    'responsive design', 'mobile-first', 'Tailwind CSS', 'accessibility',
-    'interactive UI', '3D visualization', 'SPA', 'full-stack',
+    'Next.js', 'React', 'TypeScript', 'Vite', 'SSR Pre-rendering', 'Tailwind CSS',
+    'Zustand', 'Framer Motion', 'Zod', 'GitHub Actions', 'WCAG Accessibility',
+    'React Native', 'full-stack', 'e-commerce',
   ],
   'Data Engineer': [
-    'Apache Kafka', 'Apache Spark', 'Hadoop', 'HDFS', 'stream processing',
-    'ETL pipeline', 'data lake', 'distributed systems', 'MongoDB', 'Python',
-    'scikit-learn', 'REST API', 'real-time analytics', 'event-driven architecture',
-    'time-series', 'IoT', 'Node.js', 'batch processing',
+    'Apache Kafka', 'Apache Spark', 'Structured Streaming', 'Spark MLlib',
+    'MongoDB', 'PostgreSQL', 'Supabase', 'GraphQL', 'ETL / sync pipeline',
+    'cron', 'Web Scraping', 'Playwright', 'Python', 'Streamlit',
   ],
   'AI/ML Engineer': [
-    'NLP', 'BERT', 'Transformers', 'PyTorch', 'multimodal learning',
-    'emotion recognition', 'deep learning', 'sequence modeling', 'F1 score',
-    'FastAPI', 'REST API', 'real-time inference', 'dialogue systems',
-    'speech processing', 'MFCC', 'BiLSTM', 'sentiment analysis',
-    'Apache Kafka', 'ML classifier', 'scikit-learn',
+    'PyTorch', 'Gemini', 'LLM tool calling', 'function calling', 'text-to-sql',
+    'ML Kit', 'OCR', 'scikit-learn', 'RoBERTa', 'WavLM', 'EfficientNet',
+    'Multimodal Fusion', 'MELD', 'MLflow', 'DVC', 'faster-whisper',
   ],
   'NLP / LLM Engineer': [
-    'NLP', 'BERT', 'Transformers', 'PyTorch', 'LLM integration', 'Ollama',
-    'natural language processing', 'sentiment analysis', 'dialogue systems',
-    'emotion recognition', 'conversational AI', 'sequence modeling',
-    'multimodal learning', 'late fusion', 'MELD', 'speech processing',
-    'FastAPI', 'real-time inference', 'microservice',
+    'Gemini', 'LLM tool calling', 'function calling', 'text-to-sql', 'NLP',
+    'RoBERTa', 'WavLM', 'MELD', 'FastAPI', 'WebSockets', 'faster-whisper',
+    'Librosa', 'Speech Emotion Recognition', 'PyTorch', 'MLflow',
   ],
   'Computer Vision Engineer': [
-    'computer vision', 'object detection', 'multispectral', 'feature fusion',
-    'PyTorch', 'Swin Transformer', 'ResNet', 'FPN', 'pedestrian detection',
-    'deep learning', 'mAP', 'hyperspectral imaging', 'feature extraction',
-    'synthetic augmentation', 'image classification', 'transfer learning',
-    'CNN', 'data augmentation', 'CAM', 'model interpretability',
+    'Computer Vision', 'PyTorch', 'Multispectral Fusion', 'Swin Transformer',
+    'ResNet50', 'FPN', 'KAIST Benchmark', 'LAMR', 'Hyperspectral Imaging',
+    'LiteNet', 'Spectral Attention', 'Grad-CAM', 'EfficientNet', 'scikit-learn',
   ],
   'Robotics / Autonomous Systems': [
-    'robot localization', 'ROS', 'sensor fusion', 'memory networks', 'PyTorch',
-    'LiDAR', 'IMU', 'neural networks', 'autonomous systems', 'state estimation',
-    'RNN', 'anomaly detection', 'fault detection', 'time-series analysis',
-    'predictive maintenance', 'computer vision', 'object detection', 'deep learning',
+    'robot localization', 'ROS 2', 'sensor fusion', 'memory networks',
+    'PyTorch', 'LiDAR', 'IMU', 'state estimation', 'robotics',
+    'anomaly detection', 'fault detection', 'LSTM',
   ],
   'Research Internship': [
-    'PyTorch', 'deep learning', 'computer vision', 'NLP', 'BERT',
-    'Transformers', 'multimodal learning', 'feature fusion', 'object detection',
-    'time-series prediction', 'LSTM', 'remote sensing', 'geospatial',
-    'F1 score', 'mAP', 'ablation', 'sequence modeling',
+    'PyTorch', 'Lyapunov Stability', 'Adversarial Robustness', 'PreAct-ResNet',
+    'pytest', 'Multispectral Fusion', 'Swin Transformer', 'KAIST Benchmark',
+    'LAMR', 'Multimodal Fusion', 'RoBERTa', 'WavLM', 'MELD',
   ],
   'Mobile / Cross-Platform': [
-    'React Native', 'React.js', 'Next.js', 'TypeScript', 'Node.js',
-    'Express.js', 'REST API', 'cross-platform', 'mobile development',
-    'accessibility', 'WCAG', 'JavaScript', 'full-stack', 'Docker',
-    'Firebase', 'OAuth 2.0',
-  ],
-  'IoT / EV / Mobility Tech': [
-    'Apache Kafka', 'IoT', 'Node.js', 'MongoDB', 'REST API', 'time-series',
-    'ML', 'real-time telemetry', 'fleet management', 'Python', 'scikit-learn',
-    'distributed systems', 'streaming pipeline', 'data lake', 'HDFS',
-    'Spark Streaming', 'event-driven architecture',
+    'React Native', 'Expo', 'TypeScript', 'Supabase', 'PostgreSQL',
+    'Row-Level Security', 'Edge Functions', 'ML Kit', 'OCR', 'Gemini',
+    'GitHub Actions', 'mobile development', 'full-stack', 'accessibility', 'WCAG',
   ],
   'SaaS / Product Startup': [
-    'Next.js', 'TypeScript', 'FastAPI', 'Docker', 'OAuth 2.0', 'REST API',
-    'Firebase', 'full-stack', 'Node.js', 'Express.js', 'Redis', 'MongoDB',
-    'JWT', 'RBAC', 'WebSockets', 'CI/CD', 'containerization', 'SPA',
+    'Next.js', 'App Router', 'TypeScript', 'Tailwind CSS', 'Supabase',
+    'PostgreSQL', 'Row-Level Security', 'Paytm', 'Zustand', 'admin dashboard',
+    'e-commerce', 'React Native', 'Expo', 'Gemini', 'full-stack',
   ],
   'General / Cold Apply': [
-    'REST API', 'Node.js', 'React.js', 'Next.js', 'TypeScript', 'Docker',
-    'MongoDB', 'FastAPI', 'full-stack', 'CI/CD', 'Python', 'deep learning',
-    'PyTorch', 'distributed systems', 'backend systems',
+    'Next.js', 'TypeScript', 'React Native', 'Supabase', 'PostgreSQL',
+    'Edge Functions', 'REST API', 'PyTorch', 'Gemini', 'Docker Compose',
+    'full-stack', 'GitHub Actions', 'Node.js',
   ],
 };
 
@@ -114,8 +94,8 @@ export function calculateATSScore(
   const score = Math.round((matched.length / keywords.length) * 100);
 
   const label =
-    score >= 90 ? 'Excellent Match' :
-    score >= 75 ? 'Good Match' :
+    score >= 85 ? 'Excellent Match' :
+    score >= 70 ? 'Good Match' :
     'Consider Swapping';
 
   return { score, matched, missing, label };

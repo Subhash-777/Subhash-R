@@ -105,13 +105,13 @@ export const RESUME_TEMPLATE = `%-------------------------
 \\section{Technical Skills}
 \\resumeSubHeadingListStart
   \\item\\small{
-    \\textbf{Languages:} Python, JavaScript, TypeScript, Java, SQL, C++ \\\\
-    \\textbf{Frontend:} React.js, Next.js, React Native, Vite, Tailwind CSS, Responsive UI Design \\\\
-    \\textbf{Backend:} Node.js, Express.js, FastAPI, REST APIs, WebSockets, JWT Authentication, OAuth 2.0 \\\\
-    \\textbf{Databases:} PostgreSQL, MongoDB, MySQL, Redis \\\\
-    \\textbf{DevOps \\& Cloud:} Docker, Git, GitHub Actions, CI/CD, AWS (S3, EC2), Linux \\\\
-    \\textbf{Data \\& Streaming:} Apache Kafka, Apache Spark, Hadoop, HDFS, Real-Time Analytics \\\\
-    \\textbf{AI \\& LLM:} Ollama, LangChain, OpenAI API, OCR, Prompt Engineering
+    \\textbf{Languages:} TypeScript, JavaScript, Python, SQL, C \\\\
+    \\textbf{Frontend:} Next.js 16/14 (App Router), React, React Native (Expo), Vite, Tailwind CSS (v4), Zustand, Framer Motion \\\\
+    \\textbf{Backend:} Node.js, Express.js, FastAPI, REST APIs, WebSockets (Socket.IO), GraphQL, Edge Functions, JWT Authentication \\\\
+    \\textbf{Databases \\& Storage:} PostgreSQL (Supabase), MySQL, MongoDB, Supabase Storage, pg\\_trgm \\\\
+    \\textbf{DevOps, Cloud \\& Tools:} Docker, Docker Compose, Git, GitHub Actions (CI/CD, Cron), Nginx, Linux (Debian/Ubuntu), Vercel, MLflow, DVC \\\\
+    \\textbf{AI, ML \\& Perception:} PyTorch, Gemini API (Function/Tool-Calling, Multimodal), ML Kit OCR, scikit-learn, OpenCV, RoBERTa, WavLM, Librosa \\\\
+    \\textbf{Testing \\& Quality:} pytest, ESLint, Zod, WCAG Accessibility Auditing
   }
 \\resumeSubHeadingListEnd
 
@@ -149,19 +149,19 @@ export const RESUME_TEMPLATE = `%-------------------------
   \\resumeProjectHeading
     {\\textbf{Best Research Paper Award} $|$ \\emph{IConSCEPT 2024, IEEE International Conference, NIT-PY, India}}{2024}
     \\resumeItemListStart
-      \\resumeItem{Recognized for original cryptographic research among 200+ submitted papers across IEEE signal processing tracks.}
+      \\resumeItem{Awarded for original cryptographic research on QR code encryption using LU decomposition and PCA.}
     \\resumeItemListEnd
 
   \\resumeProjectHeading
     {\\textbf{2nd Place — Coders of the Black Pearl} $|$ \\emph{Neuroinx Club (Karur Vysya Bank), Amrita Vishwa Vidyapeetham}}{2024}
     \\resumeItemListStart
-      \\resumeItem{Secured 2nd place among 80+ participants demonstrating algorithmic problem-solving under competitive time constraints.}
+      \\resumeItem{Secured 2nd place in a university-wide algorithmic coding and competitive problem-solving contest.}
     \\resumeItemListEnd
 
   \\resumeProjectHeading
-    {\\textbf{Top 4 Finalist — Shaastra Robosoccer} $|$ \\emph{Shaastra 2025, IIT Madras}}{Jan 2025}
+    {\\textbf{Finalist — Shaastra Robosoccer} $|$ \\emph{Shaastra 2025, IIT Madras}}{Jan 2025}
     \\resumeItemListStart
-      \\resumeItem{Placed among the top 4 of 100+ national university teams; built autonomous navigation and real-time object-tracking systems.}
+      \\resumeItem{Placed among the finalist teams at IIT Madras Shaastra, engineering autonomous navigation and real-time tracking.}
     \\resumeItemListEnd
 
 \\resumeSubHeadingListEnd

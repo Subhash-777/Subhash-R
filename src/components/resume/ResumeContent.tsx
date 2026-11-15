@@ -24,13 +24,12 @@ const SectionHeader = ({ label }: { label: string }) => (
 );
 
 const SKILLS = [
-  { label: 'Languages', items: 'Python · JavaScript · TypeScript · Java · SQL · C++' },
-  { label: 'Frontend', items: 'React.js · Next.js · React Native · Vite · Tailwind CSS · Responsive UI Design' },
-  { label: 'Backend', items: 'Node.js · Express.js · FastAPI · REST APIs · WebSockets · JWT Authentication · OAuth 2.0' },
-  { label: 'Databases', items: 'PostgreSQL · MongoDB · MySQL · Redis' },
-  { label: 'DevOps & Cloud', items: 'Docker · Git · GitHub Actions · CI/CD · AWS (S3, EC2) · Linux' },
-  { label: 'Data & Streaming', items: 'Apache Kafka · Apache Spark · Hadoop · HDFS · Real-Time Analytics' },
-  { label: 'AI & LLM', items: 'Ollama · LangChain · OpenAI API · OCR · Prompt Engineering' },
+  { label: 'Languages', items: 'TypeScript · JavaScript · Python · SQL · C' },
+  { label: 'Frontend', items: 'Next.js 16/14 (App Router) · React · React Native (Expo) · Vite · Tailwind CSS v4 · Zustand · Framer Motion' },
+  { label: 'Backend', items: 'Node.js · Express.js · FastAPI · REST APIs · WebSockets (Socket.IO) · GraphQL · Edge Functions · JWT' },
+  { label: 'Databases & Storage', items: 'PostgreSQL (Supabase) · MySQL · MongoDB · Supabase Storage · pg_trgm' },
+  { label: 'DevOps & Tools', items: 'Docker · Docker Compose · Git · GitHub Actions (CI/CD, Cron) · Nginx · Linux · Vercel · MLflow · DVC' },
+  { label: 'AI, ML & Perception', items: 'PyTorch · Gemini API (Tool-Calling) · ML Kit OCR · scikit-learn · OpenCV · RoBERTa · WavLM · Librosa' },
 ];
 
 const PUBLICATIONS = [
@@ -56,19 +55,19 @@ const ACHIEVEMENTS = [
     title: 'Best Research Paper Award',
     event: 'IConSCEPT 2024, IEEE International Conference, NIT-PY, India',
     year: '2024',
-    bullet: 'Recognized for original cryptographic research among 200+ submitted papers across IEEE signal processing tracks.',
+    bullet: 'Awarded for original cryptographic research on QR code encryption using LU decomposition and PCA.',
   },
   {
     title: '2nd Place — Coders of the Black Pearl',
     event: 'Neuroinx Club (KVB), Amrita Vishwa Vidyapeetham',
     year: '2024',
-    bullet: 'Secured 2nd place among 80+ participants demonstrating algorithmic problem-solving under competitive time constraints.',
+    bullet: 'Secured 2nd place in a university-wide algorithmic coding and competitive problem-solving contest.',
   },
   {
-    title: 'Top 4 Finalist — Shaastra Robosoccer',
+    title: 'Finalist — Shaastra Robosoccer',
     event: 'Shaastra 2025, IIT Madras',
     year: 'Jan 2025',
-    bullet: 'Placed among the top 4 of 100+ national university teams; built autonomous navigation and real-time object-tracking systems.',
+    bullet: 'Placed among the finalist teams at IIT Madras Shaastra, engineering autonomous navigation and real-time tracking.',
   },
 ];
 

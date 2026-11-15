@@ -90,8 +90,8 @@ export const useAppStore = create<AppStore>()(
       // Resume Editor State
       isEditModeOpen: false,
       selectedRole: 'Full Stack (Current Live)',
-      selectedProjectIds: ['focus-flow-ai', 'smart-city-traffic', 'ecommerce-compliance'],
-      customRoleTitle: 'Full Stack Developer · Backend Systems · AI Integration · Published IEEE Researcher',
+      selectedProjectIds: ['medsentry', 'luxudies', 'skylark-bi-agent'],
+      customRoleTitle: 'Full Stack Developer · Mobile Systems · AI Agents · Published IEEE Researcher',
       activeFilter: [],
       isPreviewOpen: false,
       isExporting: false,
@@ -157,6 +157,7 @@ export const useAppStore = create<AppStore>()(
     }),
     {
       name: 'subhashos-store',
+      version: 2,
       partialize: (state) => ({
         selectedRole: state.selectedRole,
         selectedProjectIds: state.selectedProjectIds,

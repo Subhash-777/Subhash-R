@@ -27,21 +27,24 @@ Availability: Open to Full-time, Remote, On-site, and Research opportunities.
 B.Tech in Computer Science & Engineering (AI), Amrita Vishwa Vidyapeetham, Chennai (2023-2027). GPA: 7.43/10.
 
 [CORE SKILLS]
-- Languages: Python (Expert), C++, JS/TS, Java, SQL, Bash.
-- AI/ML: PyTorch, TensorFlow, LLMs, RAG, LangChain, System Design, NLP, Computer Vision.
-- Backend & Web: FastAPI, Node.js, Next.js, React, WebSockets.
-- DevOps & Cloud: Docker, Kubernetes, AWS, Linux/Unix.
-- Big Data: Apache Kafka, Apache Spark, Hadoop, Redis, PostgreSQL, MongoDB.
+- Languages: TypeScript, JavaScript, Python, SQL, C, Bash/Linux.
+- Frontend: Next.js 16/14 (App Router), React, React Native (Expo), Vite, Tailwind CSS v4, Zustand, Framer Motion.
+- Backend: Node.js, Express.js, FastAPI, REST APIs, WebSockets (Socket.IO), GraphQL, Edge Functions, JWT.
+- Databases & Storage: PostgreSQL (Supabase), MySQL, MongoDB, Supabase Storage, pg_trgm.
+- DevOps & Tools: Docker, Docker Compose, Git, GitHub Actions (CI/CD, Cron), Nginx, Linux, Vercel, MLflow, DVC.
+- AI/ML & Perception: PyTorch, Gemini API (Tool-Calling, Multimodal), ML Kit OCR, scikit-learn, OpenCV, RoBERTa, WavLM, Librosa, faster-whisper.
 
 [NOTABLE PROJECTS]
-- Focus Flow AI: AI-powered productivity tool (Next.js, FastAPI, local Ollama LLMs).
-- Smart-City Traffic Intelligence: Real-time traffic analytics pipeline (Kafka, Spark, Hadoop).
-- E-Commerce Legal Metrology: Compliance engine (React, Node.js, Docker).
-- RGB-Thermal Pedestrian Detection: Computer vision model (PyTorch, Swin Transformer).
-- MELD-DMC Fusion: Multimodal emotion recognition (PyTorch, BERT).
-- Emotion-Aware Voice Assistant: Speech processing AI (MFCC, BiLSTM, FastAPI).
-- HSI Foreign Material Detection: Hyperspectral imaging (PyTorch).
-- Async Ride Boost: High-concurrency ride hailing backend (Node.js, Redis, WebSockets).
+- MedSentry: AI-assisted medication & antibiotic-stewardship healthcare app (React Native Expo, Supabase PostgreSQL, 19 migrations, 52 RLS policies, ML Kit, Gemini vision).
+- LUXUDIES: Luxury jewellery e-commerce platform (Next.js 16 App Router, Tailwind v4, Supabase with 15 tables & 37 RLS policies, Paytm checkout, Zustand).
+- Skylark BI Agent: LLM tool-calling analytics agent (Next.js 14, Gemini 2.5 Flash with 4 function tools, text-to-SQL over monday.com GraphQL sync on Supabase Postgres).
+- Insicle: Commercial architectural product platform (React, Vite SSR pre-rendering, Zod, GitHub Actions CI with WCAG audit).
+- JobHunt: Multi-tier automated job aggregator (Next.js, Supabase, Playwright/Cheerio scraping, 3-tier GitHub Actions cron).
+- LyASC: Lyapunov-based adversarial stability classifier on PreAct-ResNet certified by 51 pytest tests (PyTorch).
+- RGB-Thermal Pedestrian Detection: Multispectral pedestrian detection on KAIST benchmark with Swin-T×R50 (27.1% MR_night).
+- MELD-DMC Fusion: Trimodal conversational emotion recognition fusing RoBERTa, WavLM, and EfficientNet-B4 (0.625 val WF1).
+- HSI Foreign Material Detection (LiteNet): Lightweight hyperspectral contaminant classifier with 97 pytest test suites.
+- Async Ride Boost: Scalable ride-hailing backend with MySQL connection pooling and Socket.IO (benchmarked 2.34 to 6.78 req/s).
 
 [RESEARCH & PUBLICATIONS]
 - "GAM Oversampling and GMM Based Resampling Algorithm" (IEEE InC4 2025).
