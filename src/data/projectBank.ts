@@ -81,7 +81,7 @@ export const PROJECT_BANK: ProjectBankEntry[] = [
     githubUrl: 'https://github.com/Subhash-777/skylark-bi-agent',
     bullets: [
       'Built an LLM tool-calling BI agent (Gemini 2.5 Flash, 4 tools) that answers founder-level questions by generating parameterized SQL over a Postgres mirror instead of prompt-stuffing raw data; results render as interactive Recharts charts.',
-      'Engineered a monday.com GraphQL\\to Supabase sync on a 30-minute Vercel Cron with data-quality handling (phantom header rows, typo normalisation, multi-select tokenisation), per-column coverage tracking and a PDF/Markdown executive digest.',
+      'Engineered a monday.com GraphQL$\\to$Supabase sync on a 30-minute Vercel Cron with data-quality handling (phantom header rows, typo normalisation, multi-select tokenisation), per-column coverage tracking and a PDF/Markdown executive digest.',
     ],
     atsKeywords: [
       'LLM tool calling', 'function calling', 'text-to-SQL', 'Gemini', 'Next.js',

@@ -4,8 +4,8 @@
 import { ProjectBankEntry } from '@/data/projectBank';
 import { RESUME_TEMPLATE } from './resumeTemplate';
 
-function escapeLatex(str: string): string {
-  // Don't double-escape things that are already LaTeX-escaped (like \%)
+function escapePlainLatex(str: string): string {
+  // Don't double-escape sequences that are already LaTeX-escaped (like \% or \&)
   return str
     .replace(/(?<!\\)&/g, '\\&')
     .replace(/(?<!\\)%/g, '\\%')
@@ -16,14 +16,25 @@ function escapeLatex(str: string): string {
     .replace(/(?<!\\)~/g, '\\~{}');
 }
 
+function escapeBulletLatex(str: string): string {
+  // Preserve inline math segments like $\kappa$ or $\to$ while escaping special chars outside them
+  return str
+    .split(/(\$[^$]+\$)/g)
+    .map((part, idx) => (idx % 2 === 1 ? part : escapePlainLatex(part)))
+    .join('');
+}
+
 function formatProjectLatex(project: ProjectBankEntry): string {
+  const items = project.bullets
+    .map(b => `    \\resumeItem{${escapeBulletLatex(b)}}`)
+    .join('\n');
+
   return `  \\resumeProjectHeading
-    {\\textbf{${project.title}} \\\\
-     \\small\\textit{${project.stack}}
-     \\href{${project.githubUrl}}{\\, \\small[\\faGithub]}}{${project.date}}
+    {\\textbf{${escapePlainLatex(project.title)}} \\\\
+     \\small\\textit{${escapePlainLatex(project.stack)}}
+     \\href{${project.githubUrl}}{\\, \\small[\\faGithub]}}{${escapePlainLatex(project.date)}}
   \\resumeItemListStart
-    \\resumeItem{${project.bullets[0]}}
-    \\resumeItem{${project.bullets[1]}}
+${items}
   \\resumeItemListEnd`;
 }
 
@@ -34,6 +45,7 @@ export function generateLatex(
   const projectsLatex = selectedProjects.map(formatProjectLatex).join('\n\n');
   const titleLatex = roleTitle
     .split(' · ')
+    .map(part => escapePlainLatex(part))
     .join(' \\ $\\cdot$ \\ ');
 
   return RESUME_TEMPLATE

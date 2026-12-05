@@ -187,7 +187,14 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
               <ul className="space-y-2 pl-4 border-l-2 border-white/5 group-hover/proj:border-violet-500/30 transition-colors">
                 {proj.bullets.map((bullet, i) => (
                   <li key={i} className="text-[13px] text-gray-300 leading-relaxed relative before:content-[''] before:absolute before:-left-[21px] before:top-2 before:w-1.5 before:h-1.5 before:bg-violet-500/50 before:rounded-full">
-                    {bullet.replace(/\\%/g, '%').replace(/\\\\/g, '')}
+                    {bullet
+                      .replace(/\$\\to\$/g, ' → ')
+                      .replace(/\$\\kappa\$/g, 'κ')
+                      .replace(/\\texttt\{([^}]*)\}/g, '$1')
+                      .replace(/\\%/g, '%')
+                      .replace(/\\_/g, '_')
+                      .replace(/\\&/g, '&')
+                      .replace(/\\\\/g, '')}
                   </li>
                 ))}
               </ul>
