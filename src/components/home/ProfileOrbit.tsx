@@ -1,56 +1,69 @@
+'use client';
 import Image from 'next/image';
+import { useAppStore } from '@/store/app';
+import { getThemePreset } from '@/lib/theme/themeRegistry';
 
 export function ProfileOrbit() {
+  const activeThemeId = useAppStore((s) => s.activeThemeId);
+  const preset = getThemePreset(activeThemeId);
+
   return (
-    <div className="relative flex items-center justify-center w-full h-[280px] sm:h-[380px] lg:h-[520px] my-2 lg:my-0">
-      {/* Deep Purple background glow - static to match reference */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(124,58,237,0.25)_0%,transparent_65%)] pointer-events-none" />
+    <div className="relative flex items-center justify-center w-full h-[290px] sm:h-[390px] lg:h-[520px] my-2 lg:my-0 select-none">
+      {/* Soft Theme-Synced Glow Disc Behind Portrait */}
+      <div
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[54%] w-[210px] h-[210px] sm:w-[290px] sm:h-[290px] lg:w-[340px] lg:h-[340px] rounded-full pointer-events-none transition-all duration-500"
+        style={{
+          background: `radial-gradient(circle, color-mix(in srgb, var(--os-disc) 28%, transparent) 0%, color-mix(in srgb, var(--os-disc) 8%, transparent) 55%, transparent 75%)`,
+          border: '1px solid color-mix(in srgb, var(--os-primary) 26%, transparent)',
+          boxShadow: '0 0 80px color-mix(in srgb, var(--os-disc) 18%, transparent)',
+        }}
+      />
 
-      {/* Orbital SVG Rings */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none drop-shadow-2xl scale-[0.65] sm:scale-[0.9] lg:scale-[1.2]">
-        <svg width="800" height="800" viewBox="0 0 800 800" className="opacity-90 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-          <g style={{ transformOrigin: 'center' }}>
-            <ellipse cx="400" cy="400" rx="360" ry="140" transform="rotate(35 400 400)" fill="none" stroke="rgba(167,139,250,0.4)" strokeWidth="1.5" strokeDasharray="4 6" />
-            <ellipse cx="400" cy="400" rx="360" ry="140" transform="rotate(-25 400 400)" fill="none" stroke="rgba(167,139,250,0.4)" strokeWidth="1.5" strokeDasharray="4 6" />
-            
-            <circle cx="120" cy="220" r="4" fill="#c084fc" className="animate-pulse" style={{ filter: 'drop-shadow(0 0 6px #c084fc)' }} />
-            <circle cx="680" cy="180" r="4" fill="#c084fc" className="animate-pulse" style={{ filter: 'drop-shadow(0 0 6px #c084fc)' }} />
-            <circle cx="250" cy="650" r="4" fill="#c084fc" className="animate-pulse" style={{ filter: 'drop-shadow(0 0 6px #c084fc)' }} />
-            <circle cx="700" cy="550" r="4" fill="#c084fc" className="animate-pulse" style={{ filter: 'drop-shadow(0 0 6px #c084fc)' }} />
-          </g>
-        </svg>
+      {/* Outlined Display Name Backdrop Behind Shoulders */}
+      <div
+        aria-hidden="true"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[65%] z-0 pointer-events-none whitespace-nowrap font-sans font-extrabold tracking-[0.08em] text-[44px] sm:text-[72px] lg:text-[92px] transition-colors duration-500"
+        style={{
+          color: 'transparent',
+          WebkitTextStroke: '1.2px color-mix(in srgb, var(--os-text) 20%, transparent)',
+        }}
+      >
+        SUBHASH R
       </div>
 
-      {/* Profile Image - Static and grounded like the reference */}
-      <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none scale-[0.85] sm:scale-[1.0] lg:scale-[1.15] origin-bottom translate-y-[10px] lg:translate-y-[20px]">
-        <div className="relative w-[280px] h-[280px] sm:w-[380px] sm:h-[400px] lg:w-[500px] lg:h-[520px]">
-          <Image
-            src="/images/profile.png"
-            alt="Subhash R"
-            fill
-            className="object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)]"
-            priority
-            style={{
-              maskImage: 'linear-gradient(to bottom, black 85%, transparent 100%)',
-              WebkitMaskImage: 'linear-gradient(to bottom, black 85%, transparent 100%)'
-            }}
+      {/* Dual Rim-Light Aura Tightly Behind Portrait */}
+      <div
+        aria-hidden="true"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[45%] w-[220px] h-[300px] sm:w-[300px] sm:h-[380px] rounded-full blur-3xl opacity-35 pointer-events-none transition-all duration-500"
+        style={{
+          background: `linear-gradient(90deg, var(--os-rim-1) 0%, transparent 50%, var(--os-rim-2) 100%)`,
+        }}
+      />
+
+      {/* Portrait Cutout */}
+      <div className="relative z-10 flex items-center justify-center pointer-events-none w-[250px] h-[270px] sm:w-[340px] sm:h-[370px] lg:w-[440px] lg:h-[490px] translate-y-2 lg:translate-y-4">
+        <Image
+          src="/images/profile.png"
+          alt="Subhash R"
+          fill
+          priority
+          className="object-contain object-bottom transition-all duration-500"
+          style={{
+            filter: `drop-shadow(-6px 0 18px color-mix(in srgb, var(--os-rim-1) 30%, transparent)) drop-shadow(6px 0 18px color-mix(in srgb, var(--os-rim-2) 25%, transparent)) drop-shadow(0 18px 36px rgba(0,0,0,0.55))`,
+            maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+          }}
+        />
+      </div>
+
+      {/* Theme Quote Pill */}
+      <div className="absolute -bottom-3 sm:-bottom-6 lg:bottom-2 left-1/2 -translate-x-1/2 z-20 w-max max-w-[90vw]">
+        <div className="waybar-pill px-4 py-1.5 rounded-full flex items-center gap-2 text-xs font-medium text-[var(--os-text)]">
+          <span
+            className="w-1.5 h-1.5 rounded-full"
+            style={{ backgroundColor: 'var(--os-primary)' }}
           />
-        </div>
-      </div>
-
-      {/* Quote Section */}
-      <div className="absolute -bottom-6 sm:-bottom-12 lg:-bottom-20 left-1/2 -translate-x-1/2 z-20 w-max max-w-[90vw]">
-        <div className="group flex flex-col items-center gap-1.5 sm:gap-3 cursor-pointer">
-          <div className="flex items-center gap-2 sm:gap-4">
-            <span className="text-[#a855f7] font-serif text-2xl sm:text-4xl italic leading-none drop-shadow-[0_0_10px_rgba(168,85,247,0.5)] transform -translate-y-1">"</span>
-            <span className="text-gray-100 font-mono font-medium tracking-[0.15em] sm:tracking-[0.2em] text-[10px] sm:text-[13px] uppercase drop-shadow-md group-hover:text-white transition-colors">
-              Build. Break. Learn. Repeat.
-            </span>
-            <span className="text-[#a855f7] font-serif text-2xl sm:text-4xl italic leading-none drop-shadow-[0_0_10px_rgba(168,85,247,0.5)] transform -translate-y-1">"</span>
-          </div>
-          
-          {/* Animated subtle underline */}
-          <div className="w-6 sm:w-8 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#a855f7] to-transparent opacity-50 group-hover:w-24 group-hover:opacity-100 transition-all duration-500 ease-out" />
+          <span>“{preset.quote}”</span>
         </div>
       </div>
     </div>

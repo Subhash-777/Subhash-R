@@ -13,6 +13,7 @@
     "@dnd-kit/sortable": "10.0.0",
     "@dnd-kit/utilities": "3.2.2",
     "@google/genai": "2.7.0",
+    "@material/material-color-utilities": "^0.4.0",
     "animejs": "3.2.2",
     "canvas-confetti": "1.9.4",
     "clsx": "2.1.0",

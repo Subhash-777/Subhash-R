@@ -64,14 +64,14 @@ export function SocialLinks() {
               className="flex items-center justify-between py-2 px-2 rounded-lg hover:bg-white/5 transition-colors group cursor-pointer"
             >
               <div>
-                <div className="text-xs font-medium text-gray-300 group-hover:text-violet-300 transition-colors">
+                <div className="text-xs font-medium text-[var(--os-text)] group-hover:text-[var(--os-primary)] transition-colors">
                   {platform}
                 </div>
-                <div className="text-[10px] text-gray-500 group-hover:text-violet-400 transition-colors">
+                <div className="text-[10px] text-[var(--os-muted)] group-hover:text-[var(--os-primary)] transition-colors">
                   {handle}
                 </div>
               </div>
-              <ExternalLink size={11} className="text-gray-600 group-hover:text-violet-400 transition-colors" />
+              <ExternalLink size={11} className="text-[var(--os-muted)] group-hover:text-[var(--os-primary)] transition-colors" />
             </motion.a>
           ))}
         </div>

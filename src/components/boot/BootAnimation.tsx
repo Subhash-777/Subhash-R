@@ -2,198 +2,161 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAppStore } from '@/store/app';
 import { gsap } from '@/lib/gsap';
-import { useTranslation } from 'react-i18next';
-
-const BOOT_LINES = [
-  { status: 'OK',   text: 'Started Kernel Logger' },
-  { status: 'OK',   text: 'Reached target System Initialization' },
-  { status: 'OK',   text: 'Loading AI Modules...' },
-  { status: 'OK',   text: 'Mounting DevOps Infrastructure...' },
-  { status: 'INFO', text: 'Initializing LLM Runtime — v4.2.0' },
-  { status: 'OK',   text: 'Starting Music Daemon (howler.service)' },
-  { status: 'OK',   text: 'Connecting to GitHub API...' },
-  { status: 'OK',   text: 'Loading Portfolio Data...' },
-  { status: 'OK',   text: 'Launching SubhashOS Desktop Environment' },
-];
-
-const BIOS_FULL = 'SubhashOS v1.0.0 — AI-Powered Desktop Environment';
+import { getThemePreset } from '@/lib/theme/themeRegistry';
 
 export default function BootAnimation() {
-  const { t } = useTranslation();
   const setBootComplete = useAppStore((s) => s.setBootComplete);
+  const activeThemeId = useAppStore((s) => s.activeThemeId);
+  const preset = getThemePreset(activeThemeId);
+
   const containerRef = useRef<HTMLDivElement>(null);
-  const biosRef = useRef<HTMLDivElement>(null);
-  const linesRef = useRef<HTMLDivElement[]>([]);
   const progressRef = useRef<HTMLDivElement>(null);
-  const progressTextRef = useRef<HTMLSpanElement>(null);
-  const progressContainerRef = useRef<HTMLDivElement>(null);
-  const splashRef = useRef<HTMLDivElement>(null);
-  const preSplashContentRef = useRef<HTMLDivElement>(null);
-  
-  const [isBooted, setIsBooted] = useState(false);
+  const [activeLights, setActiveLights] = useState(0);
+  const [countdown, setCountdown] = useState(3);
+  const [skipped, setSkipped] = useState(false);
+
+  const finishBoot = () => {
+    try {
+      sessionStorage.setItem('subhashos_booted', '1');
+    } catch {
+      // Ignore storage restrictions
+    }
+    setBootComplete(true);
+  };
 
   useEffect(() => {
-    if (!containerRef.current || isBooted) return;
-
-    // We store the master timeline on the window so the Easter Egg engine can access it to rewind it
-    const tl = gsap.timeline({
-      onComplete: () => {
-        setIsBooted(true);
-        setBootComplete(true);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
+        setSkipped(true);
+        finishBoot();
       }
-    });
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
+  useEffect(() => {
+    if (!containerRef.current || skipped) return;
+
+    const tl = gsap.timeline({
+      onComplete: finishBoot,
+    });
     (window as any).masterBootTimeline = tl;
 
-    // Phase 1: Type BIOS header
-    tl.to(biosRef.current, {
-      text: BIOS_FULL,
-      duration: 1.5,
-      ease: 'none'
-    });
-
-    // Phase 2: Boot log lines stagger in
-    if (linesRef.current.length > 0) {
-      tl.to(linesRef.current, {
-        opacity: 1,
-        x: 0,
-        duration: 0.1,
-        stagger: 0.15,
-        ease: 'power2.out'
-      }, "+=0.2");
+    // F1 start lights or countdown timers synced cleanly inside 3.0s
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    if (preset.id === 'pitlane-rain') {
+      [1, 2, 3, 4, 5].forEach((n, idx) => {
+        timers.push(setTimeout(() => setActiveLights(n), 280 + idx * 320));
+      });
+      timers.push(setTimeout(() => setActiveLights(0), 2150));
+    } else if (preset.id === '35mm-tungsten') {
+      timers.push(setTimeout(() => setCountdown(2), 700));
+      timers.push(setTimeout(() => setCountdown(1), 1400));
     }
 
-    // Phase 3: Progress bar
-    tl.to(progressContainerRef.current, {
-      opacity: 1,
-      duration: 0.2
-    }, "+=0.3");
-
-    // Animate width of progress bar
     tl.to(progressRef.current, {
       width: '100%',
-      duration: 1.5,
-      ease: 'power1.inOut'
-    }, "<");
-
-    // Animate text from 0 to 100
-    let progressObj = { val: 0 };
-    tl.to(progressObj, {
-      val: 100,
-      duration: 1.5,
-      ease: 'power1.inOut',
-      onUpdate: () => {
-        if (progressTextRef.current) {
-          progressTextRef.current.innerText = Math.round(progressObj.val) + '%';
-        }
-      }
-    }, "<");
-
-    // Phase 4: Show splash
-    tl.to(preSplashContentRef.current, {
+      duration: 2.4,
+      ease: 'power2.inOut',
+    }).to(containerRef.current, {
       opacity: 0,
-      duration: 0.3
-    }, "+=0.2");
-
-    tl.to(splashRef.current, {
-      opacity: 1,
-      duration: 0.5
-    }, "+=0.1");
-
-    // Phase 5: Fade everything out
-    tl.to(containerRef.current, {
-      opacity: 0,
-      duration: 0.8,
-      ease: 'power2.inOut'
-    }, "+=1.2");
+      scale: 1.02,
+      duration: 0.45,
+      ease: 'power2.out',
+    });
 
     return () => {
+      timers.forEach(clearTimeout);
       tl.kill();
-      delete (window as any).masterBootTimeline;
     };
-  }, [setBootComplete, isBooted]);
+  }, [preset.id, skipped]);
 
-  // If boot is completed via store or timeline finished, hide it.
-  // Actually, we keep it mounted but opacity 0 (or pointer-events-none) so it can be rewound!
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 z-[9999] bg-black flex flex-col font-mono text-sm text-green-400 p-8 select-none"
-      style={{
-        pointerEvents: isBooted ? 'none' : 'all',
-      }}
+      onClick={finishBoot}
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center p-6 select-none cursor-pointer"
+      style={{ backgroundColor: 'var(--os-base)' }}
     >
-      <div className="absolute inset-0 pointer-events-none scanlines opacity-30" />
-
-      <div ref={preSplashContentRef} className="flex-1 flex flex-col w-full h-full">
-        {/* BIOS Header */}
-        <div className="mb-6 text-white">
-          <div className="text-lg min-h-[28px]">
-            <span ref={biosRef}></span>
-            <span className="animate-blink">▋</span>
+      <div className="max-w-md w-full flex flex-col items-center text-center gap-6">
+        {/* Theme-Specific Hero Sequence */}
+        {preset.id === 'pitlane-rain' && (
+          <div className="flex items-center gap-3 px-5 py-3 rounded-2xl border border-white/10 bg-black/50">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <div
+                key={i}
+                className="w-5 h-5 rounded-full transition-all duration-150"
+                style={{
+                  backgroundColor: activeLights >= i ? '#EF4444' : 'rgba(255,255,255,0.1)',
+                  boxShadow: activeLights >= i ? '0 0 18px #EF4444' : 'none',
+                }}
+              />
+            ))}
           </div>
-          <div className="text-gray-500 text-xs mt-1">{t('Build 2025.05.14 — Chennai, India')}</div>
-          <div className="text-gray-600 text-xs">RAM: 32768MB OK | CPU: AI-Core v4.2 | GPU: CUDA 12.0</div>
-        </div>
+        )}
 
-        {/* Boot Log Lines */}
-        <div className="flex-1 space-y-1 overflow-hidden">
-          {BOOT_LINES.map((line, i) => (
-            <div
-              key={i}
-              ref={el => { if(el) linesRef.current[i] = el; }}
-              className="flex gap-3 opacity-0 -translate-x-5"
-            >
-              <span className={`font-bold ${line.status === 'OK' ? 'text-green-400' : 'text-blue-400'}`}>
-                [ {line.status.padEnd(4)} ]
-              </span>
-              <span className="text-gray-300">{line.text}</span>
-            </div>
-          ))}
-        </div>
+        {preset.id === 'moonlit-web' && (
+          <svg width="88" height="88" viewBox="0 0 88 88" className="drop-shadow-lg">
+            <circle cx="44" cy="44" r="34" fill="var(--os-primary)" opacity="0.22" />
+            <path d="M52 16 A28 28 0 1 0 72 56 A22 22 0 1 1 52 16 Z" fill="var(--os-primary)" />
+            <line x1="44" y1="0" x2="44" y2="88" stroke="var(--os-secondary)" strokeWidth="1.5" strokeDasharray="3 3" />
+          </svg>
+        )}
 
-        {/* Progress Bar */}
-        <div ref={progressContainerRef} className="mt-8 opacity-0">
-          <div className="flex justify-between text-xs text-gray-500 mb-2">
-            <span>Loading SubhashOS...</span>
-            <span ref={progressTextRef}>0%</span>
+        {preset.id === 'grand-line-dawn' && (
+          <div className="w-20 h-20 rounded-full border-2 border-[var(--os-primary)] flex items-center justify-center relative">
+            <div className="w-1 h-12 rounded-full bg-gradient-to-b from-[var(--os-secondary)] to-[var(--os-tertiary)] animate-spin" style={{ animationDuration: '1.6s' }} />
           </div>
-          <div className="h-1 bg-gray-800 rounded-full overflow-hidden">
-            <div
-              ref={progressRef}
-              className="h-full rounded-full"
-              style={{
-                width: '0%',
-                background: 'linear-gradient(90deg, #6d28d9, #7c3aed, #8b5cf6)',
-              }}
-            />
+        )}
+
+        {preset.id === 'seireitei-ink' && (
+          <div className="w-24 h-1 rounded-full bg-[var(--os-secondary)] shadow-[0_0_24px_var(--os-secondary)] animate-pulse" />
+        )}
+
+        {preset.id === 'tactical-hud' && (
+          <div className="w-20 h-20 rounded-full border border-[var(--os-primary)]/40 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-full border-2 border-[var(--os-primary)] animate-ping" />
+          </div>
+        )}
+
+        {preset.id === '35mm-tungsten' && (
+          <div className="w-20 h-20 rounded-full border-2 border-[var(--os-primary)] flex items-center justify-center text-3xl font-bold text-[var(--os-primary)]">
+            {countdown}
+          </div>
+        )}
+
+        {preset.id === 'witchs-eclipse' && (
+          <div className="w-20 h-20 rounded-full border-2 border-[var(--os-secondary)] shadow-[0_0_32px_var(--os-secondary)] flex items-center justify-center text-xs font-semibold text-[var(--os-primary)]">
+            வணக்கம்
+          </div>
+        )}
+
+        <div className="space-y-1.5">
+          <div className="text-xl font-bold tracking-tight text-[var(--os-text)]">
+            SubhashOS
+          </div>
+          <div className="text-xs text-[var(--os-muted)] font-tamil">
+            வணக்கம் · {preset.bootLabel}
           </div>
         </div>
-      </div>
 
-      {/* Login Splash */}
-      <div
-        ref={splashRef}
-        className="absolute inset-0 flex flex-col items-center justify-center opacity-0 pointer-events-none"
-        style={{ background: '#09090f' }}
-      >
-        <div className="text-center mb-8">
-          <pre className="text-violet-400 text-sm leading-tight mb-4 hidden md:block">
-{`
-  ███████╗██╗   ██╗██████╗ ██╗  ██╗ █████╗ ███████╗██╗  ██╗ ██████╗ ███████╗
-  ██╔════╝██║   ██║██╔══██╗██║  ██║██╔══██╗██╔════╝██║  ██║██╔═══██╗██╔════╝
-  ███████╗██║   ██║██████╔╝███████║███████║███████╗███████║██║   ██║███████╗
-  ╚════██║██║   ██║██╔══██╗██╔══██║██╔══██║╚════██║██╔══██║██║   ██║╚════██║
-  ███████║╚██████╔╝██████╔╝██║  ██║██║  ██║███████║██║  ██║╚██████╔╝███████║
-  ╚══════╝ ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝
-`}
-          </pre>
-          <div className="text-5xl font-bold text-violet-400 md:hidden mb-2">SubhashOS</div>
+        {/* Crisp Progress Bar */}
+        <div className="w-56 h-1 rounded-full bg-white/10 overflow-hidden">
+          <div
+            ref={progressRef}
+            className="h-full rounded-full"
+            style={{ width: '0%', backgroundColor: 'var(--os-primary)' }}
+          />
         </div>
-        <div className="text-gray-400 text-xl">
-          Welcome<span className="animate-blink">▋</span>
-        </div>
-        <div className="text-gray-600 text-sm mt-2">AI Engineer · DevOps Enthusiast · Linux User</div>
+
+        <button
+          type="button"
+          onClick={finishBoot}
+          className="text-[11px] text-[var(--os-muted)] hover:text-[var(--os-text)] transition-colors"
+        >
+          Click anywhere or press Esc to skip
+        </button>
       </div>
     </div>
   );

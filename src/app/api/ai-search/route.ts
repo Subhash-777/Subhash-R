@@ -28,7 +28,7 @@ B.Tech in Computer Science & Engineering (AI), Amrita Vishwa Vidyapeetham, Chenn
 
 [CORE SKILLS]
 - Languages: TypeScript, JavaScript, Python, SQL, C, Bash/Linux.
-- Frontend: Next.js 16/14 (App Router), React, React Native (Expo), Vite, Tailwind CSS v4, Zustand, Framer Motion.
+- Frontend: Next.js 16 (App Router), React, React Native (Expo), Vite, Tailwind CSS v4, Zustand, Framer Motion.
 - Backend: Node.js, Express.js, FastAPI, REST APIs, WebSockets (Socket.IO), GraphQL, Edge Functions, JWT.
 - Databases & Storage: PostgreSQL (Supabase), MySQL, MongoDB, Supabase Storage, pg_trgm.
 - DevOps & Tools: Docker, Docker Compose, Git, GitHub Actions (CI/CD, Cron), Nginx, Linux, Vercel, MLflow, DVC.

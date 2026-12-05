@@ -1,11 +1,8 @@
-'use client';
-import { ReactNode } from 'react';
-
-export function TerminalText({ children, className = '', prefix = '$' }: { children: ReactNode; className?: string; prefix?: string }) {
+export function TerminalText({ prefix = '$', children, className = '' }: { prefix?: string; children: React.ReactNode; className?: string }) {
   return (
-    <div className={`font-mono text-xs text-gray-300 ${className}`}>
-      {prefix && <span className="text-violet-400 mr-2">{prefix}</span>}
-      {children}
+    <div className={`font-mono text-xs flex items-start ${className}`}>
+      {prefix && <span className="mr-2 font-bold" style={{ color: 'var(--os-primary)' }}>{prefix}</span>}
+      <span className="text-[var(--os-text)]">{children}</span>
     </div>
   );
 }

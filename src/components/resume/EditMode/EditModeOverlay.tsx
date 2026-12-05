@@ -51,12 +51,14 @@ function SortableProjectSlot({ id, proj, selectedRole, onRemove }: any) {
   return (
     <div
       ref={setNodeRef}
-      style={style}
-      className={`p-3 rounded-xl border transition-all min-h-[100px] flex items-start gap-3 ${
-        isDragging ? 'bg-violet-500/20 border-violet-500 shadow-2xl scale-[1.02]' : 'bg-violet-500/5 border-violet-500/30'
-      }`}
+      style={{
+        ...style,
+        background: isDragging ? 'var(--os-chip-1)' : 'rgba(255,255,255,0.04)',
+        borderColor: isDragging ? 'var(--os-primary)' : 'var(--os-glass-border)',
+      }}
+      className="p-3 rounded-xl border transition-all min-h-[100px] flex items-start gap-3"
     >
-      <div {...attributes} {...listeners} className="mt-1 cursor-grab active:cursor-grabbing text-gray-500 hover:text-violet-400">
+      <div {...attributes} {...listeners} className="mt-1 cursor-grab active:cursor-grabbing text-[var(--os-muted)] hover:text-[var(--os-primary)]">
         <GripVertical size={16} />
       </div>
       <div className="flex-1">
@@ -208,7 +210,7 @@ export function EditModeOverlay() {
             <div className="flex items-center gap-3">
               <button
                 onClick={handleCopyLatex}
-                className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-violet-400 px-3 py-1.5 rounded-lg border border-white/10 hover:border-violet-500/30 transition-all"
+                className="flex items-center gap-1.5 text-xs text-[var(--os-muted)] hover:text-[var(--os-primary)] px-3 py-1.5 rounded-full border border-[var(--os-glass-border)] transition-all"
               >
                 📋 {copied ? 'Copied!' : 'Copy LaTeX'}
               </button>
@@ -237,10 +239,10 @@ export function EditModeOverlay() {
                 <div className="relative">
                   <button
                     onClick={() => setIsRoleDropdownOpen(!isRoleDropdownOpen)}
-                    className="flex items-center gap-2 text-sm text-white bg-white/5 border border-white/10 hover:border-violet-500/30 px-3 py-1.5 rounded-lg transition-colors min-w-[200px]"
+                    className="flex items-center gap-2 text-sm text-[var(--os-text)] bg-white/5 border border-[var(--os-glass-border)] px-3 py-1.5 rounded-xl transition-colors min-w-[200px]"
                   >
                     {selectedRole}
-                    <ChevronDown size={14} className="text-gray-400 ml-auto" />
+                    <ChevronDown size={14} className="text-[var(--os-muted)] ml-auto" />
                   </button>
                   <AnimatePresence>
                     {isRoleDropdownOpen && (
@@ -248,17 +250,17 @@ export function EditModeOverlay() {
                         initial={{ opacity: 0, y: -4 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -4 }}
-                        className="absolute top-full mt-1 left-0 w-72 max-h-64 overflow-y-auto bg-[#0a0a14] border border-white/10 rounded-xl shadow-2xl z-50"
+                        className="absolute top-full mt-1 left-0 w-72 max-h-64 overflow-y-auto bg-[var(--os-glass-strong)] border border-[var(--os-glass-border)] rounded-xl shadow-2xl z-50"
                       >
                         {Object.keys(ROLE_COMBINATIONS).map(role => (
                           <button
                             key={role}
                             onClick={() => { setSelectedRole(role); setIsRoleDropdownOpen(false); }}
-                            className={`w-full text-left px-4 py-2 text-xs transition-colors ${
-                              role === selectedRole
-                                ? 'bg-violet-600/20 text-violet-300'
-                                : 'text-gray-400 hover:bg-white/5 hover:text-white'
-                            }`}
+                            className="w-full text-left px-4 py-2 text-xs transition-colors hover:bg-white/10"
+                            style={{
+                              color: role === selectedRole ? 'var(--os-primary)' : 'var(--os-muted)',
+                              background: role === selectedRole ? 'var(--os-chip-1)' : 'transparent',
+                            }}
                           >
                             {role}
                           </button>
@@ -270,9 +272,10 @@ export function EditModeOverlay() {
               </div>
               <button
                 onClick={handleSmartSuggest}
-                className="flex items-center gap-1.5 text-xs bg-violet-600 hover:bg-violet-500 text-white px-3 py-1.5 rounded-lg transition-colors"
+                className="flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full transition-transform active:scale-95"
+                style={{ backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)' }}
               >
-                <Zap size={12} />🎯 Smart Suggest
+                <Zap size={12} /> Smart suggest
               </button>
             </div>
 
@@ -287,12 +290,12 @@ export function EditModeOverlay() {
                   onBlur={() => setIsEditingTitle(false)}
                   onKeyDown={e => e.key === 'Enter' && setIsEditingTitle(false)}
                   autoFocus
-                  className="w-full bg-transparent border border-violet-500/30 text-sm text-white px-3 py-1.5 rounded-lg outline-none focus:border-violet-500"
+                  className="w-full bg-transparent border border-[var(--os-primary)]/40 text-sm text-[var(--os-text)] px-3 py-1.5 rounded-lg outline-none focus:border-[var(--os-primary)]"
                 />
               ) : (
                 <button
                   onClick={() => setIsEditingTitle(true)}
-                  className="text-sm text-gray-300 italic hover:text-violet-300 transition-colors cursor-text"
+                  className="text-sm text-[var(--os-text)] italic hover:text-[var(--os-primary)] transition-colors cursor-text"
                 >
                   &quot;{customRoleTitle}&quot;
                 </button>
@@ -349,11 +352,12 @@ export function EditModeOverlay() {
               <div className="flex flex-wrap gap-1.5 mb-4">
                 <button
                   onClick={clearFilters}
-                  className={`text-[10px] px-2.5 py-1 rounded-full transition-all ${
+                  className="text-[11px] px-3 py-1 rounded-full transition-all font-medium"
+                  style={
                     activeFilter.length === 0
-                      ? 'bg-violet-600 text-white'
-                      : 'bg-white/5 text-gray-400 hover:bg-white/10'
-                  }`}
+                      ? { backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)' }
+                      : { background: 'rgba(255,255,255,0.06)', color: 'var(--os-muted)' }
+                  }
                 >
                   All
                 </button>
@@ -361,11 +365,12 @@ export function EditModeOverlay() {
                   <button
                     key={domain}
                     onClick={() => toggleFilter(domain)}
-                    className={`text-[10px] px-2.5 py-1 rounded-full transition-all ${
+                    className="text-[11px] px-3 py-1 rounded-full transition-all font-medium"
+                    style={
                       activeFilter.includes(domain)
-                        ? 'bg-violet-600 text-white'
-                        : 'bg-white/5 text-gray-400 hover:bg-white/10'
-                    }`}
+                        ? { backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)' }
+                        : { background: 'rgba(255,255,255,0.06)', color: 'var(--os-muted)' }
+                    }
                   >
                     {DOMAIN_LABELS[domain as ProjectDomain]}
                   </button>
@@ -386,11 +391,11 @@ export function EditModeOverlay() {
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.95 }}
-                        className={`p-3 rounded-xl border transition-all ${
-                          isSelected
-                            ? 'bg-violet-500/10 border-violet-500/40'
-                            : 'bg-white/[0.02] border-white/5 hover:border-white/10'
-                        }`}
+                        className="p-3 rounded-2xl border transition-all"
+                        style={{
+                          background: isSelected ? 'var(--os-chip-1)' : 'rgba(255,255,255,0.03)',
+                          borderColor: isSelected ? 'var(--os-primary)' : 'var(--os-glass-border)',
+                        }}
                       >
                         <div className="flex items-start justify-between gap-2 mb-1">
                           <div className="flex items-center gap-1.5">
@@ -432,15 +437,16 @@ export function EditModeOverlay() {
                         <button
                           onClick={() => isSelected ? removeProject(proj.id) : addProject(proj.id)}
                           disabled={!isSelected && isFull}
-                          className={`w-full text-[10px] py-1 rounded-lg transition-all font-medium ${
+                          className="w-full text-[11px] py-1.5 rounded-full transition-all font-medium border"
+                          style={
                             isSelected
-                              ? 'bg-violet-500/20 text-violet-300 border border-violet-500/30'
+                              ? { backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)', borderColor: 'transparent' }
                               : isFull
-                              ? 'bg-white/3 text-gray-600 border border-white/5 cursor-not-allowed'
-                              : 'bg-white/5 text-gray-400 border border-white/10 hover:bg-violet-500/10 hover:text-violet-300 hover:border-violet-500/30'
-                          }`}
+                              ? { background: 'rgba(255,255,255,0.03)', color: 'var(--os-muted)', borderColor: 'var(--os-glass-border)', opacity: 0.45, cursor: 'not-allowed' }
+                              : { background: 'rgba(255,255,255,0.06)', color: 'var(--os-text)', borderColor: 'var(--os-glass-border)' }
+                          }
                         >
-                          {isSelected ? '✓ Selected' : isFull ? 'Slots Full' : '+ Add'}
+                          {isSelected ? '✓ Selected' : isFull ? 'Slots full' : '+ Add'}
                         </button>
                       </motion.div>
                     );
@@ -503,25 +509,27 @@ export function EditModeOverlay() {
             )}
 
             {/* Bottom Action Buttons */}
-            <div className="flex items-center justify-center gap-4 py-4">
+            <div className="flex items-center justify-center gap-3 py-4 flex-wrap">
               <button
                 onClick={handleCopyLatex}
-                className="flex items-center gap-2 text-xs bg-white/5 border border-white/10 hover:border-violet-500/30 text-gray-300 hover:text-violet-300 px-5 py-2.5 rounded-xl transition-all"
+                className="flex items-center gap-2 text-xs bg-white/5 border border-[var(--os-glass-border)] text-[var(--os-text)] hover:bg-white/10 px-5 py-2.5 rounded-full transition-all"
               >
-                📋 {copied ? 'Copied!' : 'Copy LaTeX Code'}
+                📋 {copied ? 'Copied!' : 'Copy LaTeX'}
               </button>
               <button
                 onClick={handleOpenOverleaf}
-                className="flex items-center gap-2 text-xs bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-green-400 px-5 py-2.5 rounded-xl transition-all"
+                className="flex items-center gap-2 text-xs bg-emerald-500/15 border border-emerald-500/30 hover:bg-emerald-500/25 text-emerald-400 px-5 py-2.5 rounded-full transition-all"
               >
                 🍃 Open in Overleaf
               </button>
               <button
                 onClick={handleExport}
-                className="flex items-center gap-2 text-xs bg-violet-600 hover:bg-violet-500 text-white px-5 py-2.5 rounded-xl transition-colors"
+                disabled={isExporting}
+                className="flex items-center gap-2 text-xs font-semibold px-5 py-2.5 rounded-full transition-transform active:scale-95 disabled:opacity-50"
+                style={{ backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)' }}
               >
                 <Download size={14} />
-                ⬇️ Export PDF
+                {isExporting ? 'Compiling PDF...' : 'Export PDF'}
               </button>
             </div>
           </div>

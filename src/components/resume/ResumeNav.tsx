@@ -36,9 +36,9 @@ export function ResumeNav({
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-white/5">
-        <span className="text-[10px] font-semibold text-gray-500 tracking-widest uppercase">Resume Navigation</span>
-        <div className="flex gap-2 text-gray-600 text-xs">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--os-glass-border)]">
+        <span className="text-xs font-semibold text-[var(--os-text)]">Resume navigation</span>
+        <div className="flex gap-2 text-[var(--os-muted)] text-xs">
           <button>+</button>
           <button>↺</button>
           <button>▾</button>
@@ -54,19 +54,23 @@ export function ResumeNav({
               key={name}
               onClick={() => setActiveFile(name)}
               whileHover={{ backgroundColor: 'rgba(255,255,255,0.03)' }}
-              className={`w-full text-left px-4 py-2 flex items-center gap-2.5 transition-all cursor-pointer
-                ${isActive ? 'bg-violet-500/15 border-l-2 border-violet-500' : 'border-l-2 border-transparent'}`}
+              className={`w-full text-left px-4 py-2 flex items-center gap-2.5 transition-all cursor-pointer border-l-2
+                ${isActive ? 'border-[var(--os-primary)]' : 'border-transparent'}`}
+              style={isActive ? { background: 'var(--os-chip-1)' } : undefined}
             >
-              <Icon size={14} className={isActive ? 'text-violet-400' : 'text-gray-500'} />
+              <Icon size={14} className={isActive ? 'text-[var(--os-primary)]' : 'text-[var(--os-muted)]'} />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className={`text-xs truncate font-mono ${isActive ? 'text-violet-300' : 'text-gray-400'}`}>{name}</span>
+                  <span className={`text-xs truncate font-medium ${isActive ? 'text-[var(--os-primary)]' : 'text-[var(--os-text)]'}`}>{name}</span>
                   {active && <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />}
                 </div>
-                <div className="text-[10px] text-gray-600 truncate">{label}</div>
+                <div className="text-[10px] text-[var(--os-muted)] truncate">{label}</div>
               </div>
               {badge !== null && (
-                <span className="text-[9px] bg-violet-500/20 text-violet-400 border border-violet-500/30 px-1.5 py-0.5 rounded-full font-bold">
+                <span
+                  className="text-[9px] border border-[var(--os-glass-border)] px-1.5 py-0.5 rounded-full font-bold"
+                  style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
+                >
                   {badge}
                 </span>
               )}
@@ -76,10 +80,10 @@ export function ResumeNav({
       </div>
 
       {/* Resume mode selector */}
-      <div className="p-3 border-t border-white/5">
+      <div className="p-3 border-t border-[var(--os-glass-border)]">
         <div className="flex items-center gap-1 mb-2">
-          <span className="text-[10px] text-gray-500 font-mono">RESUME MODES</span>
-          <span className="text-[10px] text-gray-600 ml-1 cursor-help" title="Switch between views">ⓘ</span>
+          <span className="text-[11px] font-medium text-[var(--os-muted)]">Resume modes</span>
+          <span className="text-[10px] text-[var(--os-muted)] ml-1 cursor-help" title="Switch between views">ⓘ</span>
         </div>
         <div className="flex gap-1 mb-3">
           {(['Recruiter', 'Developer', 'Researcher'] as ResumeMode[]).map(m => (
@@ -88,15 +92,15 @@ export function ResumeNav({
               onClick={() => setMode(m)}
               className={`flex-1 py-1.5 rounded-lg text-[10px] font-medium transition-colors
                 ${mode === m
-                  ? 'bg-violet-600 text-white'
-                  : 'bg-white/5 text-gray-400 hover:bg-white/10 hover:text-white'
+                  ? 'bg-[var(--os-primary)] text-[var(--os-on-primary)]'
+                  : 'bg-white/5 text-[var(--os-muted)] hover:bg-white/10 hover:text-[var(--os-text)]'
                 }`}
             >
               {m}
             </button>
           ))}
         </div>
-        <div className="text-[9px] text-gray-600 mb-3">
+        <div className="text-[9px] text-[var(--os-muted)] mb-3">
           Optimized for {mode === 'Recruiter' ? 'recruiters and hiring managers' : mode === 'Developer' ? 'technical interviewers' : 'academic reviewers'}
         </div>
 
@@ -113,20 +117,20 @@ export function ResumeNav({
                 openEditMode();
               }
             }}
-            className="w-full flex items-center justify-center gap-2 py-2 rounded-lg border border-violet-500/50 text-violet-400
-              hover:bg-violet-500/10 transition-all text-xs font-medium group"
+            className="w-full flex items-center justify-center gap-2 py-2 rounded-lg border border-[var(--os-primary)]/40 text-[var(--os-primary)]
+              hover:bg-[var(--os-chip-1)] transition-all text-xs font-medium group"
           >
             <Pencil size={12} className="group-hover:rotate-12 transition-transform" />
-            ✏️ Edit Mode
+            Edit Mode
           </button>
           <a
             href="/Resume.pdf"
             target="_blank"
-            className="w-full flex items-center justify-center gap-2 py-2 rounded-lg border border-white/10 text-gray-400
-              hover:border-violet-500/30 hover:text-violet-400 transition-all text-xs font-medium"
+            className="w-full flex items-center justify-center gap-2 py-2 rounded-lg border border-[var(--os-glass-border)] text-[var(--os-muted)]
+              hover:border-[var(--os-primary)]/40 hover:text-[var(--os-primary)] transition-all text-xs font-medium"
           >
             <Download size={12} />
-            ⬇️ Download PDF
+            Download PDF
           </a>
         </div>
       </div>

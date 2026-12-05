@@ -19,20 +19,22 @@ export function PaperViewer({ paper }: { paper: ResearchPaper }) {
         className="flex flex-col h-full"
       >
         {/* Paper header */}
-        <div className="px-6 py-5 border-b border-white/5 flex-shrink-0">
+        <div className="px-6 py-5 border-b border-[var(--os-glass-border)] flex-shrink-0">
           <div className="flex items-start justify-between gap-4">
             <div className="flex-1">
-              <h2 className="text-lg font-bold text-white leading-snug mb-2">{paper.title}</h2>
-              <div className="flex flex-wrap items-center gap-2 text-xs text-gray-400">
+              <h2 className="text-lg font-bold text-[var(--os-text)] leading-snug mb-2">{paper.title}</h2>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--os-muted)]">
                 {paper.authors.map((author, i) => (
                   <span key={author}>
-                    <span className={author.toLowerCase().includes('subhash') ? 'text-violet-400 font-semibold' : ''}>
+                    <span
+                      className={author.toLowerCase().includes('subhash') ? 'font-semibold' : ''}
+                      style={author.toLowerCase().includes('subhash') ? { color: 'var(--os-primary)' } : undefined}
+                    >
                       {author}
                     </span>
-                    {i < paper.authors.length - 1 && <span className="text-gray-600">;</span>}
+                    {i < paper.authors.length - 1 && <span className="text-[var(--os-muted)]">;</span>}
                   </span>
                 ))}
-                <span className="text-violet-400 cursor-pointer hover:underline">• All Authors</span>
               </div>
             </div>
 
@@ -42,7 +44,8 @@ export function PaperViewer({ paper }: { paper: ResearchPaper }) {
                 href={paper.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-xs border border-violet-500/50 text-violet-400 hover:bg-violet-500/10 px-3 py-1.5 rounded-lg transition-colors flex-shrink-0"
+                className="flex items-center gap-2 text-xs font-semibold px-3.5 py-1.5 rounded-full transition-transform active:scale-95 flex-shrink-0"
+                style={{ backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)' }}
               >
                 📄 PDF
               </a>
@@ -51,19 +54,20 @@ export function PaperViewer({ paper }: { paper: ResearchPaper }) {
         </div>
 
         {/* Tab navigation */}
-        <div className="flex items-center gap-0 px-6 border-b border-white/5 flex-shrink-0 overflow-x-auto">
+        <div className="flex items-center gap-0 px-6 border-b border-[var(--os-glass-border)] flex-shrink-0 overflow-x-auto">
           {TABS.map(tab => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`relative px-4 py-2.5 text-xs font-medium whitespace-nowrap transition-colors
-                ${activeTab === tab ? 'text-violet-400' : 'text-gray-500 hover:text-gray-300'}`}
+              className="relative px-4 py-2.5 text-xs font-medium whitespace-nowrap transition-colors"
+              style={{ color: activeTab === tab ? 'var(--os-primary)' : 'var(--os-muted)' }}
             >
               {tab}
               {activeTab === tab && (
                 <motion.div
                   layoutId="tab-underline"
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-violet-500 rounded-full"
+                  className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full"
+                  style={{ backgroundColor: 'var(--os-primary)' }}
                 />
               )}
             </button>
@@ -81,19 +85,22 @@ export function PaperViewer({ paper }: { paper: ResearchPaper }) {
                 exit={{ opacity: 0 }}
                 className="space-y-4"
               >
-                <h3 className="text-sm font-semibold text-violet-400">Abstract</h3>
+                <h3 className="text-sm font-semibold" style={{ color: 'var(--os-primary)' }}>Abstract</h3>
                 {paper.abstract.split('\n\n').map((para, i) => (
-                  <p key={i} className="text-sm text-gray-300 leading-relaxed">
+                  <p key={i} className="text-sm text-[var(--os-text)] leading-relaxed">
                     {para}
                   </p>
                 ))}
                 {paper.award && (
-                  <div className="mt-4 p-3 rounded-lg border border-yellow-500/30 bg-yellow-500/5 space-y-2">
+                  <div
+                    className="mt-4 p-3.5 rounded-2xl border space-y-2"
+                    style={{ borderColor: 'var(--os-secondary)', background: 'var(--os-chip-2)' }}
+                  >
                     <div className="flex items-center gap-2">
-                      <span className="text-yellow-400 text-lg">🏆</span>
+                      <span className="text-lg">🏆</span>
                       <div>
-                        <div className="text-xs font-semibold text-yellow-400">{paper.award}</div>
-                        <div className="text-[10px] text-gray-500">{paper.conference}</div>
+                        <div className="text-xs font-semibold" style={{ color: 'var(--os-secondary)' }}>{paper.award}</div>
+                        <div className="text-[11px] text-[var(--os-muted)]">{paper.conference}</div>
                       </div>
                     </div>
                     {paper.certificateUrl && (
@@ -101,7 +108,8 @@ export function PaperViewer({ paper }: { paper: ResearchPaper }) {
                         href={paper.certificateUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs text-yellow-400 hover:text-yellow-300 hover:underline transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium hover:underline transition-colors"
+                        style={{ color: 'var(--os-secondary)' }}
                       >
                         🎖️ View Certificate →
                       </a>
@@ -112,39 +120,53 @@ export function PaperViewer({ paper }: { paper: ResearchPaper }) {
             )}
             {activeTab === 'Authors' && (
               <motion.div key="authors" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                <h3 className="text-sm font-semibold text-violet-400 mb-3">Authors</h3>
+                <h3 className="text-sm font-semibold mb-3" style={{ color: 'var(--os-primary)' }}>Authors</h3>
                 <div className="space-y-2">
-                  {paper.authors.map((author, i) => (
-                    <div key={i} className="flex items-center gap-3 p-3 rounded-lg bg-white/3 border border-white/5">
-                      <div className="w-8 h-8 rounded-full bg-violet-600/30 flex items-center justify-center text-sm font-bold text-violet-400">
-                        {author[0]}
-                      </div>
-                      <div>
-                        <div className={`text-sm font-medium ${author.toLowerCase().includes('subhash') ? 'text-violet-300' : 'text-white'}`}>
-                          {author}
+                  {paper.authors.map((author, i) => {
+                    const isSubhash = author.toLowerCase().includes('subhash');
+                    return (
+                      <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-[var(--os-glass-border)]">
+                        <div
+                          className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold"
+                          style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
+                        >
+                          {author[0]}
                         </div>
-                        {author.toLowerCase().includes('subhash') && (
-                          <div className="text-[10px] text-violet-500">Amrita Vishwa Vidyapeetham, Chennai</div>
-                        )}
+                        <div>
+                          <div
+                            className="text-sm font-medium"
+                            style={{ color: isSubhash ? 'var(--os-primary)' : 'var(--os-text)' }}
+                          >
+                            {author}
+                          </div>
+                          {isSubhash && (
+                            <div className="text-[11px] text-[var(--os-muted)]">Amrita Vishwa Vidyapeetham, Chennai</div>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </motion.div>
             )}
             {activeTab === 'Keywords' && (
               <motion.div key="keywords" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                <h3 className="text-sm font-semibold text-violet-400 mb-3">Keywords</h3>
+                <h3 className="text-sm font-semibold mb-3" style={{ color: 'var(--os-primary)' }}>Keywords</h3>
                 <div className="flex flex-wrap gap-2">
                   {paper.keywords.map(kw => (
-                    <span key={kw} className="skill-badge">{kw}</span>
+                    <span
+                      key={kw}
+                      className="text-xs px-3 py-1 rounded-full bg-white/5 border border-[var(--os-glass-border)] text-[var(--os-text)]"
+                    >
+                      {kw}
+                    </span>
                   ))}
                 </div>
               </motion.div>
             )}
             {activeTab === 'Metrics' && (
               <motion.div key="metrics" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                <h3 className="text-sm font-semibold text-violet-400 mb-3">Metrics</h3>
+                <h3 className="text-sm font-semibold mb-3" style={{ color: 'var(--os-primary)' }}>Metrics</h3>
                 <div className="grid grid-cols-2 gap-3">
                   {[
                     { label: 'Citations', value: '0' },
@@ -153,8 +175,8 @@ export function PaperViewer({ paper }: { paper: ResearchPaper }) {
                     { label: 'Downloads', value: '38' },
                   ].map(m => (
                     <div key={m.label} className="glass-card p-3 text-center">
-                      <div className="text-xl font-bold text-violet-400 font-mono">{m.value}</div>
-                      <div className="text-[10px] text-gray-500 mt-1">{m.label}</div>
+                      <div className="text-xl font-bold" style={{ color: 'var(--os-primary)' }}>{m.value}</div>
+                      <div className="text-[11px] text-[var(--os-muted)] mt-1">{m.label}</div>
                     </div>
                   ))}
                 </div>
@@ -162,10 +184,15 @@ export function PaperViewer({ paper }: { paper: ResearchPaper }) {
             )}
             {!['Abstract', 'Authors', 'Keywords', 'Metrics'].includes(activeTab) && (
               <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                <p className="text-sm text-gray-500 font-mono">// {activeTab} section — content available in full paper</p>
+                <p className="text-sm text-[var(--os-muted)]">{activeTab} section — full content available in IEEE publication.</p>
                 {paper.pdfUrl && (
-                  <a href={paper.pdfUrl} target="_blank" rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 mt-3 text-xs text-violet-400 hover:underline">
+                  <a
+                    href={paper.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 mt-3 text-xs hover:underline"
+                    style={{ color: 'var(--os-primary)' }}
+                  >
                     → View in IEEE Xplore
                   </a>
                 )}

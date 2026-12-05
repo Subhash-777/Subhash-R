@@ -1,90 +1,131 @@
 'use client';
-import { useEffect, useState } from 'react';
 import { SKILL_CATEGORIES } from '@/data/skills';
-
-// Flatten all skills and limit to fit perfectly
-const ALL_SKILLS = SKILL_CATEGORIES.flatMap(cat => cat.skills).slice(0, 21);
-
 import {
-  SiPython, SiCplusplus, SiJavascript, SiTypescript, SiDocker, SiKubernetes,
-  SiGit, SiGnubash, SiFastapi, SiReact, SiNextdotjs, SiPostgresql,
-  SiMongodb, SiNodedotjs, SiOpenai, SiPytorch, SiTensorflow, SiApachekafka,
-  SiApachespark, SiMysql
+  SiPython,
+  SiJavascript,
+  SiTypescript,
+  SiDocker,
+  SiGit,
+  SiFastapi,
+  SiReact,
+  SiNextdotjs,
+  SiPostgresql,
+  SiMongodb,
+  SiNodedotjs,
+  SiPytorch,
+  SiMysql,
+  SiSupabase,
+  SiTailwindcss,
+  SiVite,
+  SiExpo,
+  SiExpress,
+  SiGraphql,
+  SiOpencv,
+  SiScikitlearn,
+  SiHuggingface,
+  SiMlflow,
+  SiVercel,
+  SiGithubactions,
 } from 'react-icons/si';
-import { FaJava, FaLinux, FaDatabase, FaBrain, FaNetworkWired, FaLink, FaAws, FaBook } from 'react-icons/fa';
+import { FaLinux, FaDatabase } from 'react-icons/fa';
 
-// Map skills to icons
+const ALL_SKILLS = SKILL_CATEGORIES.flatMap((cat) => cat.skills).slice(0, 18);
+
 const SKILL_ICONS: Record<string, React.ReactNode> = {
-  'Python': <SiPython className="text-[#3776AB]" />,
-  'C++': <SiCplusplus className="text-[#00599C]" />,
-  'JavaScript': <SiJavascript className="text-[#F7DF1E]" />,
-  'TypeScript': <SiTypescript className="text-[#3178C6]" />,
-  'Java': <FaJava className="text-[#007396]" />,
-  'SQL': <FaDatabase className="text-[#CC292B]" />,
-  'Linux': <FaLinux className="text-[#FCC624]" />,
-  'Docker': <SiDocker className="text-[#2496ED]" />,
-  'Kubernetes': <SiKubernetes className="text-[#326CE5]" />,
-  'AWS': <FaAws className="text-[#FF9900]" />,
-  'Git': <SiGit className="text-[#F05032]" />,
-  'Shell': <SiGnubash className="text-[#4EAA25]" />,
-  'FastAPI': <SiFastapi className="text-[#009688]" />,
-  'React': <SiReact className="text-[#61DAFB]" />,
-  'Next.js': <SiNextdotjs className="text-white" />,
-  'PostgreSQL': <SiPostgresql className="text-[#4169E1]" />,
-  'MongoDB': <SiMongodb className="text-[#47A248]" />,
-  'Node.js': <SiNodedotjs className="text-[#339939]" />,
-  'System Design': <FaNetworkWired className="text-gray-400" />,
-  'RAG': <FaBook className="text-[#8b5cf6]" />,
-  'LangChain': <FaLink className="text-gray-300" />,
-  'LLM': <FaBrain className="text-[#a855f7]" />,
-  'OpenAI': <SiOpenai className="text-white" />,
-  'PyTorch': <SiPytorch className="text-[#EE4C2C]" />,
-  'TensorFlow': <SiTensorflow className="text-[#FF6F00]" />,
-  'Apache Kafka': <SiApachekafka className="text-[#231F20]" />,
-  'Apache Spark': <SiApachespark className="text-[#E25A1C]" />,
-  'Hadoop': <FaDatabase className="text-[#FFE000]" />,
-  'MySQL': <SiMysql className="text-[#4479A1]" />,
+  Python: <SiPython />,
+  JavaScript: <SiJavascript />,
+  TypeScript: <SiTypescript />,
+  SQL: <FaDatabase />,
+  Linux: <FaLinux />,
+  'Next.js': <SiNextdotjs />,
+  'Next.js 16': <SiNextdotjs />,
+  React: <SiReact />,
+  'React Native (Expo)': <SiExpo />,
+  Vite: <SiVite />,
+  'Tailwind CSS v4': <SiTailwindcss />,
+  'Node.js': <SiNodedotjs />,
+  'Express.js': <SiExpress />,
+  FastAPI: <SiFastapi />,
+  GraphQL: <SiGraphql />,
+  PostgreSQL: <SiPostgresql />,
+  Supabase: <SiSupabase />,
+  MySQL: <SiMysql />,
+  MongoDB: <SiMongodb />,
+  Docker: <SiDocker />,
+  'Docker Compose': <SiDocker />,
+  'GitHub Actions': <SiGithubactions />,
+  Vercel: <SiVercel />,
+  Git: <SiGit />,
+  PyTorch: <SiPytorch />,
+  'scikit-learn': <SiScikitlearn />,
+  OpenCV: <SiOpencv />,
+  'Hugging Face': <SiHuggingface />,
+  MLflow: <SiMlflow />,
 };
 
 export function SkillsPanel() {
-  const [visible, setVisible] = useState<boolean[]>([]);
-
-  useEffect(() => {
-    // Stagger badges from center outward
-    ALL_SKILLS.forEach((_, i) => {
-      setTimeout(() => {
-        setVisible(prev => {
-          const next = [...prev];
-          next[i] = true;
-          return next;
-        });
-      }, 200 + i * 55);
-    });
-  }, []);
-
   return (
-    <div className="glass-card p-5 border-white/5 rounded-2xl w-full flex flex-col flex-1">
-      {/* Header */}
-      <div className="flex items-center gap-2 mb-4 shrink-0">
-        <span className="text-gray-400 text-[11px] font-mono font-bold">&lt; <span className="text-gray-200">skills.sh</span> /&gt;</span>
+    <div className="glass-card p-5 w-full flex flex-col flex-1 justify-between gap-4">
+      <div>
+        <div className="flex items-center justify-between mb-3.5">
+          <h2 className="text-base font-bold text-[var(--os-text)]">Core stack</h2>
+          <span className="text-[11px] text-[var(--os-muted)]">Repo-verified</span>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
+          {ALL_SKILLS.map((rawSkill, i) => {
+            const label = rawSkill === 'Next.js 16/14' ? 'Next.js 16' : rawSkill;
+            // Strictly 3-tone tertiary chip palette for top 6, neutral frosted pills for the rest
+            let pillStyle: React.CSSProperties = {
+              background: 'rgba(255, 255, 255, 0.06)',
+              color: 'var(--os-text)',
+              borderColor: 'var(--os-glass-border)',
+            };
+            if (i < 2) {
+              pillStyle = {
+                background: 'var(--os-chip-1)',
+                color: 'var(--os-chip-1-fg)',
+                borderColor: 'transparent',
+              };
+            } else if (i < 4) {
+              pillStyle = {
+                background: 'var(--os-chip-2)',
+                color: 'var(--os-chip-2-fg)',
+                borderColor: 'transparent',
+              };
+            } else if (i < 6) {
+              pillStyle = {
+                background: 'var(--os-chip-3)',
+                color: 'var(--os-chip-3-fg)',
+                borderColor: 'transparent',
+              };
+            }
+
+            return (
+              <span
+                key={rawSkill}
+                style={pillStyle}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border transition-transform hover:scale-[1.03]"
+              >
+                <span className="text-xs opacity-90">{SKILL_ICONS[label] || SKILL_ICONS[rawSkill]}</span>
+                <span>{label}</span>
+              </span>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Badge grid */}
-      <div className="flex flex-wrap gap-2 pb-2 flex-1 content-start">
-        {ALL_SKILLS.map((skill, i) => (
-          <span
-            key={skill}
-            className="flex items-center gap-2 px-2.5 py-1 bg-[#120a21]/50 border border-white/10 rounded-full text-[10px] text-gray-300 font-mono"
-            style={{
-              opacity: visible[i] ? 1 : 0,
-              transform: visible[i] ? 'translateY(0) scale(1)' : 'translateY(12px) scale(0.85)',
-              transition: `opacity 0.3s ease, transform 0.3s ease`,
-            }}
-          >
-            {SKILL_ICONS[skill]}
-            {skill}
-          </span>
-        ))}
+      {/* Compact Language Mix Monitor */}
+      <div className="pt-3 border-t border-[var(--os-glass-border)]">
+        <div className="flex items-center justify-between text-[11px] text-[var(--os-muted)] mb-1.5">
+          <span>Language mix across 26 repos</span>
+          <span className="text-[var(--os-text)] font-medium">TS 55% · Py 30% · SQL/C 15%</span>
+        </div>
+        <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden flex gap-0.5">
+          <div className="h-full rounded-full" style={{ width: '55%', backgroundColor: 'var(--os-primary)' }} />
+          <div className="h-full rounded-full" style={{ width: '30%', backgroundColor: 'var(--os-secondary)' }} />
+          <div className="h-full rounded-full" style={{ width: '15%', backgroundColor: 'var(--os-tertiary)' }} />
+        </div>
       </div>
     </div>
   );

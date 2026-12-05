@@ -13,14 +13,15 @@ export default function ContactPage() {
       <div className="w-full max-w-[1150px] flex flex-col gap-4 my-auto">
 
         {/* Mobile Tab Switcher (< lg) */}
-        <div className="flex lg:hidden items-center justify-center p-1 bg-black/40 border border-white/10 rounded-2xl max-w-[400px] w-full mx-auto">
+        <div className="flex lg:hidden items-center justify-center p-1 bg-[var(--os-glass)] border border-[var(--os-glass-border)] rounded-full max-w-[400px] w-full mx-auto">
           <button
             onClick={() => setMobileTab('info')}
-            className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-semibold transition-all ${
+            className="flex-1 flex items-center justify-center gap-2 py-2 rounded-full text-xs font-semibold transition-all"
+            style={
               mobileTab === 'info'
-                ? 'bg-violet-600 text-white shadow-md'
-                : 'text-gray-400 hover:text-white'
-            }`}
+                ? { backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)' }
+                : { color: 'var(--os-muted)' }
+            }
           >
             <UserCheck size={15} />
             <span>Direct Info</span>
@@ -28,11 +29,12 @@ export default function ContactPage() {
 
           <button
             onClick={() => setMobileTab('form')}
-            className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-semibold transition-all ${
+            className="flex-1 flex items-center justify-center gap-2 py-2 rounded-full text-xs font-semibold transition-all"
+            style={
               mobileTab === 'form'
-                ? 'bg-violet-600 text-white shadow-md'
-                : 'text-gray-400 hover:text-white'
-            }`}
+                ? { backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)' }
+                : { color: 'var(--os-muted)' }
+            }
           >
             <Mail size={15} />
             <span>Send Message</span>

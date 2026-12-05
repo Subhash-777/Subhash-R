@@ -19,14 +19,17 @@ const itemVariants = {
 
 const SectionHeader = ({ label }: { label: string }) => (
   <div className="flex items-center gap-4 mb-4">
-    <h2 className="text-xl font-bold text-white tracking-tight">{label}</h2>
-    <div className="flex-1 h-[1px] bg-gradient-to-r from-violet-500/50 to-transparent" />
+    <h2 className="text-xl font-bold text-[var(--os-text)] tracking-tight">{label}</h2>
+    <div
+      className="flex-1 h-[1px]"
+      style={{ background: 'linear-gradient(90deg, var(--os-primary), transparent)' }}
+    />
   </div>
 );
 
 const SKILLS = [
   { label: 'Languages', items: 'TypeScript · JavaScript · Python · SQL · C' },
-  { label: 'Frontend', items: 'Next.js 16/14 (App Router) · React · React Native (Expo) · Vite · Tailwind CSS v4 · Zustand · Framer Motion' },
+  { label: 'Frontend', items: 'Next.js 16 (App Router) · React · React Native (Expo) · Vite · Tailwind CSS v4 · Zustand · Framer Motion' },
   { label: 'Backend', items: 'Node.js · Express.js · FastAPI · REST APIs · WebSockets (Socket.IO) · GraphQL · Edge Functions · JWT' },
   { label: 'Databases & Storage', items: 'PostgreSQL (Supabase) · MySQL · MongoDB · Supabase Storage · pg_trgm' },
   { label: 'DevOps & Tools', items: 'Docker · Docker Compose · Git · GitHub Actions (CI/CD, Cron) · Nginx · Linux · Vercel · MLflow · DVC' },
@@ -95,24 +98,24 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
     >
       {/* ── Header ── */}
       <motion.div variants={itemVariants} className="flex flex-col items-center text-center mb-4">
-        <h1 className="text-4xl font-bold text-white mb-2 tracking-tight">
+        <h1 className="text-4xl font-bold text-[var(--os-text)] mb-2 tracking-tight">
           Subhash R
         </h1>
-        <div className="text-sm text-violet-400 font-medium mb-4 tracking-wide uppercase">
+        <div className="text-sm font-medium mb-4" style={{ color: 'var(--os-primary)' }}>
           {customRoleTitle || selectedRole}
         </div>
         
-        <div className="flex flex-wrap justify-center gap-4 text-[13px] text-gray-400 mb-6">
-          <span className="flex items-center gap-1.5"><MapPin size={14} className="text-violet-500" />Chennai, India</span>
-          <a href="tel:+919962187680" className="flex items-center gap-1.5 hover:text-white transition-colors">
-            <Phone size={14} className="text-violet-500" />+91 9962187680
+        <div className="flex flex-wrap justify-center gap-4 text-[13px] text-[var(--os-muted)] mb-6">
+          <span className="flex items-center gap-1.5"><MapPin size={14} style={{ color: 'var(--os-primary)' }} />Chennai, India</span>
+          <a href="tel:+919962187680" className="flex items-center gap-1.5 hover:text-[var(--os-text)] transition-colors">
+            <Phone size={14} style={{ color: 'var(--os-primary)' }} />+91 9962187680
           </a>
-          <a href="mailto:subhashravichandran7432@gmail.com" className="flex items-center gap-1.5 hover:text-white transition-colors">
-            <Mail size={14} className="text-violet-500" />Email
+          <a href="mailto:subhashravichandran7432@gmail.com" className="flex items-center gap-1.5 hover:text-[var(--os-text)] transition-colors">
+            <Mail size={14} style={{ color: 'var(--os-primary)' }} />Email
           </a>
         </div>
         
-        <div className="flex flex-wrap justify-center gap-4 text-[13px] font-medium">
+        <div className="flex flex-wrap justify-center gap-3 text-[13px] font-medium">
           {[
             { label: 'Portfolio', url: 'https://subhash-r.vercel.app' },
             { label: 'GitHub', url: 'https://github.com/Subhash-777' },
@@ -120,8 +123,8 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
             { label: 'LeetCode', url: 'https://leetcode.com/Subhash-777/' },
           ].map(l => (
             <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-violet-500/50 hover:bg-violet-500/10 hover:text-violet-300 transition-all flex items-center gap-1.5">
-              <ExternalLink size={12} />{l.label}
+              className="px-3.5 py-1.5 rounded-full bg-white/5 border border-[var(--os-glass-border)] hover:bg-white/10 text-[var(--os-text)] transition-all flex items-center gap-1.5">
+              <ExternalLink size={12} style={{ color: 'var(--os-primary)' }} />{l.label}
             </a>
           ))}
         </div>
@@ -129,12 +132,13 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
 
       {/* ── Education ── */}
       <motion.div variants={itemVariants} className="relative group">
-        <div className="absolute -inset-x-4 -inset-y-4 bg-white/[0.01] rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
         <SectionHeader label="Education" />
         <div className="flex items-start justify-between flex-wrap gap-2 mt-4">
           <div>
-            <div className="text-lg font-bold text-white tracking-tight">{EDUCATION[0].institution}</div>
-            <div className="text-sm text-gray-400 mt-1">{EDUCATION[0].degree} <span className="text-violet-500 mx-2">•</span> <span className="text-white">CGPA: {EDUCATION[0].gpa}</span></div>
+            <div className="text-lg font-bold text-[var(--os-text)] tracking-tight">{EDUCATION[0].institution}</div>
+            <div className="text-sm text-[var(--os-muted)] mt-1">
+              {EDUCATION[0].degree} <span style={{ color: 'var(--os-primary)' }} className="mx-2">•</span> <span className="text-[var(--os-text)] font-medium">CGPA: {EDUCATION[0].gpa}</span>
+            </div>
           </div>
           <div className="text-right">
             <span className="text-sm text-gray-500">Chennai, India</span>
@@ -175,19 +179,19 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
             <div key={proj.id} className="group/proj relative">
               <div className="flex items-start justify-between gap-4 mb-2">
                 <div>
-                  <div className="text-lg font-bold text-white flex items-center gap-3">
+                  <div className="text-lg font-bold text-[var(--os-text)] flex items-center gap-3">
                     {proj.title}
-                    <a href={proj.githubUrl} target="_blank" rel="noopener noreferrer" className="opacity-0 group-hover/proj:opacity-100 text-gray-500 hover:text-violet-400 transition-all">
+                    <a href={proj.githubUrl} target="_blank" rel="noopener noreferrer" className="opacity-0 group-hover/proj:opacity-100 text-[var(--os-muted)] hover:text-[var(--os-primary)] transition-all">
                       <Github size={16} />
                     </a>
                   </div>
-                  <div className="text-xs text-violet-400 font-mono mt-1 mb-3">{proj.stack.replace(/, /g, ' · ')}</div>
+                  <div className="text-xs font-medium mt-1 mb-3" style={{ color: 'var(--os-primary)' }}>{proj.stack.replace(/, /g, ' · ')}</div>
                 </div>
-                <div className="text-xs text-gray-500 font-medium tracking-wide flex-shrink-0 mt-1">{proj.date}</div>
+                <div className="text-xs text-[var(--os-muted)] font-medium tracking-wide flex-shrink-0 mt-1">{proj.date}</div>
               </div>
-              <ul className="space-y-2 pl-4 border-l-2 border-white/5 group-hover/proj:border-violet-500/30 transition-colors">
+              <ul className="space-y-2 pl-4 border-l-2 border-[var(--os-glass-border)] transition-colors">
                 {proj.bullets.map((bullet, i) => (
-                  <li key={i} className="text-[13px] text-gray-300 leading-relaxed relative before:content-[''] before:absolute before:-left-[21px] before:top-2 before:w-1.5 before:h-1.5 before:bg-violet-500/50 before:rounded-full">
+                  <li key={i} className="text-[13px] text-[var(--os-text)] leading-relaxed relative before:content-[''] before:absolute before:-left-[21px] before:top-2 before:w-1.5 before:h-1.5 before:bg-[var(--os-primary)] before:rounded-full">
                     {bullet
                       .replace(/\$\\to\$/g, ' → ')
                       .replace(/\$\\kappa\$/g, 'κ')
@@ -209,18 +213,29 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
         <SectionHeader label="Publications & Research" />
         <div className="mt-4 space-y-4">
           {PUBLICATIONS.map(pub => (
-            <div key={pub.tag} className="bg-white/[0.02] border border-white/5 p-4 rounded-xl flex gap-4">
-              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-violet-500/10 flex items-center justify-center text-violet-400 font-bold text-xs">
+            <div key={pub.tag} className="bg-white/5 border border-[var(--os-glass-border)] p-4 rounded-2xl flex gap-4">
+              <div
+                className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs"
+                style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
+              >
                 {pub.tag}
               </div>
               <div>
-                <div className="text-sm font-bold text-white leading-snug">{pub.title}</div>
-                <div className="text-[13px] text-gray-400 mt-1">
+                <div className="text-sm font-bold text-[var(--os-text)] leading-snug">{pub.title}</div>
+                <div className="text-[13px] text-[var(--os-muted)] mt-1">
                   {pub.venue}
-                  {pub.award && <span className="text-yellow-400 font-medium ml-2 px-2 py-0.5 rounded-full bg-yellow-500/10 text-[11px] border border-yellow-500/20">🏆 {pub.award}</span>}
+                  {pub.award && (
+                    <span
+                      className="font-medium ml-2 px-2 py-0.5 rounded-full text-[11px]"
+                      style={{ background: 'var(--os-chip-2)', color: 'var(--os-secondary)' }}
+                    >
+                      🏆 {pub.award}
+                    </span>
+                  )}
                 </div>
                 <a href={pub.doiUrl} target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] text-violet-400 hover:text-violet-300 mt-2 font-mono">
+                  className="inline-flex items-center gap-1 text-[11px] hover:underline mt-2"
+                  style={{ color: 'var(--os-primary)' }}>
                   <ExternalLink size={10} /> DOI: {pub.doi}
                 </a>
               </div>
@@ -234,13 +249,13 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
         <SectionHeader label="Achievements" />
         <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
           {ACHIEVEMENTS.map((a, i) => (
-            <div key={i} className="p-4 rounded-xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-colors">
+            <div key={i} className="p-4 rounded-2xl border border-[var(--os-glass-border)] bg-white/5 hover:bg-white/[0.07] transition-colors">
               <div className="flex justify-between items-start mb-2">
-                <div className="text-sm font-bold text-white">{a.title}</div>
-                <div className="text-xs text-gray-500">{a.year}</div>
+                <div className="text-sm font-bold text-[var(--os-text)]">{a.title}</div>
+                <div className="text-xs text-[var(--os-muted)]">{a.year}</div>
               </div>
-              <div className="text-[11px] text-violet-400 mb-2 font-medium">{a.event}</div>
-              <div className="text-[13px] text-gray-400 leading-relaxed">{a.bullet}</div>
+              <div className="text-[11px] mb-2 font-medium" style={{ color: 'var(--os-primary)' }}>{a.event}</div>
+              <div className="text-[13px] text-[var(--os-muted)] leading-relaxed">{a.bullet}</div>
             </div>
           ))}
         </div>
@@ -251,13 +266,14 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
         <SectionHeader label="Certifications" />
         <div className="mt-4 flex flex-wrap gap-2">
           {CERTIFICATIONS.map((cert, i) => (
-            <div key={i} className="px-3 py-2 rounded-lg bg-white/5 text-[13px] text-gray-300 border border-white/5">
+            <div key={i} className="px-3 py-2 rounded-xl bg-white/5 text-[13px] text-[var(--os-text)] border border-[var(--os-glass-border)]">
               {cert}
             </div>
           ))}
           <a href="https://drive.google.com/drive/folders/1bT21k_daffiNjxOZ8LUu7qmINlcJuSgU?usp=drive_link"
             target="_blank" rel="noopener noreferrer" 
-            className="px-3 py-2 rounded-lg bg-violet-500/10 text-[13px] text-violet-300 border border-violet-500/20 hover:bg-violet-500/20 transition-colors flex items-center gap-1.5">
+            className="px-3 py-2 rounded-xl text-[13px] font-medium transition-colors flex items-center gap-1.5"
+            style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}>
             View All Credentials <ExternalLink size={12} />
           </a>
         </div>

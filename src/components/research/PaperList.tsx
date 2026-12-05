@@ -7,19 +7,9 @@ export function PaperList({ selected, onSelect }: { selected: ResearchPaper; onS
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-white/5">
-        <span className="text-[10px] font-semibold text-gray-500 tracking-widest uppercase">Research Papers</span>
-        <div className="flex gap-2 text-gray-600 text-xs">
-          <button>+</button>
-          <button>↺</button>
-          <button>▾</button>
-        </div>
-      </div>
-
-      {/* Count */}
-      <div className="px-4 py-2 border-b border-white/5">
-        <span className="text-[10px] text-gray-500 font-mono">Total Papers</span>
-        <span className="ml-2 text-xs font-bold text-violet-400">{PAPERS.length}</span>
+      <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--os-glass-border)]">
+        <span className="text-xs font-semibold text-[var(--os-muted)]">Research papers</span>
+        <span className="text-xs font-bold" style={{ color: 'var(--os-primary)' }}>{PAPERS.length}</span>
       </div>
 
       {/* Paper cards */}
@@ -31,29 +21,33 @@ export function PaperList({ selected, onSelect }: { selected: ResearchPaper; onS
               key={paper.id}
               onClick={() => onSelect(paper)}
               whileHover={{ backgroundColor: 'rgba(255,255,255,0.03)' }}
-              className={`w-full text-left px-4 py-3 transition-all border-l-2 cursor-pointer
-                ${isActive
-                  ? 'border-violet-500 bg-violet-500/10'
-                  : 'border-transparent'
-                }`}
+              className="w-full text-left px-4 py-3 transition-all border-l-2 cursor-pointer"
+              style={
+                isActive
+                  ? { borderColor: 'var(--os-primary)', background: 'var(--os-chip-1)' }
+                  : { borderColor: 'transparent' }
+              }
             >
               {/* Active indicator + icon */}
               <div className="flex items-start gap-2 mb-1">
                 {isActive && (
-                  <div className="w-2 h-2 rounded-full bg-violet-500 mt-0.5 flex-shrink-0 animate-pulse" />
+                  <div className="w-2 h-2 rounded-full mt-1 flex-shrink-0 animate-pulse" style={{ background: 'var(--os-primary)' }} />
                 )}
-                <FileText size={14} className={isActive ? 'text-violet-400' : 'text-gray-500'} />
-                <span className={`text-xs leading-tight font-medium ${isActive ? 'text-violet-200' : 'text-gray-300'}`}>
+                <FileText size={14} style={{ color: isActive ? 'var(--os-primary)' : 'var(--os-muted)' }} />
+                <span
+                  className="text-xs leading-tight font-medium"
+                  style={{ color: isActive ? 'var(--os-text)' : 'var(--os-muted)' }}
+                >
                   {paper.title}
                 </span>
               </div>
 
               {/* PDF badge */}
-              <div className="flex items-center gap-1 ml-6 mb-1">
+              <div className="flex items-center gap-1.5 ml-6 mb-1">
                 <span className="text-[9px] border border-red-500/40 text-red-400 px-1.5 py-0.5 rounded">PDF</span>
                 {paper.award && (
-                  <span className="flex items-center gap-1 text-[9px] text-yellow-400">
-                    <Trophy size={8} /> Best Paper
+                  <span className="flex items-center gap-1 text-[10px] font-medium" style={{ color: 'var(--os-secondary)' }}>
+                    <Trophy size={9} /> Best Paper
                   </span>
                 )}
               </div>

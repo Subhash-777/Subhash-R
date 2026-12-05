@@ -8,26 +8,41 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        os: {
+          base: 'var(--os-base)',
+          baseAlt: 'var(--os-base-alt)',
+          glass: 'var(--os-glass)',
+          glassStrong: 'var(--os-glass-strong)',
+          border: 'var(--os-glass-border)',
+          primary: 'var(--os-primary)',
+          primaryFg: 'var(--os-primary-fg)',
+          secondary: 'var(--os-secondary)',
+          tertiary: 'var(--os-tertiary)',
+          text: 'var(--os-text)',
+          muted: 'var(--os-muted)',
+          success: 'var(--os-success)',
+        },
         bg: {
-          primary: '#09090f',
-          secondary: '#0d0d1a',
-          tertiary: '#12121f',
+          primary: 'var(--os-base)',
+          secondary: 'var(--os-base-alt)',
+          tertiary: 'var(--os-glass-strong)',
         },
         accent: {
-          primary: '#7c3aed',
-          secondary: '#8b5cf6',
-          glow: '#6d28d9',
+          primary: 'var(--os-primary)',
+          secondary: 'var(--os-tertiary)',
+          glow: 'var(--os-primary)',
         },
         terminal: {
-          green: '#22c55e',
-          prompt: '#8b5cf6',
+          green: 'var(--os-success)',
+          prompt: 'var(--os-primary)',
           text: '#e2e8f0',
-          comment: '#64748b',
+          comment: '#94a3b8',
         },
       },
       fontFamily: {
         mono: ['JetBrains Mono', 'Geist Mono', 'Fira Code', 'monospace'],
-        sans: ['Inter', 'SF Pro Display', 'system-ui', 'sans-serif'],
+        sans: ['Gabarito', 'Noto Sans Tamil', 'system-ui', 'sans-serif'],
+        tamil: ['Noto Sans Tamil', 'Gabarito', 'sans-serif'],
       },
       animation: {
         blink: 'blink 1s step-end infinite',
@@ -53,4 +68,4 @@ module.exports = {
     },
   },
   plugins: [],
-}
+};

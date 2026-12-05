@@ -43,50 +43,60 @@ export function ProfileSidebar() {
     <div className="flex flex-col gap-4 h-full overflow-hidden p-4 pb-24">
 
       {/* ATS Score Widget */}
-      <div className="glass-card p-4 border border-white/5">
-        <div className="text-[10px] font-semibold text-gray-400 mb-3 uppercase tracking-wider">ATS Match Score</div>
+      <div className="glass-card p-4">
+        <div className="text-xs font-semibold text-[var(--os-muted)] mb-3">ATS match score</div>
         {/* Score Bar */}
-        <div className="relative h-3 bg-white/5 rounded-full overflow-hidden mb-2">
+        <div className="relative h-2.5 bg-white/10 rounded-full overflow-hidden mb-2">
           <motion.div
-            className={`h-full rounded-full ${
-              atsResult.score >= 90 ? 'bg-green-500' :
-              atsResult.score >= 75 ? 'bg-yellow-500' :
-              'bg-orange-500'
-            }`}
+            className="h-full rounded-full"
+            style={{
+              backgroundColor:
+                atsResult.score >= 85 ? 'var(--os-success)' :
+                atsResult.score >= 70 ? 'var(--os-primary)' :
+                'var(--os-secondary)',
+            }}
             initial={{ width: 0 }}
             animate={{ width: `${atsResult.score}%` }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
           />
         </div>
         <div className="flex items-center justify-between mb-3">
-          <span className={`text-xl font-bold font-mono ${
-            atsResult.score >= 90 ? 'text-green-400' :
-            atsResult.score >= 75 ? 'text-yellow-400' :
-            'text-orange-400'
-          }`}>
+          <span
+            className="text-xl font-bold"
+            style={{
+              color:
+                atsResult.score >= 85 ? 'var(--os-success)' :
+                atsResult.score >= 70 ? 'var(--os-primary)' :
+                'var(--os-secondary)',
+            }}
+          >
             {atsResult.score}%
           </span>
-          <span className={`text-[10px] font-medium ${
-            atsResult.score >= 90 ? 'text-green-400' :
-            atsResult.score >= 75 ? 'text-yellow-400' :
-            'text-orange-400'
-          }`}>
+          <span
+            className="text-xs font-medium"
+            style={{
+              color:
+                atsResult.score >= 85 ? 'var(--os-success)' :
+                atsResult.score >= 70 ? 'var(--os-primary)' :
+                'var(--os-secondary)',
+            }}
+          >
             {atsResult.label}
           </span>
         </div>
-        <div className="text-[10px] text-gray-500 mb-2">{selectedRole}</div>
+        <div className="text-[11px] text-[var(--os-muted)] mb-2">{selectedRole}</div>
         {/* Matched Keywords */}
         <div className="space-y-1">
           {atsResult.matched.slice(0, 4).map(kw => (
-            <div key={kw} className="flex items-center gap-1.5 text-[10px]">
-              <Check size={10} className="text-green-400" />
-              <span className="text-gray-300">{kw} found</span>
+            <div key={kw} className="flex items-center gap-1.5 text-[11px]">
+              <Check size={11} style={{ color: 'var(--os-success)' }} />
+              <span className="text-[var(--os-text)]">{kw} found</span>
             </div>
           ))}
           {atsResult.missing.slice(0, 2).map(kw => (
-            <div key={kw} className="flex items-center gap-1.5 text-[10px]">
-              <Circle size={10} className="text-gray-600" />
-              <span className="text-gray-500">{kw} missing</span>
+            <div key={kw} className="flex items-center gap-1.5 text-[11px]">
+              <Circle size={10} style={{ color: 'var(--os-secondary)' }} />
+              <span className="text-[var(--os-muted)]">{kw} missing</span>
             </div>
           ))}
         </div>
@@ -94,20 +104,22 @@ export function ProfileSidebar() {
 
       {/* Role Fit Badges */}
       <div className="glass-card p-4">
-        <div className="text-[10px] font-semibold text-gray-400 mb-3 uppercase tracking-wider">Role Fit</div>
+        <div className="text-xs font-semibold text-[var(--os-muted)] mb-3">Role fit</div>
         <div className="mb-2">
-          <span className="inline-flex items-center gap-1.5 text-[10px] bg-violet-600/30 text-violet-300 border border-violet-500/30 px-2 py-1 rounded-full font-medium">
+          <span
+            className="inline-flex items-center gap-1.5 text-[11px] px-3 py-1 rounded-full font-semibold"
+            style={{ backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)' }}
+          >
             {selectedRole}
           </span>
         </div>
-        <div className="text-[9px] text-gray-500 mb-2">Suggested combos:</div>
-        <div className="flex flex-wrap gap-1">
+        <div className="text-[11px] text-[var(--os-muted)] mb-2">Suggested combos</div>
+        <div className="flex flex-wrap gap-1.5">
           {suggestedRoles.map(role => (
             <button
               key={role}
               onClick={() => handleRoleClick(role)}
-              className="text-[9px] bg-white/5 text-gray-400 hover:text-violet-300 hover:bg-violet-500/10
-                border border-white/5 hover:border-violet-500/30 px-2 py-0.5 rounded-full transition-all"
+              className="text-[10px] bg-white/5 text-[var(--os-muted)] hover:text-[var(--os-text)] hover:bg-white/10 border border-[var(--os-glass-border)] px-2.5 py-1 rounded-full transition-all"
             >
               {role}
             </button>
@@ -117,7 +129,7 @@ export function ProfileSidebar() {
 
       {/* Quick Actions */}
       <div className="glass-card p-4">
-        <div className="text-[10px] font-semibold text-gray-400 mb-3 uppercase tracking-wider">Quick Actions</div>
+        <div className="text-xs font-semibold text-[var(--os-muted)] mb-3">Quick actions</div>
         <div className="space-y-1">
           {quickActions.map(({ label, href, icon }) => (
             <a
@@ -128,10 +140,10 @@ export function ProfileSidebar() {
               className="flex items-center gap-2 py-1.5 px-2 rounded-lg hover:bg-white/5 transition-colors group cursor-pointer"
             >
               <span className="text-sm">{icon}</span>
-              <span className="text-[11px] text-gray-400 group-hover:text-violet-300 transition-colors flex-1">
+              <span className="text-xs text-[var(--os-muted)] group-hover:text-[var(--os-primary)] transition-colors flex-1">
                 {label}
               </span>
-              <ExternalLink size={9} className="text-gray-600 group-hover:text-violet-400 transition-colors" />
+              <ExternalLink size={10} className="text-[var(--os-muted)] group-hover:text-[var(--os-primary)] transition-colors" />
             </a>
           ))}
         </div>

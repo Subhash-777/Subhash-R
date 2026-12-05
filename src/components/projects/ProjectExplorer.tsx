@@ -12,12 +12,12 @@ export function ProjectExplorer({ selected, onSelect }: { selected: Project; onS
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-white/5">
-        <span className="text-[10px] font-semibold text-gray-500 tracking-widest uppercase">Project Explorer</span>
-        <div className="flex gap-2 text-gray-600">
-          <button className="hover:text-gray-300 transition-colors text-xs" title="New">+</button>
-          <button className="hover:text-gray-300 transition-colors text-xs" title="Refresh">↺</button>
-          <button className="hover:text-gray-300 transition-colors text-xs" title="More">⋮</button>
+      <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--os-glass-border)]">
+        <span className="text-xs font-semibold text-[var(--os-muted)]">Project explorer</span>
+        <div className="flex gap-2 text-[var(--os-muted)]">
+          <button className="hover:text-[var(--os-text)] transition-colors text-xs" title="New">+</button>
+          <button className="hover:text-[var(--os-text)] transition-colors text-xs" title="Refresh">↺</button>
+          <button className="hover:text-[var(--os-text)] transition-colors text-xs" title="More">⋮</button>
         </div>
       </div>
 
@@ -30,15 +30,19 @@ export function ProjectExplorer({ selected, onSelect }: { selected: Project; onS
               key={project.id}
               onClick={() => onSelect(project)}
               whileHover={{ backgroundColor: 'rgba(255,255,255,0.03)' }}
-              className={`w-full text-left px-4 py-2.5 transition-colors cursor-pointer border-l-2
-                ${isActive
-                  ? 'border-violet-500 bg-violet-500/10'
-                  : 'border-transparent hover:border-white/10'
-                }`}
+              className="w-full text-left px-4 py-2.5 transition-colors cursor-pointer border-l-2"
+              style={
+                isActive
+                  ? { borderColor: 'var(--os-primary)', background: 'var(--os-chip-1)' }
+                  : { borderColor: 'transparent' }
+              }
             >
               <div className="flex items-center gap-2 mb-0.5">
                 <LanguageDot color={project.languageColor} />
-                <span className={`text-xs font-mono truncate font-medium ${isActive ? 'text-violet-300' : 'text-gray-300'}`}>
+                <span
+                  className="text-xs truncate font-medium"
+                  style={{ color: isActive ? 'var(--os-primary)' : 'var(--os-text)' }}
+                >
                   {project.name}
                 </span>
               </div>

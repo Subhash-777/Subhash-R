@@ -179,6 +179,26 @@ export function CommandPalette() {
         return;
       }
 
+      if (cmd.id === 'wallpapers') {
+        setPaletteOpen(false);
+        useAppStore.getState().setActiveOverlayApp('wallpapers');
+        return;
+      }
+
+      const themeCmdMap: Record<string, any> = {
+        'theme-pitlane': 'pitlane-rain',
+        'theme-moonlit': 'moonlit-web',
+        'theme-grandline': 'grand-line-dawn',
+        'theme-seireitei': 'seireitei-ink',
+        'theme-tactical': 'tactical-hud',
+        'theme-cinema': '35mm-tungsten',
+      };
+      if (themeCmdMap[cmd.id]) {
+        useAppStore.getState().setActiveThemeId(themeCmdMap[cmd.id]);
+        setPaletteOpen(false);
+        return;
+      }
+
       // Easter egg commands
       const eggOverlays = ['noir', 'binks', 'return-by-death', 'satella', 'gear5'];
       if (eggOverlays.includes(cmd.id)) {
@@ -367,17 +387,21 @@ export function CommandPalette() {
               label="Command Palette"
               className="rounded-2xl overflow-hidden shadow-2xl border border-white/10"
               style={{
-                background: 'rgba(20, 20, 35, 0.4)',
-                backdropFilter: 'blur(40px)',
-                WebkitBackdropFilter: 'blur(40px)',
-                boxShadow: '0 0 0 1px rgba(255, 255, 255, 0.05), 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 80px rgba(124, 58, 237, 0.15)',
+                background: 'var(--os-glass-strong)',
+                backdropFilter: 'blur(36px)',
+                WebkitBackdropFilter: 'blur(36px)',
+                borderColor: 'var(--os-glass-border)',
+                boxShadow: '0 25px 60px -12px rgba(0, 0, 0, 0.75)',
               }}
               shouldFilter={false} // We handle our own filtering via Fuse.js / mode matching
               loop
             >
               {/* Input Area */}
-              <div className="flex items-center gap-3 px-4 py-3 border-b border-white/[0.06]">
-                <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-violet-500/10 text-violet-400 shrink-0">
+              <div className="flex items-center gap-3 px-4 py-3 border-b border-[var(--os-glass-border)]">
+                <div
+                  className="flex items-center justify-center w-7 h-7 rounded-lg shrink-0"
+                  style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
+                >
                   <ModeIcon size={15} />
                 </div>
                 <Command.Input
@@ -385,18 +409,18 @@ export function CommandPalette() {
                   value={vimMode ? vimBuffer : query}
                   onValueChange={(v) => { if (!vimMode) setQuery(v); }}
                   onKeyDown={handleKeyDown}
-                  placeholder={vimMode ? ':' : 'Search anything...'}
-                  className="flex-1 bg-transparent border-none outline-none text-[14px] text-gray-200 placeholder:text-gray-600 font-mono"
+                  placeholder={vimMode ? ':' : 'Search anything, > commands, or ask AI...'}
+                  className="flex-1 bg-transparent border-none outline-none text-[14px] text-[var(--os-text)] placeholder:text-[var(--os-muted)]"
                   autoComplete="off"
                   spellCheck={false}
                 />
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="text-[9px] text-gray-600 font-mono px-1.5 py-0.5 rounded bg-white/[0.03] border border-white/[0.06]">
+                  <span className="text-[10px] text-[var(--os-muted)] px-2 py-0.5 rounded-full bg-white/5 border border-[var(--os-glass-border)]">
                     {MODE_LABELS[mode]}
                   </span>
                   <button
                     onClick={() => setPaletteOpen(false)}
-                    className="p-1 rounded-md hover:bg-white/5 text-gray-500 hover:text-gray-300 transition-colors"
+                    className="p-1 rounded-md hover:bg-white/10 text-[var(--os-muted)] hover:text-[var(--os-text)] transition-colors"
                   >
                     <X size={14} />
                   </button>
@@ -408,17 +432,21 @@ export function CommandPalette() {
                 
                 {/* Terminal Output */}
                 {terminalOutput.length > 0 && (
-                  <div className="px-4 py-3 border-b border-white/[0.04]">
+                  <div className="px-4 py-3 border-b border-[var(--os-glass-border)]">
                     <div className="font-mono text-[11px] space-y-0.5">
                       {terminalOutput.map((line, i) => (
-                        <div key={i} className={line.startsWith('>') ? 'text-violet-400' : line.startsWith('[') ? 'text-green-400' : 'text-gray-400'}>
+                        <div
+                          key={i}
+                          className={line.startsWith('[') ? 'text-emerald-400' : 'text-[var(--os-muted)]'}
+                          style={line.startsWith('>') ? { color: 'var(--os-primary)' } : undefined}
+                        >
                           {line}
                         </div>
                       ))}
                     </div>
                     {vimMode && (
-                      <div className="mt-1 text-[11px] font-mono text-gray-500">
-                        :{vimBuffer}<span className="animate-blink text-violet-400">▋</span>
+                      <div className="mt-1 text-[11px] font-mono text-[var(--os-muted)]">
+                        :{vimBuffer}<span className="animate-blink" style={{ color: 'var(--os-primary)' }}>▋</span>
                       </div>
                     )}
                   </div>
@@ -441,13 +469,13 @@ export function CommandPalette() {
               </div>
 
               {/* Footer */}
-              <div className="flex items-center justify-between px-4 py-2 border-t border-white/[0.06] text-[10px] text-gray-600">
+              <div className="flex items-center justify-between px-4 py-2 border-t border-[var(--os-glass-border)] text-[10px] text-[var(--os-muted)]">
                 <div className="flex items-center gap-3">
                   <span className="flex items-center gap-1"><ArrowUp size={10} /><ArrowDown size={10} /> navigate</span>
                   <span className="flex items-center gap-1"><CornerDownLeft size={10} /> select</span>
                   <span>esc close</span>
                 </div>
-                <span className="text-violet-500/60 font-mono">SubhashOS v1.0</span>
+                <span className="font-medium" style={{ color: 'var(--os-primary)' }}>SubhashOS v2.0</span>
               </div>
             </Command>
           </motion.div>

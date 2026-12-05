@@ -24,8 +24,8 @@ export function ResumeLeftSidebar() {
   }, []);
 
   const profileSummary = [
-    { label: 'Status', value: 'Available', valueClass: 'text-green-400' },
-    { label: 'Specialization', value: 'AI & Machine Learning', valueClass: 'text-violet-300' },
+    { label: 'Status', value: 'Available', valueClass: 'text-[var(--os-success)]' },
+    { label: 'Specialization', value: 'AI & Machine Learning', valueClass: 'text-[var(--os-primary)]' },
     { label: 'Location', value: 'Chennai, India', valueClass: 'text-gray-300' },
     { label: 'Experience', value: 'Fresher', valueClass: 'text-gray-300' },
     { label: 'Languages', value: 'English, Tamil', valueClass: 'text-gray-300' },
@@ -34,9 +34,9 @@ export function ResumeLeftSidebar() {
   return (
     <div className="flex flex-col gap-4 h-full overflow-y-auto p-4 pb-24">
       {/* Action Buttons */}
-      <div className="glass-card p-4 border border-violet-500/20 shadow-[0_0_15px_rgba(139,92,246,0.1)]">
-        <div className="text-[10px] font-semibold text-violet-400 mb-3 uppercase tracking-wider flex items-center gap-2">
-          Resume Actions
+      <div className="glass-card p-4">
+        <div className="text-xs font-semibold text-[var(--os-muted)] mb-3">
+          Resume actions
         </div>
         <div className="space-y-2">
           <button
@@ -50,21 +50,17 @@ export function ResumeLeftSidebar() {
                 openEditMode();
               }
             }}
-            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg border border-violet-500/50 text-violet-300
-              hover:bg-violet-500/10 transition-all text-xs font-medium group"
+            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-full border border-[var(--os-glass-border)] bg-white/5 text-[var(--os-text)] hover:bg-white/10 transition-all text-xs font-medium group"
           >
-            <Pencil size={14} className="group-hover:rotate-12 transition-transform" />
-            Edit Content
+            <Pencil size={14} className="group-hover:rotate-12 transition-transform" style={{ color: 'var(--os-primary)' }} />
+            Edit content
           </button>
           
           <button
             onClick={() => exportPDF(selectedProjects as any, selectedRole, customRoleTitle)}
             disabled={isExporting}
-            className={`w-full flex items-center justify-center gap-2 py-2.5 rounded-lg border text-xs font-medium transition-all ${
-              isExporting 
-                ? 'border-gray-500/30 text-gray-400 cursor-not-allowed bg-white/5' 
-                : 'border-white/10 text-gray-300 hover:border-violet-500/30 hover:text-violet-400 bg-white/[0.02]'
-            }`}
+            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-full text-xs font-semibold transition-all disabled:opacity-50"
+            style={{ backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)' }}
           >
             <Download size={14} className={isExporting ? 'animate-bounce' : ''} />
             {isExporting ? 'Compiling PDF...' : 'Download PDF'}

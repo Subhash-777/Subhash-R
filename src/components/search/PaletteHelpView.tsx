@@ -28,14 +28,17 @@ export function PaletteHelpView() {
               value={`help-${item.command}`}
               className="flex items-center gap-3 px-4 py-1.5 text-[12px] aria-selected:bg-white/[0.05] transition-colors cursor-pointer outline-none"
             >
-              <code className="text-violet-400 bg-violet-500/10 px-1.5 py-0.5 rounded text-[10px] font-mono min-w-[100px] shrink-0">
+              <code
+                className="px-1.5 py-0.5 rounded text-[10px] font-mono min-w-[100px] shrink-0"
+                style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
+              >
                 {item.command}
               </code>
-              <span className="text-gray-500 flex-1 truncate text-[11px] group-aria-selected:text-gray-300">
+              <span className="text-[var(--os-muted)] flex-1 truncate text-[11px]">
                 {item.description}
               </span>
               {item.aliases && item.aliases.length > 0 && (
-                <span className="text-[9px] text-gray-700 font-mono truncate max-w-[120px]">
+                <span className="text-[9px] text-[var(--os-muted)] font-mono truncate max-w-[120px] opacity-70">
                   aka: {item.aliases.slice(0, 2).join(', ')}
                 </span>
               )}
@@ -45,8 +48,8 @@ export function PaletteHelpView() {
       ))}
 
       <div className="px-4 py-3 text-center">
-        <div className="text-[10px] text-gray-600 font-mono">
-          💡 Tip: Prefix commands with <span className="text-violet-400">&gt;</span> in the search bar
+        <div className="text-[10px] text-[var(--os-muted)]">
+          💡 Tip: Prefix commands with <span style={{ color: 'var(--os-primary)' }}>&gt;</span> in the search bar
         </div>
       </div>
     </Command.List>

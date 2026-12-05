@@ -16,30 +16,31 @@ export function PublicationMeta({ paper }: { paper: ResearchPaper }) {
     <div className="flex flex-col gap-4 p-4 h-full overflow-y-auto">
       {/* Published in */}
       <div className="glass-card p-4">
-        <div className="text-[10px] text-gray-500 mb-1 uppercase tracking-wider">Published in:</div>
-        <div className="text-xs text-gray-300 leading-relaxed font-medium">{paper.conferenceFull}</div>
+        <div className="text-xs font-semibold text-[var(--os-muted)] mb-1">Published in</div>
+        <div className="text-xs text-[var(--os-text)] leading-relaxed font-medium">{paper.conferenceFull}</div>
       </div>
 
       {/* Metadata list */}
       <div className="glass-card p-4">
-        <div className="text-[10px] font-semibold text-gray-400 mb-3 uppercase tracking-wider">Publication Details</div>
+        <div className="text-xs font-semibold text-[var(--os-muted)] mb-3">Publication details</div>
         <div className="space-y-3">
           {metaItems.map(({ label, value, icon, href }) => (
-            <div key={label} className="flex items-start gap-3 border-b border-white/5 pb-3 last:border-0 last:pb-0">
+            <div key={label} className="flex items-start gap-3 border-b border-[var(--os-glass-border)] pb-3 last:border-0 last:pb-0">
               <span className="text-xs mt-0.5">{icon}</span>
               <div className="flex-1 min-w-0">
-                <div className="text-[10px] text-gray-500 mb-0.5">{label}</div>
+                <div className="text-[10px] text-[var(--os-muted)] mb-0.5">{label}</div>
                 {href ? (
                   <a
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs text-violet-400 hover:text-violet-300 hover:underline transition-colors break-all"
+                    className="text-xs hover:underline transition-colors break-all"
+                    style={{ color: 'var(--os-primary)' }}
                   >
                     {value}
                   </a>
                 ) : (
-                  <div className="text-xs text-gray-300 break-all">{value}</div>
+                  <div className="text-xs text-[var(--os-text)] break-all">{value}</div>
                 )}
               </div>
             </div>
@@ -53,8 +54,8 @@ export function PublicationMeta({ paper }: { paper: ResearchPaper }) {
           href={paper.pdfUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-violet-500/50
-            text-violet-400 hover:bg-violet-500/10 transition-colors text-sm font-medium"
+          className="flex items-center justify-center gap-2 w-full py-2.5 rounded-full text-sm font-semibold transition-transform active:scale-95"
+          style={{ backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)' }}
         >
           📄 View PDF on IEEE
         </a>
@@ -62,12 +63,12 @@ export function PublicationMeta({ paper }: { paper: ResearchPaper }) {
 
       {/* Award badge + Certificate */}
       {paper.award && (
-        <div className="glass-card p-4 border border-yellow-500/20 space-y-3">
+        <div className="glass-card p-4 space-y-3" style={{ borderColor: 'var(--os-secondary)' }}>
           <div className="flex items-center gap-2">
             <span className="text-2xl">🏆</span>
             <div>
-              <div className="text-xs font-bold text-yellow-400">{paper.award}</div>
-              <div className="text-[10px] text-gray-500">{paper.conference} · {paper.year}</div>
+              <div className="text-xs font-bold" style={{ color: 'var(--os-secondary)' }}>{paper.award}</div>
+              <div className="text-[10px] text-[var(--os-muted)]">{paper.conference} · {paper.year}</div>
             </div>
           </div>
           {paper.certificateUrl && (

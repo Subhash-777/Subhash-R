@@ -106,7 +106,7 @@ export const RESUME_TEMPLATE = `%-------------------------
 \\resumeSubHeadingListStart
   \\item\\small{
     \\textbf{Languages:} TypeScript, JavaScript, Python, SQL, C \\\\
-    \\textbf{Frontend:} Next.js 16/14 (App Router), React, React Native (Expo), Vite, Tailwind CSS (v4), Zustand, Framer Motion \\\\
+    \\textbf{Frontend:} Next.js 16 (App Router), React, React Native (Expo), Vite, Tailwind CSS (v4), Zustand, Framer Motion \\\\
     \\textbf{Backend:} Node.js, Express.js, FastAPI, REST APIs, WebSockets (Socket.IO), GraphQL, Edge Functions, JWT Authentication \\\\
     \\textbf{Databases \\& Storage:} PostgreSQL (Supabase), MySQL, MongoDB, Supabase Storage, pg\\_trgm \\\\
     \\textbf{DevOps, Cloud \\& Tools:} Docker, Docker Compose, Git, GitHub Actions (CI/CD, Cron), Nginx, Linux (Debian/Ubuntu), Vercel, MLflow, DVC \\\\

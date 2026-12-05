@@ -1,82 +1,196 @@
 'use client';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { Github, ThumbsDown, User, Search } from 'lucide-react';
+import { useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Search } from 'lucide-react';
 import { SystemTray } from './SystemTray';
-import { WorkspaceLabel } from './WorkspaceLabel';
-import { SearchBarTrigger } from '../search/SearchBarTrigger';
-import { useAppStore } from '@/store/app';
+import { useLiveClock } from '@/hooks/useLiveClock';
+import { useAppStore, OverlayApp } from '@/store/app';
+import { getThemePreset } from '@/lib/theme/themeRegistry';
+import { PLAYLIST } from '@/lib/audio/playerSingleton';
 
-const COUNTER_ITEMS = [
-  { icon: Github, value: 38 },
-  { icon: ThumbsDown, value: 0 },
-  { icon: User, value: 3 },
+const ROUTE_WORKSPACES = [
+  { num: 1, href: '/', label: 'Home' },
+  { num: 2, href: '/projects', label: 'Projects' },
+  { num: 3, href: '/research', label: 'Research' },
+  { num: 4, href: '/resume', label: 'Resume' },
+  { num: 5, href: '/contact', label: 'Contact' },
+];
+
+const UTILITY_WORKSPACES: { num: number; app: Exclude<OverlayApp, null | 'shutdown'>; label: string }[] = [
+  { num: 6, app: 'shell', label: 'Shell (zsh)' },
+  { num: 7, app: 'telemetry', label: 'Now & Telemetry' },
+  { num: 8, app: 'wallpapers', label: 'Wallpapers Studio' },
+  { num: 9, app: 'lab', label: 'AI / CV Lab' },
+  { num: 10, app: 'lock', label: 'Lock Vault' },
 ];
 
 export function Taskbar() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { formattedTime, formattedDate } = useLiveClock();
+  const [centerHovered, setCenterHovered] = useState(false);
+
+  const {
+    activeThemeId,
+    activeOverlayApp,
+    setActiveOverlayApp,
+    setWorkspaceDirection,
+    setPaletteOpen,
+    musicPlaying,
+    musicTrackIdx,
+  } = useAppStore();
+
+  const preset = getThemePreset(activeThemeId);
+  const currentTrack = PLAYLIST[musicTrackIdx] || PLAYLIST[0];
+  const currentRouteIdx = ROUTE_WORKSPACES.findIndex((w) => w.href === pathname);
+
+  const handleRouteSwitch = (href: string, targetIdx: number) => {
+    setActiveOverlayApp(null);
+    if (href === pathname) return;
+    setWorkspaceDirection(targetIdx >= currentRouteIdx ? 1 : -1);
+    router.push(href);
+  };
+
+  const handleUtilitySwitch = (app: Exclude<OverlayApp, null | 'shutdown'>) => {
+    setActiveOverlayApp(activeOverlayApp === app ? null : app);
+  };
+
   return (
     <header
-      className="fixed left-2 sm:left-4 right-2 sm:right-4 z-50 h-12 sm:h-14 flex items-center justify-between px-3 sm:px-4 rounded-full shadow-2xl transition-all duration-300"
-      style={{
-        top: 'calc(0.5rem + var(--sat, 0px))',
-        background: 'var(--taskbar-bg)',
-        backdropFilter: `blur(var(--taskbar-blur))`,
-        WebkitBackdropFilter: `blur(var(--taskbar-blur))`,
-        border: '1px solid rgba(255, 255, 255, 0.08)',
-        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
-      }}
+      className="fixed left-2 sm:left-4 right-2 sm:right-4 z-50 flex items-center justify-between gap-2 pointer-events-none"
+      style={{ top: 'calc(0.6rem + var(--sat, 0px))' }}
     >
-      {/* Left Zone */}
-      <div className="flex items-center gap-2 sm:gap-4 shrink-0 pl-1 sm:pl-2">
-        {/* A Logo */}
-        <Link href="/" aria-label="Home">
-          <motion.div
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.95 }}
-            className="flex items-center justify-center text-xl font-bold"
-            style={{ 
-              background: 'linear-gradient(135deg, #a78bfa, #7c3aed)', 
-              WebkitBackgroundClip: 'text', 
-              WebkitTextFillColor: 'transparent' 
-            }}
-          >
-            A
-          </motion.div>
-        </Link>
+      {/* ── ISLAND 1: WORKSPACES 1–10 (LEFT) ───────────────────────── */}
+      <div className="pointer-events-auto waybar-pill h-10 sm:h-11 px-2 sm:px-3 rounded-full flex items-center gap-0.5 sm:gap-1 shrink-0">
+        {ROUTE_WORKSPACES.map((ws, idx) => {
+          const isActive = !activeOverlayApp && pathname === ws.href;
+          return (
+            <button
+              key={ws.num}
+              onClick={() => handleRouteSwitch(ws.href, idx)}
+              title={`${ws.num}: ${ws.label}`}
+              aria-label={`Workspace ${ws.num}: ${ws.label}`}
+              className="relative w-7 h-7 rounded-full text-xs font-semibold flex items-center justify-center transition-colors"
+              style={{
+                color: isActive ? 'var(--os-primary-fg)' : 'var(--os-text)',
+              }}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="waybar-ws-pill"
+                  className="absolute inset-0 rounded-full -z-10"
+                  style={{ background: 'var(--os-primary)' }}
+                  transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                />
+              )}
+              {ws.num}
+            </button>
+          );
+        })}
 
-        {/* Desktop Label — hidden on small screens */}
-        <div className="hidden sm:block">
-          <WorkspaceLabel />
+        <span className="hidden lg:inline-block w-[1px] h-4 mx-1 bg-[var(--os-glass-border)]" />
+
+        {/* Hidden utility workspaces 6-10 (dim like Hyprland) */}
+        <div className="hidden lg:flex items-center gap-0.5">
+          {UTILITY_WORKSPACES.map((ws) => {
+            const isActive = activeOverlayApp === ws.app;
+            return (
+              <button
+                key={ws.num}
+                onClick={() => handleUtilitySwitch(ws.app)}
+                title={`${ws.num}: ${ws.label}`}
+                aria-label={`Workspace ${ws.num}: ${ws.label}`}
+                className="relative w-7 h-7 rounded-full text-xs font-medium flex items-center justify-center transition-all hover:opacity-100"
+                style={{
+                  color: isActive ? 'var(--os-primary-fg)' : 'var(--os-muted)',
+                  opacity: isActive ? 1 : 0.65,
+                }}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="waybar-ws-pill"
+                    className="absolute inset-0 rounded-full -z-10"
+                    style={{ background: 'var(--os-primary)' }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                  />
+                )}
+                {ws.num}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Mobile Search Button Trigger — shown on small screens */}
+        {/* Mobile quick search button */}
         <button
-          onClick={() => useAppStore.getState().setPaletteOpen(true)}
-          className="md:hidden flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-violet-300 border border-violet-500/20 active:scale-95 transition-all text-[11px] font-semibold"
-          aria-label="Search Palette"
+          onClick={() => setPaletteOpen(true)}
+          className="md:hidden ml-1 w-7 h-7 rounded-full flex items-center justify-center text-[var(--os-primary)] hover:bg-white/10"
+          aria-label="Open Search Palette"
         >
           <Search size={13} />
-          <span>Search</span>
         </button>
-
-        {/* Notification counters — hidden on xs, shown sm+ */}
-        <div className="hidden sm:flex items-center gap-2 sm:gap-3 ml-1 sm:ml-4">
-          {COUNTER_ITEMS.map(({ icon: Icon, value }, i) => (
-            <div key={i} className="flex items-center gap-1 text-[11px] font-bold text-gray-300 bg-white/5 px-2 py-1 rounded-full border border-white/5">
-              <Icon size={12} className="text-gray-400" />
-              <span>{value}</span>
-            </div>
-          ))}
-        </div>
       </div>
 
-      {/* Center — Search Bar (hidden on mobile) */}
-      <div className="absolute left-[50.5%] -translate-x-1/2 w-[40%] max-w-[400px] hidden md:block">
-        <SearchBarTrigger />
-      </div>
+      {/* ── ISLAND 2: HOVER-EXPANDING STATUS & SPOTLIGHT PILL (CENTER) ── */}
+      <button
+        onClick={() => setPaletteOpen(true)}
+        onMouseEnter={() => setCenterHovered(true)}
+        onMouseLeave={() => setCenterHovered(false)}
+        aria-label="Open Command Palette"
+        className="pointer-events-auto hidden md:flex waybar-pill h-10 sm:h-11 px-4 rounded-full items-center gap-2.5 transition-all duration-300 cursor-pointer max-w-[430px]"
+      >
+        <span
+          className="w-2 h-2 rounded-full shrink-0"
+          style={{
+            background: musicPlaying ? 'var(--os-primary)' : 'var(--os-secondary)',
+            boxShadow: `0 0 8px ${musicPlaying ? 'var(--os-primary)' : 'var(--os-secondary)'}`,
+          }}
+        />
+        <AnimatePresence mode="wait">
+          {musicPlaying ? (
+            <motion.span
+              key="playing"
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              className="text-xs font-medium text-[var(--os-text)] truncate"
+            >
+              ▶ {currentTrack.title} · {currentTrack.artist}
+            </motion.span>
+          ) : centerHovered ? (
+            <motion.span
+              key="hovered"
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              className="text-xs font-medium text-[var(--os-text)] flex items-center gap-2 truncate"
+            >
+              <span>Open to work · Chennai</span>
+              <span className="text-[var(--os-muted)]">·</span>
+              <span style={{ color: 'var(--os-primary)' }}>⌘K Search</span>
+            </motion.span>
+          ) : (
+            <motion.span
+              key="idle"
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              className="text-xs font-medium text-[var(--os-text)] flex items-center gap-2 truncate"
+            >
+              <span>{formattedDate}</span>
+              <span className="text-[var(--os-muted)]">·</span>
+              <span>{formattedTime.toLowerCase()}</span>
+              <span className="text-[var(--os-muted)] hidden xl:inline">·</span>
+              <span className="text-[var(--os-muted)] hidden xl:inline">{preset.waybarCenterLabel}</span>
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </button>
 
-      {/* Right Zone — System Tray */}
-      <SystemTray />
+      {/* ── ISLAND 3: SYSTEM TRAY (RIGHT) ──────────────────────────── */}
+      <div className="pointer-events-auto">
+        <SystemTray />
+      </div>
     </header>
   );
 }

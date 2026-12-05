@@ -1,99 +1,84 @@
 'use client';
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-
-const LINES = [
-  { prefix: '>', text: 'whoami', delay: 0 },
-];
-
-const DRIVES = [
-  'Automate. Scale. Learn.',
-  'Build tools that empower others.',
-  'Solve meaningful problems.',
-];
-
-const EXPLORING = [
-  'Multi-agent AI systems',
-  'DevOps & Cloud Infrastructure',
-  'Open Source & Community',
-];
+import Link from 'next/link';
+import { EDUCATION, PERSONAL_INFO } from '@/data/resume';
+import { useAppStore } from '@/store/app';
+import { useExportPDF } from '@/hooks/useExportPDF';
+import { PROJECT_BANK } from '@/data/projectBank';
+import { ArrowUpRight, FileDown } from 'lucide-react';
 
 export function WhoamiCard() {
-  const [visible, setVisible] = useState(false);
-  const [drivesVisible, setDrivesVisible] = useState<boolean[]>([]);
-  const [exploreVisible, setExploreVisible] = useState<boolean[]>([]);
+  const { selectedProjectIds, selectedRole, customRoleTitle } = useAppStore();
+  const { exportPDF, isExporting } = useExportPDF();
 
-  useEffect(() => {
-    const t1 = setTimeout(() => setVisible(true), 300);
-    const t2 = setTimeout(() => {
-      DRIVES.forEach((_, i) => {
-        setTimeout(() => setDrivesVisible(prev => { const n = [...prev]; n[i] = true; return n; }), i * 150);
-      });
-    }, 800);
-    const t3 = setTimeout(() => {
-      EXPLORING.forEach((_, i) => {
-        setTimeout(() => setExploreVisible(prev => { const n = [...prev]; n[i] = true; return n; }), i * 150);
-      });
-    }, 1800);
+  const selectedProjects = selectedProjectIds
+    .map((id) => PROJECT_BANK.find((p) => p.id === id))
+    .filter(Boolean) as typeof PROJECT_BANK;
 
-    return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); };
-  }, []);
+  const edu = EDUCATION[0];
 
   return (
-    <div className="glass-card p-5 font-mono border-white/5 rounded-2xl w-full">
-      {/* whoami command */}
-      <div className="text-green-400 text-[11px] font-bold mb-3">&gt; whoami</div>
-
-      {/* SUBHASH heading */}
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1 }}
-        className="text-[32px] tracking-widest font-sans font-black mb-2"
-        style={{
-          background: 'linear-gradient(135deg, var(--name-from, #a78bfa), var(--name-to, #8b5cf6))',
-          WebkitBackgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
-          backgroundClip: 'text',
-          color: 'transparent'
-        }}
-      >
-        Subhash R
-      </motion.div>
-
-      <div className="text-[11px] text-gray-300 mb-4 font-mono border-b border-white/5 pb-3">AI Engineer | DevOps Enthusiast | Linux User</div>
-
-      {/* What drives me */}
-      <div className="mb-4">
-        <div className="text-violet-400 text-[11px] font-bold mb-2">What drives me:</div>
-        {DRIVES.map((line, i) => (
-          <div
-            key={i}
-            className="flex gap-2 text-[11px] text-gray-300 py-0.5 transition-all duration-300"
-            style={{ opacity: drivesVisible[i] ? 1 : 0, transform: drivesVisible[i] ? 'translateX(0)' : 'translateX(-10px)' }}
-          >
-            <span className="text-gray-500 font-bold">&gt;</span>
-            <span className="font-sans font-medium text-[12px]">{line}</span>
-          </div>
-        ))}
+    <div className="glass-card p-5 w-full flex flex-col gap-3.5">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-xs font-semibold" style={{ color: 'var(--os-primary)' }}>
+          {PERSONAL_INFO.name} · Chennai
+        </span>
+        <span
+          className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full"
+          style={{
+            background: 'rgba(52, 211, 153, 0.14)',
+            color: 'var(--os-success)',
+          }}
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
+          Open to work
+        </span>
       </div>
 
-      {/* Currently exploring */}
-      <div className="mb-4">
-        <div className="text-violet-400 text-[11px] font-bold mb-2">Currently exploring:</div>
-        {EXPLORING.map((line, i) => (
-          <div
-            key={i}
-            className="flex gap-2 text-[11px] text-gray-300 py-0.5 transition-all duration-300"
-            style={{ opacity: exploreVisible[i] ? 1 : 0, transform: exploreVisible[i] ? 'translateX(0)' : 'translateX(-10px)' }}
-          >
-            <span className="text-gray-500 font-bold">&gt;</span>
-            <span className="font-sans font-medium text-[12px]">{line}</span>
-          </div>
-        ))}
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight text-[var(--os-text)] leading-tight">
+          AI Engineer &amp; Builder
+        </h1>
+        <p className="text-xs text-[var(--os-muted)] mt-1">
+          {edu.degree} · CGPA {edu.gpa}
+        </p>
       </div>
 
-      <div className="text-green-400 text-[11px] font-bold">&gt; cd /skills</div>
+      <ul className="space-y-1.5 text-[13px] text-[var(--os-text)]">
+        <li className="flex items-start gap-2">
+          <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: 'var(--os-secondary)' }} />
+          <span>2× IEEE Published Researcher (Best Paper Award)</span>
+        </li>
+        <li className="flex items-start gap-2">
+          <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: 'var(--os-primary)' }} />
+          <span>Full-stack systems, mobile apps &amp; LLM tool-calling agents</span>
+        </li>
+        <li className="flex items-start gap-2">
+          <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: 'var(--os-tertiary)' }} />
+          <span>Linux / Hyprland daily driver &amp; open-source builder</span>
+        </li>
+      </ul>
+
+      <div className="flex items-center gap-2.5 pt-1">
+        <Link
+          href="/projects"
+          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3.5 rounded-full text-xs font-semibold transition-transform active:scale-95"
+          style={{
+            backgroundColor: 'var(--os-primary)',
+            color: 'var(--os-primary-fg)',
+          }}
+        >
+          <span>Explore projects</span>
+          <ArrowUpRight size={14} />
+        </Link>
+        <button
+          onClick={() => exportPDF(selectedProjects, selectedRole, customRoleTitle)}
+          disabled={isExporting}
+          className="inline-flex items-center justify-center gap-1.5 py-2 px-3.5 rounded-full text-xs font-semibold text-[var(--os-text)] bg-white/5 border border-[var(--os-glass-border)] hover:bg-white/10 transition-colors disabled:opacity-50"
+        >
+          <FileDown size={14} />
+          <span>{isExporting ? 'Exporting...' : 'Resume PDF'}</span>
+        </button>
+      </div>
     </div>
   );
 }

@@ -8,10 +8,10 @@ import { useAppStore } from '@/store/app';
 import { X } from 'lucide-react';
 
 const TOAST_COLORS = {
-  achievement: 'border-violet-500/40 bg-violet-500/10',
-  info: 'border-blue-500/40 bg-blue-500/10',
-  success: 'border-green-500/40 bg-green-500/10',
-  warning: 'border-yellow-500/40 bg-yellow-500/10',
+  achievement: 'border-[var(--os-primary)]/40 bg-[var(--os-glass-strong)]',
+  info: 'border-[var(--os-glass-border)] bg-[var(--os-glass-strong)]',
+  success: 'border-emerald-500/40 bg-[var(--os-glass-strong)]',
+  warning: 'border-amber-500/40 bg-[var(--os-glass-strong)]',
 };
 
 export function SystemToast() {

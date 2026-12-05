@@ -13,7 +13,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     label: 'Frontend',
-    skills: ['Next.js 16/14', 'React', 'React Native (Expo)', 'Vite', 'Tailwind CSS v4', 'Zustand', 'Framer Motion'],
+    skills: ['Next.js 16', 'React', 'React Native (Expo)', 'Vite', 'Tailwind CSS v4', 'Zustand', 'Framer Motion'],
   },
   {
     label: 'Backend',

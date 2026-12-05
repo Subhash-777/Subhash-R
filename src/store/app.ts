@@ -3,20 +3,58 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { Toast } from '@/lib/search/types';
 import type { ActiveEgg } from '@/lib/search/easterEggEngine';
+import type { ThemeId, ThemeMode, ThemePaletteTokens } from '@/lib/theme/themeRegistry';
+
+export type OverlayApp = 'shell' | 'telemetry' | 'wallpapers' | 'lab' | 'lock' | 'shutdown' | null;
+
+export interface CustomWallpaperData {
+  name: string;
+  dataUrl: string;
+  seedHex: string;
+  dark: ThemePaletteTokens;
+  light: ThemePaletteTokens;
+}
 
 interface AppStore {
   bootComplete: boolean;
   setBootComplete: (val: boolean) => void;
-  theme: 'dark' | 'light';
+
+  // Theme & Wallpaper Engine
+  activeThemeId: ThemeId;
+  setActiveThemeId: (id: ThemeId) => void;
+  theme: ThemeMode;
   toggleTheme: () => void;
+  setThemeMode: (mode: ThemeMode) => void;
+  unlockedThemes: string[];
+  unlockTheme: (id: string) => void;
+  customWallpaper: CustomWallpaperData | null;
+  setCustomWallpaper: (data: CustomWallpaperData | null) => void;
+
+  // Workspaces & Hidden Apps (1-5 routes, 6-10 utility apps)
+  activeOverlayApp: OverlayApp;
+  setActiveOverlayApp: (app: OverlayApp) => void;
+  workspaceDirection: number;
+  setWorkspaceDirection: (dir: number) => void;
+  quickThemePickerOpen: boolean;
+  setQuickThemePickerOpen: (open: boolean) => void;
+
   notificationCount: number;
   incrementNotification: () => void;
   notificationsOpen: boolean;
   setNotificationsOpen: (val: boolean) => void;
   currentPage: string;
   setCurrentPage: (page: string) => void;
+
+  // Global Audio Player State (synced across Home Widget, App Rail & Center Pill)
   musicPlaying: boolean;
   setMusicPlaying: (val: boolean) => void;
+  musicTrackIdx: number;
+  setMusicTrackIdx: (idx: number) => void;
+  musicMuted: boolean;
+  setMusicMuted: (muted: boolean) => void;
+  musicProgress: number;
+  musicDuration: number;
+  setMusicTiming: (progress: number, duration: number) => void;
 
   // Resume Editor State (persisted)
   isEditModeOpen: boolean;
@@ -67,14 +105,30 @@ export const useAppStore = create<AppStore>()(
       bootComplete: false,
       setBootComplete: (val) => set({ bootComplete: val }),
 
+      activeThemeId: 'pitlane-rain',
+      setActiveThemeId: (id) => set({ activeThemeId: id }),
+
       theme: 'dark',
-      toggleTheme: () => set((state) => {
-        const newTheme = state.theme === 'dark' ? 'light' : 'dark';
-        if (typeof document !== 'undefined') {
-          document.documentElement.setAttribute('data-theme', newTheme);
-        }
-        return { theme: newTheme };
-      }),
+      toggleTheme: () => set((state) => ({ theme: state.theme === 'dark' ? 'light' : 'dark' })),
+      setThemeMode: (mode) => set({ theme: mode }),
+
+      unlockedThemes: [],
+      unlockTheme: (id) =>
+        set((state) =>
+          state.unlockedThemes.includes(id)
+            ? state
+            : { unlockedThemes: [...state.unlockedThemes, id] }
+        ),
+
+      customWallpaper: null,
+      setCustomWallpaper: (data) => set({ customWallpaper: data }),
+
+      activeOverlayApp: null,
+      setActiveOverlayApp: (app) => set({ activeOverlayApp: app }),
+      workspaceDirection: 1,
+      setWorkspaceDirection: (dir) => set({ workspaceDirection: dir }),
+      quickThemePickerOpen: false,
+      setQuickThemePickerOpen: (open) => set({ quickThemePickerOpen: open }),
 
       notificationCount: 88,
       incrementNotification: () => set((state) => ({ notificationCount: state.notificationCount + 1 })),
@@ -86,6 +140,13 @@ export const useAppStore = create<AppStore>()(
 
       musicPlaying: false,
       setMusicPlaying: (val) => set({ musicPlaying: val }),
+      musicTrackIdx: 0,
+      setMusicTrackIdx: (idx) => set({ musicTrackIdx: idx }),
+      musicMuted: false,
+      setMusicMuted: (muted) => set({ musicMuted: muted }),
+      musicProgress: 0,
+      musicDuration: 0,
+      setMusicTiming: (musicProgress, musicDuration) => set({ musicProgress, musicDuration }),
 
       // Resume Editor State
       isEditModeOpen: false,
@@ -110,10 +171,10 @@ export const useAppStore = create<AppStore>()(
         selectedProjectIds: state.selectedProjectIds.filter(id => id !== projectId),
       })),
       reorderProjects: (fromIndex, toIndex) => set((state) => {
-        const ids = [...state.selectedProjectIds];
-        const [moved] = ids.splice(fromIndex, 1);
-        ids.splice(toIndex, 0, moved);
-        return { selectedProjectIds: ids };
+        const next = [...state.selectedProjectIds];
+        const [moved] = next.splice(fromIndex, 1);
+        next.splice(toIndex, 0, moved);
+        return { selectedProjectIds: next };
       }),
       setCustomRoleTitle: (title) => set({ customRoleTitle: title }),
       toggleFilter: (domain) => set((state) => {
@@ -133,7 +194,13 @@ export const useAppStore = create<AppStore>()(
 
       // Easter Eggs
       activeEgg: null,
-      setActiveEgg: (egg) => set({ activeEgg: egg }),
+      setActiveEgg: (egg) => set((state) => {
+        // Automatically unlock Witch's Eclipse when Re:Zero Easter eggs trigger
+        if ((egg === 'satella' || egg === 'return-by-death') && !state.unlockedThemes.includes('witchs-eclipse')) {
+          return { activeEgg: egg, unlockedThemes: [...state.unlockedThemes, 'witchs-eclipse'] };
+        }
+        return { activeEgg: egg };
+      }),
 
       // Achievements
       achievements: [],
@@ -141,15 +208,12 @@ export const useAppStore = create<AppStore>()(
         if (state.achievements.includes(id)) return state;
         return { achievements: [...state.achievements, id] };
       }),
-      hasAchievement: (id) => {
-        // This is a non-reactive getter; for reactive checks use the selector directly
-        return false; // actual check done via selector: useAppStore(s => s.achievements.includes(id))
-      },
+      hasAchievement: () => false,
 
       // Toasts
       toasts: [],
       addToast: (toast) => set((state) => ({
-        toasts: [...state.toasts, toast].slice(-5), // keep max 5
+        toasts: [...state.toasts, toast].slice(-5),
       })),
       removeToast: (id) => set((state) => ({
         toasts: state.toasts.filter(t => t.id !== id),
@@ -157,8 +221,11 @@ export const useAppStore = create<AppStore>()(
     }),
     {
       name: 'subhashos-store',
-      version: 2,
+      version: 3,
       partialize: (state) => ({
+        activeThemeId: state.activeThemeId,
+        theme: state.theme,
+        unlockedThemes: state.unlockedThemes,
         selectedRole: state.selectedRole,
         selectedProjectIds: state.selectedProjectIds,
         customRoleTitle: state.customRoleTitle,

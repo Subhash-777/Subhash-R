@@ -3,19 +3,19 @@ import { useEffect, useRef, useState } from 'react';
 
 const BIO_LINES = [
   "Hi, I'm Subhash.",
-  "AI Engineer & DevOps enthusiast.",
-  "Building intelligent systems,",
-  "automating infrastructure, and",
-  "exploring AI's real-world impact.",
+  'AI Engineer & full-stack builder.',
+  'Crafting LLM agents, mobile apps,',
+  'computer vision pipelines, and',
+  'clean Linux workflows.',
 ];
 
 const EASTER_EGG_RESPONSES: Record<string, string[]> = {
   ls: ['about.txt', 'skills.sh', 'projects/', 'research/', 'resume.pdf'],
   pwd: ['/home/subhash'],
-  whoami: ['subhash — AI Engineer & DevOps Enthusiast'],
+  whoami: ['subhash — AI Engineer & Systems Builder'],
   help: ['Available: ls, pwd, whoami, date, uname'],
   date: [new Date().toDateString()],
-  uname: ['SubhashOS v1.0.0 #1 SMP AI-Core x86_64'],
+  uname: ['SubhashOS v2.0 #1 SMP Wayland x86_64'],
 };
 
 export function TerminalBio() {
@@ -26,7 +26,6 @@ export function TerminalBio() {
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // Type the command first
   useEffect(() => {
     const cmd = '$ cat about.txt';
     let i = 0;
@@ -36,19 +35,18 @@ export function TerminalBio() {
         i++;
         if (i >= cmd.length) {
           clearInterval(interval);
-          // Then reveal lines
           let lineIdx = 0;
           const lineInterval = setInterval(() => {
             if (lineIdx < BIO_LINES.length) {
-              setVisibleLines(prev => [...prev, lineIdx]);
+              setVisibleLines((prev) => [...prev, lineIdx]);
               lineIdx++;
             } else {
               clearInterval(lineInterval);
             }
-          }, 120);
+          }, 110);
         }
-      }, 40);
-    }, 800);
+      }, 36);
+    }, 500);
 
     return () => clearTimeout(delay);
   }, []);
@@ -58,9 +56,9 @@ export function TerminalBio() {
       const cmd = userInput.trim().toLowerCase();
       const response = EASTER_EGG_RESPONSES[cmd];
       if (response) {
-        setExtraLines(prev => [...prev, `$ ${userInput}`, ...response]);
+        setExtraLines((prev) => [...prev, `$ ${userInput}`, ...response]);
       } else if (cmd) {
-        setExtraLines(prev => [...prev, `$ ${userInput}`, `bash: ${cmd}: command not found`]);
+        setExtraLines((prev) => [...prev, `$ ${userInput}`, `zsh: command not found: ${cmd}`]);
       }
       setUserInput('');
       setTimeout(() => {
@@ -70,28 +68,26 @@ export function TerminalBio() {
   };
 
   return (
-    <div className="glass-card terminal-window font-mono text-sm w-full max-w-xs flex flex-col shrink-0">
-      {/* Title bar */}
-      <div className="flex items-center justify-between px-4 py-2 border-b border-white/5">
-        <span className="text-green-400 text-[11px] font-bold">subhash@subhashOS ~</span>
+    <div className="glass-card terminal-window font-mono text-sm w-full flex flex-col shrink-0">
+      <div className="flex items-center justify-between px-4 py-2 border-b border-white/10">
+        <span className="text-[11px] font-bold" style={{ color: 'var(--os-success)' }}>
+          subhash@subhashOS ~
+        </span>
         <div className="flex gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-red-500 opacity-80" />
-          <span className="w-2.5 h-2.5 rounded-full bg-yellow-500 opacity-80" />
-          <span className="w-2.5 h-2.5 rounded-full bg-green-500 opacity-80" />
+          <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+          <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
         </div>
       </div>
 
-      {/* Terminal content */}
-      <div ref={scrollRef} className="p-4 space-y-0.5 text-gray-300 text-xs overflow-y-auto max-h-[180px]">
-        {/* Typed command */}
+      <div ref={scrollRef} className="p-4 space-y-0.5 text-slate-200 text-xs overflow-y-auto max-h-[175px]">
         {commandTyped && (
           <div className="font-bold flex gap-1.5">
-            <span className="text-green-400">$</span>
-            <span className="text-gray-300">{commandTyped.replace('$ ', '')}</span>
+            <span style={{ color: 'var(--os-success)' }}>$</span>
+            <span>{commandTyped.replace('$ ', '')}</span>
           </div>
         )}
 
-        {/* Bio lines */}
         {BIO_LINES.map((line, i) => (
           <div
             key={i}
@@ -101,38 +97,40 @@ export function TerminalBio() {
             {line.includes('Subhash') ? (
               <span>
                 {line.replace('Subhash.', '')}
-                <span className="text-violet-400 font-bold">Subhash.</span>
+                <span className="font-bold" style={{ color: 'var(--os-primary)' }}>
+                  Subhash.
+                </span>
               </span>
-            ) : line}
+            ) : (
+              line
+            )}
           </div>
         ))}
 
-        {/* Easter egg outputs */}
         {extraLines.map((line, i) => (
-          <div key={`extra-${i}`} className={line.startsWith('$') ? 'text-violet-400 mt-1' : 'text-gray-300'}>
+          <div
+            key={`extra-${i}`}
+            className={line.startsWith('$') ? 'mt-1 font-semibold' : 'text-slate-300'}
+            style={line.startsWith('$') ? { color: 'var(--os-primary)' } : undefined}
+          >
             {line}
           </div>
         ))}
 
-        {/* Input line */}
         {visibleLines.length === BIO_LINES.length && (
           <div className="flex items-center mt-2" onClick={() => inputRef.current?.focus()}>
-            <span className="text-green-400 font-bold shrink-0">$</span>
-            <div className="relative flex-1 ml-2 flex items-center">
-              <input
-                ref={inputRef}
-                type="text"
-                value={userInput}
-                onChange={e => setUserInput(e.target.value)}
-                onKeyDown={handleCommand}
-                className="w-full bg-transparent outline-none text-gray-300 caret-white z-10 relative"
-                placeholder=""
-                aria-label="Terminal input"
-              />
-              {!userInput && (
-                <span className="absolute left-0 top-1/2 -translate-y-1/2 w-2 h-3.5 bg-gray-300 animate-blink pointer-events-none z-0" />
-              )}
-            </div>
+            <span className="font-bold shrink-0" style={{ color: 'var(--os-success)' }}>
+              $
+            </span>
+            <input
+              ref={inputRef}
+              type="text"
+              value={userInput}
+              onChange={(e) => setUserInput(e.target.value)}
+              onKeyDown={handleCommand}
+              className="w-full bg-transparent outline-none text-slate-200 ml-2 text-xs"
+              aria-label="Terminal input"
+            />
           </div>
         )}
       </div>

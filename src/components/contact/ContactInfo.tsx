@@ -18,18 +18,21 @@ export function ContactInfo() {
     <div className="flex flex-col gap-4 h-full overflow-y-auto p-4">
       {/* Contact Info */}
       <div className="glass-card p-4">
-        <div className="text-[10px] font-semibold text-gray-400 mb-3 uppercase tracking-wider">Contact Info</div>
+        <div className="text-xs font-semibold text-[var(--os-text)] mb-3">Contact info</div>
         <div className="space-y-3">
           {INFO_ITEMS.map(({ icon, label, value, href }) => {
             const Icon = ICONS[icon];
             const content = (
               <div className={`flex items-start gap-3 ${href ? 'group cursor-pointer' : ''}`}>
-                <div className="w-7 h-7 rounded-lg bg-violet-500/10 border border-violet-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <Icon size={12} className="text-violet-400" />
+                <div
+                  className="w-7 h-7 rounded-lg border border-[var(--os-glass-border)] flex items-center justify-center flex-shrink-0 mt-0.5"
+                  style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
+                >
+                  <Icon size={12} />
                 </div>
                 <div>
-                  <div className="text-[10px] text-gray-500">{label}</div>
-                  <div className={`text-xs font-medium mt-0.5 ${href ? 'text-violet-300 group-hover:text-violet-200' : 'text-gray-300'}`}>
+                  <div className="text-[10px] text-[var(--os-muted)]">{label}</div>
+                  <div className={`text-xs font-medium mt-0.5 ${href ? 'text-[var(--os-primary)] group-hover:underline' : 'text-[var(--os-text)]'}`}>
                     {value}
                   </div>
                 </div>
@@ -50,15 +53,18 @@ export function ContactInfo() {
         href="/Resume.pdf"
         target="_blank"
         rel="noopener noreferrer"
-        className="glass-card p-4 hover:border-violet-500/30 transition-all group block"
+        className="glass-card p-4 hover:border-[var(--os-primary)]/40 transition-all group block"
       >
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-violet-600/20 border border-violet-500/30 flex items-center justify-center text-xl">
+          <div
+            className="w-10 h-10 rounded-xl border border-[var(--os-glass-border)] flex items-center justify-center text-xl"
+            style={{ background: 'var(--os-chip-1)' }}
+          >
             📄
           </div>
           <div>
-            <div className="text-xs font-semibold text-white group-hover:text-violet-300 transition-colors">Resume.pdf</div>
-            <div className="text-[10px] text-gray-500">Click to view / download</div>
+            <div className="text-xs font-semibold text-[var(--os-text)] group-hover:text-[var(--os-primary)] transition-colors">Resume.pdf</div>
+            <div className="text-[10px] text-[var(--os-muted)]">Click to view / download</div>
           </div>
         </div>
       </a>
@@ -67,18 +73,25 @@ export function ContactInfo() {
       <div
         className="glass-card p-5 text-center"
         style={{
-          background: 'linear-gradient(135deg, rgba(109,40,217,0.2), rgba(124,58,237,0.1))',
-          border: '1px solid rgba(124,58,237,0.3)',
+          background: 'color-mix(in srgb, var(--os-primary) 10%, var(--os-glass))',
+          border: '1px solid var(--os-glass-border)',
         }}
       >
         <div className="text-3xl mb-2">🤝</div>
-        <div className="text-sm font-bold text-white mb-1">LET'S COLLABORATE</div>
-        <p className="text-[10px] text-gray-400 leading-relaxed">
-          Open to research opportunities, internships, and exciting projects. Let's build something meaningful.
+        <div className="text-sm font-bold text-[var(--os-text)] mb-1">Let&apos;s collaborate</div>
+        <p className="text-[10px] text-[var(--os-muted)] leading-relaxed">
+          Open to research opportunities, internships, and exciting projects. Let&apos;s build something meaningful.
         </p>
         <div className="flex flex-wrap justify-center gap-1.5 mt-3">
-          {['AI/ML', 'DevOps', 'Research', 'Open Source'].map(tag => (
-            <span key={tag} className="text-[9px] bg-violet-500/15 border border-violet-500/25 text-violet-300 px-2 py-0.5 rounded-full">
+          {['AI/ML', 'DevOps', 'Research', 'Open Source'].map((tag, idx) => (
+            <span
+              key={tag}
+              className="text-[9px] border border-[var(--os-glass-border)] px-2 py-0.5 rounded-full font-medium"
+              style={{
+                background: idx % 2 === 0 ? 'var(--os-chip-1)' : 'var(--os-chip-3)',
+                color: 'var(--os-text)',
+              }}
+            >
               {tag}
             </span>
           ))}
