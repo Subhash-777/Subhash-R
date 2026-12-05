@@ -24,7 +24,7 @@ Location: Chennai, Tamil Nadu, India
 Availability: Open to Full-time, Remote, On-site, and Research opportunities.
 
 [EDUCATION]
-B.Tech in Computer Science & Engineering (AI), Amrita Vishwa Vidyapeetham, Chennai (2023-2027). GPA: 7.43/10.
+B.Tech in Computer Science & Engineering (AI), Amrita Vishwa Vidyapeetham, Chennai (2023-2027). CGPA: 7.55/10 (till 6th semester).
 
 [CORE SKILLS]
 - Languages: TypeScript, JavaScript, Python, SQL, C, Bash/Linux.

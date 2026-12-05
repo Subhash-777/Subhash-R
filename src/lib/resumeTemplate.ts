@@ -95,7 +95,7 @@ export const RESUME_TEMPLATE = `%-------------------------
 \\resumeSubHeadingListStart
   \\resumeSubheading
     {Amrita Vishwa Vidyapeetham}{Chennai, India}
-    {B.Tech in Computer Science and Engineering (AI) \\quad GPA: 7.43\\,/\\,10}{Aug. 2023 -- May 2027}
+    {B.Tech in Computer Science and Engineering (AI) \\quad CGPA: 7.55\\,/\\,10 (till 6th sem)}{Aug. 2023 -- May 2027}
   \\resumeItemListStart
     \\resumeItem{Relevant Coursework: Data Structures \\& Algorithms, DBMS, Operating Systems, Computer Networks, Machine Learning}
   \\resumeItemListEnd

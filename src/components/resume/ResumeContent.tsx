@@ -2,6 +2,7 @@
 import { motion } from 'framer-motion';
 import { MapPin, Mail, Phone, ExternalLink, Github } from 'lucide-react';
 import { PROJECT_BANK } from '@/data/projectBank';
+import { EDUCATION } from '@/data/resume';
 import { useAppStore } from '@/store/app';
 import { calculateATSScore } from '@/lib/atsScorer';
 
@@ -132,8 +133,8 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
         <SectionHeader label="Education" />
         <div className="flex items-start justify-between flex-wrap gap-2 mt-4">
           <div>
-            <div className="text-lg font-bold text-white tracking-tight">Amrita Vishwa Vidyapeetham</div>
-            <div className="text-sm text-gray-400 mt-1">B.Tech in Computer Science and Engineering (AI) <span className="text-violet-500 mx-2">•</span> <span className="text-white">GPA: 7.43/10</span></div>
+            <div className="text-lg font-bold text-white tracking-tight">{EDUCATION[0].institution}</div>
+            <div className="text-sm text-gray-400 mt-1">{EDUCATION[0].degree} <span className="text-violet-500 mx-2">•</span> <span className="text-white">CGPA: {EDUCATION[0].gpa}</span></div>
           </div>
           <div className="text-right">
             <span className="text-sm text-gray-500">Chennai, India</span>

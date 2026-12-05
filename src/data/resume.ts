@@ -39,8 +39,9 @@ export const EDUCATION = [
     location: 'Chennai, India',
     degree: 'B.Tech in Computer Science and Engineering (AI)',
     period: '2023 – 2027',
-    gpa: '7.43 / 10 (till 5th semester)',
-    currentSemester: 5,
+    gpa: '7.55 / 10 (till 6th semester)',
+    shortGpa: '7.55 / 10',
+    currentSemester: 6,
     status: 'Ongoing',
   },
 ];
