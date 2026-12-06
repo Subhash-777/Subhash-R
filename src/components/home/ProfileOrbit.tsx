@@ -8,10 +8,10 @@ export function ProfileOrbit() {
   const preset = getThemePreset(activeThemeId);
 
   return (
-    <div className="relative flex items-center justify-center w-full h-[290px] sm:h-[390px] lg:h-[520px] my-2 lg:my-0 select-none">
+    <div className="relative flex items-center justify-center w-full h-[320px] sm:h-[430px] lg:h-[560px] my-2 lg:my-0 select-none">
       {/* Soft Theme-Synced Glow Disc Behind Portrait */}
       <div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[54%] w-[210px] h-[210px] sm:w-[290px] sm:h-[290px] lg:w-[340px] lg:h-[340px] rounded-full pointer-events-none transition-all duration-500"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[53%] w-[235px] h-[235px] sm:w-[325px] sm:h-[325px] lg:w-[385px] lg:h-[385px] rounded-full pointer-events-none transition-all duration-500"
         style={{
           background: `radial-gradient(circle, color-mix(in srgb, var(--os-disc) 28%, transparent) 0%, color-mix(in srgb, var(--os-disc) 8%, transparent) 55%, transparent 75%)`,
           border: '1px solid color-mix(in srgb, var(--os-primary) 26%, transparent)',
@@ -22,32 +22,32 @@ export function ProfileOrbit() {
       {/* Outlined Display Name Backdrop Behind Shoulders */}
       <div
         aria-hidden="true"
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[65%] z-0 pointer-events-none whitespace-nowrap font-sans font-extrabold tracking-[0.08em] text-[44px] sm:text-[72px] lg:text-[92px] transition-colors duration-500"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[66%] z-0 pointer-events-none whitespace-nowrap font-sans font-extrabold tracking-[0.1em] text-[52px] sm:text-[82px] lg:text-[104px] transition-colors duration-500"
         style={{
           color: 'transparent',
-          WebkitTextStroke: '1.2px color-mix(in srgb, var(--os-text) 20%, transparent)',
+          WebkitTextStroke: '1.25px color-mix(in srgb, var(--os-text) 22%, transparent)',
         }}
       >
-        SUBHASH R
+        SUBHASH
       </div>
 
       {/* Dual Rim-Light Aura Tightly Behind Portrait */}
       <div
         aria-hidden="true"
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[45%] w-[220px] h-[300px] sm:w-[300px] sm:h-[380px] rounded-full blur-3xl opacity-35 pointer-events-none transition-all duration-500"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[45%] w-[245px] h-[330px] sm:w-[340px] sm:h-[420px] rounded-full blur-3xl opacity-35 pointer-events-none transition-all duration-500"
         style={{
           background: `linear-gradient(90deg, var(--os-rim-1) 0%, transparent 50%, var(--os-rim-2) 100%)`,
         }}
       />
 
       {/* Portrait Cutout */}
-      <div className="relative z-10 flex items-center justify-center pointer-events-none w-[250px] h-[270px] sm:w-[340px] sm:h-[370px] lg:w-[440px] lg:h-[490px] translate-y-2 lg:translate-y-4">
+      <div className="relative z-10 flex items-center justify-center pointer-events-none w-[290px] h-[310px] sm:w-[395px] sm:h-[425px] lg:w-[505px] lg:h-[550px] translate-y-1 lg:translate-y-2">
         <Image
           src="/images/profile.png"
           alt="Subhash R"
           fill
           priority
-          className="object-contain object-bottom transition-all duration-500"
+          className="object-contain object-bottom scale-[1.06] transition-all duration-500"
           style={{
             filter: `drop-shadow(-6px 0 18px color-mix(in srgb, var(--os-rim-1) 30%, transparent)) drop-shadow(6px 0 18px color-mix(in srgb, var(--os-rim-2) 25%, transparent)) drop-shadow(0 18px 36px rgba(0,0,0,0.55))`,
             maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',

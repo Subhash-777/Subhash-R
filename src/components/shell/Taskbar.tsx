@@ -137,7 +137,7 @@ export function Taskbar() {
         onMouseEnter={() => setCenterHovered(true)}
         onMouseLeave={() => setCenterHovered(false)}
         aria-label="Open Command Palette"
-        className="pointer-events-auto hidden md:flex waybar-pill h-10 sm:h-11 px-4 rounded-full items-center gap-2.5 transition-all duration-300 cursor-pointer max-w-[430px]"
+        className="pointer-events-auto hidden md:flex waybar-pill h-10 sm:h-11 pl-4 pr-3.5 rounded-full items-center gap-2.5 transition-all duration-300 cursor-pointer max-w-[470px] group"
       >
         <span
           className="w-2 h-2 rounded-full shrink-0"
@@ -185,6 +185,16 @@ export function Taskbar() {
             </motion.span>
           )}
         </AnimatePresence>
+
+        {/* Pipe Divider + Search Icon Trigger */}
+        <span
+          className="h-3.5 w-px bg-[var(--os-glass-border)] shrink-0 ml-0.5"
+          aria-hidden="true"
+        />
+        <Search
+          size={13}
+          className="text-[var(--os-muted)] group-hover:text-[var(--os-primary)] transition-colors shrink-0"
+        />
       </button>
 
       {/* ── ISLAND 3: SYSTEM TRAY (RIGHT) ──────────────────────────── */}
