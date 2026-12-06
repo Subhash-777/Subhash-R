@@ -84,17 +84,17 @@ export function ContactSidebar() {
       <div className="z-10 mt-6 pt-4 border-t border-[var(--os-glass-border)]">
         <div className="text-xs font-medium text-[var(--os-muted)] mb-3">Connect</div>
         <div className="flex flex-wrap gap-2.5">
-          {SOCIAL_LINKS.map(({ platform, url }) => (
+          {SOCIAL_LINKS.filter((item) => item.platform !== 'Google Scholar').map(({ platform, url }) => (
             <motion.a
               key={platform}
               href={url}
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ y: -2 }}
-              className="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-gray-300 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all flex items-center gap-1.5"
+              className="px-3.5 py-1.5 rounded-full bg-white/5 border border-[var(--os-glass-border)] text-xs font-medium text-[var(--os-text)] hover:border-[var(--os-primary)]/40 hover:bg-white/10 transition-all flex items-center gap-1.5"
             >
               {platform}
-              <ExternalLink size={11} className="opacity-50" />
+              <ExternalLink size={11} className="opacity-60" style={{ color: 'var(--os-primary)' }} />
             </motion.a>
           ))}
         </div>

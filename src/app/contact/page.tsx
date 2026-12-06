@@ -9,8 +9,8 @@ export default function ContactPage() {
   const [mobileTab, setMobileTab] = useState<'info' | 'form'>('info');
 
   return (
-    <div className="flex-1 w-full h-full flex flex-col items-center justify-start lg:justify-center px-4 py-2 lg:py-4 overflow-y-auto">
-      <div className="w-full max-w-[72rem] flex flex-col gap-4 my-auto">
+    <div className="flex-1 w-full h-full flex flex-col items-center justify-start lg:justify-center px-4 pt-2 pb-24 lg:py-4 overflow-y-auto">
+      <div className="w-full max-w-[72rem] flex flex-col gap-4 lg:my-auto">
 
         {/* Mobile Tab Switcher (< lg) */}
         <div className="flex lg:hidden items-center justify-center p-1 bg-[var(--os-glass)] border border-[var(--os-glass-border)] rounded-full max-w-[400px] w-full mx-auto">

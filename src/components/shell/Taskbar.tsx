@@ -62,7 +62,7 @@ export function Taskbar() {
       style={{ top: 'calc(0.6rem + var(--sat, 0px))' }}
     >
       {/* ── ISLAND 1: WORKSPACES 1–10 (LEFT) ───────────────────────── */}
-      <div className="pointer-events-auto waybar-pill h-10 sm:h-11 px-2 sm:px-3 rounded-full flex items-center gap-0.5 sm:gap-1 shrink-0">
+      <div className="pointer-events-auto waybar-pill h-9 sm:h-11 px-1.5 sm:px-3 rounded-full flex items-center gap-0.5 sm:gap-1 shrink-0">
         {ROUTE_WORKSPACES.map((ws, idx) => {
           const isActive = !activeOverlayApp && pathname === ws.href;
           return (
@@ -71,7 +71,7 @@ export function Taskbar() {
               onClick={() => handleRouteSwitch(ws.href, idx)}
               title={`${ws.num}: ${ws.label}`}
               aria-label={`Workspace ${ws.num}: ${ws.label}`}
-              className="relative w-7 h-7 rounded-full text-xs font-semibold flex items-center justify-center transition-colors"
+              className="relative w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[0.6875rem] sm:text-xs font-semibold flex items-center justify-center transition-colors"
               style={{
                 color: isActive ? 'var(--os-primary-fg)' : 'var(--os-text)',
               }}
@@ -124,10 +124,10 @@ export function Taskbar() {
         {/* Mobile quick search button */}
         <button
           onClick={() => setPaletteOpen(true)}
-          className="md:hidden ml-1 w-7 h-7 rounded-full flex items-center justify-center text-[var(--os-primary)] hover:bg-white/10"
+          className="md:hidden ml-0.5 w-6 h-6 rounded-full flex items-center justify-center text-[var(--os-primary)] hover:bg-white/10"
           aria-label="Open Search Palette"
         >
-          <Search size={13} />
+          <Search size={12} />
         </button>
       </div>
 

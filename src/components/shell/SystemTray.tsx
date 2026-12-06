@@ -71,14 +71,14 @@ export function SystemTray() {
   };
 
   return (
-    <div className="waybar-pill h-10 sm:h-11 px-2.5 sm:px-3.5 rounded-full flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+    <div className="waybar-pill h-9 sm:h-11 px-1.5 sm:px-3.5 rounded-full flex items-center gap-0.5 sm:gap-2.5 shrink-0">
       {/* Eyedropper -> Quick Theme Picker */}
       <div className="relative" ref={pickerRef}>
         <button
           onClick={() => setQuickThemePickerOpen(!quickThemePickerOpen)}
           title="Quick Theme Picker"
           aria-label="Quick Theme Picker"
-          className="w-7 h-7 rounded-full flex items-center justify-center transition-colors hover:bg-white/10"
+          className="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center transition-colors hover:bg-white/10"
           style={{
             color: quickThemePickerOpen ? 'var(--os-primary)' : 'var(--os-text)',
           }}
@@ -93,7 +93,7 @@ export function SystemTray() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.96 }}
               transition={{ duration: 0.16 }}
-              className="absolute right-0 top-11 w-64 rounded-2xl p-2.5 z-[60]"
+              className="absolute right-0 top-10 sm:top-11 w-64 max-w-[calc(100vw-1.5rem)] rounded-2xl p-2.5 z-[60]"
               style={{
                 background: 'var(--os-glass-strong)',
                 backdropFilter: 'blur(28px)',
@@ -163,7 +163,7 @@ export function SystemTray() {
         onClick={() => toggleOverlay('wallpapers')}
         title="Wallpapers & Material You Studio (Workspace 8)"
         aria-label="Open Wallpapers Studio"
-        className="w-7 h-7 rounded-full flex items-center justify-center transition-colors hover:bg-white/10"
+        className="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center transition-colors hover:bg-white/10"
         style={{
           color: activeOverlayApp === 'wallpapers' ? 'var(--os-primary)' : 'var(--os-text)',
         }}
@@ -176,7 +176,7 @@ export function SystemTray() {
         onClick={toggleTheme}
         title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} mode`}
         aria-label="Toggle Light/Dark Mode"
-        className="w-7 h-7 rounded-full flex items-center justify-center transition-colors hover:bg-white/10 text-[var(--os-text)]"
+        className="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center transition-colors hover:bg-white/10 text-[var(--os-text)]"
       >
         {theme === 'dark' ? <Moon size={14} /> : <Sun size={14} style={{ color: 'var(--os-secondary)' }} />}
       </button>
@@ -210,12 +210,12 @@ export function SystemTray() {
           onClick={() => setNotificationsOpen(!notificationsOpen)}
           title="Notifications"
           aria-label="Toggle Notifications"
-          className="relative w-7 h-7 rounded-full flex items-center justify-center transition-colors hover:bg-white/10 text-[var(--os-text)]"
+          className="relative w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center transition-colors hover:bg-white/10 text-[var(--os-text)]"
         >
           <Bell size={14} />
           {notificationCount > 0 && (
             <span
-              className="absolute top-1 right-1 w-2 h-2 rounded-full"
+              className="absolute top-1 right-1 w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full"
               style={{ background: 'var(--os-secondary)' }}
             />
           )}
@@ -228,7 +228,7 @@ export function SystemTray() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.96 }}
               transition={{ duration: 0.16 }}
-              className="absolute right-0 top-11 w-72 rounded-2xl p-3 z-[60]"
+              className="absolute right-0 top-10 sm:top-11 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl p-3 z-[60]"
               style={{
                 background: 'var(--os-glass-strong)',
                 backdropFilter: 'blur(28px)',
@@ -259,7 +259,7 @@ export function SystemTray() {
         onClick={() => toggleOverlay('shutdown')}
         title="System Shutdown / Contact"
         aria-label="Shutdown Session"
-        className="w-7 h-7 rounded-full flex items-center justify-center transition-colors hover:bg-white/10"
+        className="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center transition-colors hover:bg-white/10"
         style={{ color: 'var(--os-secondary)' }}
       >
         <Power size={14} />

@@ -17,7 +17,7 @@ export default function Home() {
 
   return (
     <div className="w-full h-full overflow-y-auto px-4 py-2 lg:py-2 flex flex-col">
-      <div className="w-full max-w-[88rem] mx-auto my-auto lg:grid lg:grid-cols-[20.75rem_1fr_22rem] gap-5 xl:gap-6 lg:py-1 lg:px-4 items-stretch">
+      <div className="w-full max-w-[88rem] mx-auto lg:my-auto lg:grid lg:grid-cols-[20.75rem_1fr_22rem] gap-5 xl:gap-6 lg:py-1 lg:px-4 items-stretch">
         {/* --- DESKTOP LEFT COLUMN (Widgets) --- */}
         <div className="hidden lg:flex flex-col w-full h-full justify-between gap-3 py-0.5">
           <CookieClock />
@@ -66,7 +66,7 @@ export default function Home() {
         </div>
 
         {/* --- MOBILE INTEGRATED LAYOUT (< lg) --- */}
-        <div className="flex flex-col lg:hidden w-full max-w-[500px] mx-auto gap-5 pb-20 pt-2">
+        <div className="flex flex-col lg:hidden w-full max-w-[500px] mx-auto gap-4 pb-24 pt-1">
           <div className="w-full relative flex justify-center pt-1">
             <ProfileOrbit />
           </div>
@@ -74,10 +74,10 @@ export default function Home() {
           <WhoamiCard />
           <SkillsPanel />
 
-          <div className="w-full glass-card p-4 flex flex-col gap-4">
-            <div className="flex items-center justify-between border-b border-[var(--os-glass-border)] pb-3">
+          <div className="w-full glass-card p-3.5 sm:p-4 flex flex-col gap-3.5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-[var(--os-glass-border)] pb-3">
               <span className="text-xs font-semibold text-[var(--os-text)]">System widgets</span>
-              <div className="flex items-center gap-1 bg-black/25 p-1 rounded-full border border-[var(--os-glass-border)]">
+              <div className="w-full sm:w-auto grid grid-cols-4 sm:flex items-center gap-1 bg-black/25 p-1 rounded-full border border-[var(--os-glass-border)]">
                 {[
                   { id: 'clock' as const, label: 'Clock', Icon: Clock },
                   { id: 'music' as const, label: 'Music', Icon: Music },
@@ -89,15 +89,15 @@ export default function Home() {
                     <button
                       key={id}
                       onClick={() => setActiveWidgetTab(id)}
-                      className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[0.6875rem] font-medium transition-all"
+                      className="flex items-center justify-center gap-1 px-2 py-1.5 sm:px-2.5 sm:py-1 rounded-full text-[0.6875rem] font-medium transition-all min-w-0"
                       style={
                         active
                           ? { backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)' }
                           : { color: 'var(--os-muted)' }
                       }
                     >
-                      <Icon size={12} />
-                      <span>{label}</span>
+                      <Icon size={12} className="shrink-0" />
+                      <span className="truncate">{label}</span>
                     </button>
                   );
                 })}

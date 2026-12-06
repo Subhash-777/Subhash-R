@@ -133,14 +133,16 @@ export function CookieClock() {
             <circle cx="100" cy="100" r="6" fill="var(--os-primary)" />
           </svg>
 
-          {/* Subtle digital center readout */}
+          {/* Subtle digital center readout cleanly seated in upper dial */}
           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-            <span className="text-sm font-bold text-[var(--os-text)] tracking-tight -mt-8">
-              {String(hours).padStart(2, '0')}:{String(minutes).padStart(2, '0')}
-            </span>
-            <span className="text-[0.5625rem] font-semibold mt-9" style={{ color: 'var(--os-primary)' }}>
-              {ampm}
-            </span>
+            <div className="-mt-11 flex flex-col items-center leading-none">
+              <span className="text-sm font-bold text-[var(--os-text)] tracking-tight">
+                {String(hours).padStart(2, '0')}:{String(minutes).padStart(2, '0')}
+              </span>
+              <span className="text-[0.5625rem] font-semibold mt-0.5" style={{ color: 'var(--os-primary)' }}>
+                {ampm}
+              </span>
+            </div>
           </div>
         </div>
 
