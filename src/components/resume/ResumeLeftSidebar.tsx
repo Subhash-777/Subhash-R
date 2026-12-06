@@ -24,11 +24,11 @@ export function ResumeLeftSidebar() {
   }, []);
 
   const profileSummary = [
-    { label: 'Status', value: 'Available', valueClass: 'text-[var(--os-success)]' },
-    { label: 'Specialization', value: 'AI & Machine Learning', valueClass: 'text-[var(--os-primary)]' },
-    { label: 'Location', value: 'Chennai, India', valueClass: 'text-gray-300' },
-    { label: 'Experience', value: 'Fresher', valueClass: 'text-gray-300' },
-    { label: 'Languages', value: 'English, Tamil', valueClass: 'text-gray-300' },
+    { label: 'Status', value: 'Available', colorVar: 'var(--os-success)' },
+    { label: 'Specialization', value: 'AI & Machine Learning', colorVar: 'var(--os-primary)' },
+    { label: 'Location', value: 'Chennai, India', colorVar: 'var(--os-text)' },
+    { label: 'Experience', value: 'Fresher', colorVar: 'var(--os-text)' },
+    { label: 'Languages', value: 'English, Tamil', colorVar: 'var(--os-text)' },
   ];
 
   return (
@@ -79,15 +79,15 @@ export function ResumeLeftSidebar() {
 
       {/* Profile Summary */}
       <div className="glass-card p-4">
-        <div className="text-[10px] font-semibold text-gray-400 mb-3 uppercase tracking-wider flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-          Profile Summary
+        <div className="text-xs font-semibold text-[var(--os-muted)] mb-3 flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: 'var(--os-success)' }} />
+          Profile summary
         </div>
         <div className="space-y-2.5">
-          {profileSummary.map(({ label, value, valueClass }) => (
-            <div key={label} className="flex items-center justify-between border-b border-white/5 pb-2 last:border-0 last:pb-0">
-              <span className="text-[10px] text-gray-500">{label}</span>
-              <span className={`text-[10px] font-medium ${valueClass}`}>{value}</span>
+          {profileSummary.map(({ label, value, colorVar }) => (
+            <div key={label} className="flex items-center justify-between border-b border-[var(--os-glass-border)] pb-2 last:border-0 last:pb-0">
+              <span className="text-[11px] text-[var(--os-muted)]">{label}</span>
+              <span className="text-[11px] font-medium" style={{ color: colorVar }}>{value}</span>
             </div>
           ))}
         </div>
@@ -95,17 +95,20 @@ export function ResumeLeftSidebar() {
 
       {/* System Summary — boot-log style */}
       <div className="glass-card p-4 mt-auto">
-        <div className="text-[10px] font-semibold text-gray-400 mb-3 uppercase tracking-wider">System Summary</div>
-        <div className="font-mono text-[10px] space-y-1.5">
+        <div className="text-xs font-semibold text-[var(--os-muted)] mb-3">System summary</div>
+        <div className="terminal-window rounded-xl p-2.5 font-mono text-[10px] space-y-1.5">
           {SYSTEM_SUMMARY_LINES.map((item, i) => (
             <div
               key={i}
               className="flex items-center justify-between transition-all duration-300"
               style={{ opacity: logVisible[i] ? 1 : 0 }}
             >
-              <span className="text-gray-400">&gt; {item.text}</span>
-              <span className={item.status === 'Done' ? 'text-green-400' : 'text-yellow-400 animate-pulse'}>
-                {item.status === 'Done' ? 'Done ✓' : `${item.status} ●`}
+              <span className="text-[var(--os-muted)]">&gt; {item.text}</span>
+              <span
+                className={item.status === 'Done' ? '' : 'animate-pulse'}
+                style={{ color: item.status === 'Done' ? 'var(--os-success)' : 'var(--os-secondary)' }}
+              >
+                {item.status === 'Done' ? '[ok]' : '[ready]'}
               </span>
             </div>
           ))}

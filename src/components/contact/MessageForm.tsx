@@ -14,13 +14,6 @@ const SUBJECTS = [
   'General Question',
 ];
 
-const TRUST_BADGES = [
-  { icon: '🔒', label: '100% Privacy' },
-  { icon: '⚡', label: 'Quick Response' },
-  { icon: '💼', label: 'Open to Work' },
-  { icon: '🌍', label: 'Global Collab' },
-];
-
 export function MessageForm() {
   const { t } = useTranslation();
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
@@ -77,8 +70,8 @@ export function MessageForm() {
         <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.2, type: 'spring' }}>
           <CheckCircle size={64} className="text-green-400" />
         </motion.div>
-        <h3 className="text-xl font-bold text-white">{t('Message Sent!')}</h3>
-        <p className="text-sm text-gray-400">{t("Thanks for reaching out. I'll get back to you within 24 hours.")}</p>
+        <h3 className="text-xl font-bold text-[var(--os-text)]">{t('Message Sent!')}</h3>
+        <p className="text-sm text-[var(--os-muted)]">{t("Thanks for reaching out. I'll get back to you within 24 hours.")}</p>
         <button
           onClick={() => { setFormState('idle'); setForm({ name: '', email: '', subject: '', message: '' }); }}
           className="text-xs hover:underline font-medium"

@@ -1,7 +1,7 @@
 'use client';
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Zap, Eye, Download, ChevronDown } from 'lucide-react';
+import { X, Zap, Eye, Download, ChevronDown, Pencil, Copy, Check, ExternalLink, CheckCircle2, RefreshCw } from 'lucide-react';
 import { useAppStore } from '@/store/app';
 import { PROJECT_BANK, ROLE_COMBINATIONS, ROLE_TITLES, ProjectDomain, DOMAIN_LABELS, ROLE_FILENAMES } from '@/data/projectBank';
 import { calculateATSScore } from '@/lib/atsScorer';
@@ -63,10 +63,13 @@ function SortableProjectSlot({ id, proj, selectedRole, onRemove }: any) {
       </div>
       <div className="flex-1">
         <div className="flex items-start justify-between gap-2 mb-1">
-          <span className="text-xs font-bold text-white leading-tight">■ {proj.title}</span>
+          <span className="flex items-center gap-2 text-xs font-bold text-[var(--os-text)] leading-tight">
+            <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: 'var(--os-primary)' }} />
+            {proj.title}
+          </span>
           <button
             onClick={onRemove}
-            className="text-gray-500 hover:text-red-400 transition-colors flex-shrink-0"
+            className="text-[var(--os-muted)] hover:text-red-400 transition-colors flex-shrink-0"
           >
             <X size={14} />
           </button>
@@ -195,36 +198,46 @@ export function EditModeOverlay() {
     <AnimatePresence>
       {isEditModeOpen && (
         <motion.div
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex flex-col"
+          className="fixed inset-0 z-50 backdrop-blur-xl flex flex-col"
+          style={{ background: 'color-mix(in srgb, var(--os-base) 92%, transparent)' }}
           variants={overlayVariants}
           initial="hidden"
           animate="visible"
           exit="exit"
         >
           {/* Top Bar */}
-          <div className="flex items-center justify-between px-6 py-3 border-b border-white/10 flex-shrink-0">
+          <div className="flex items-center justify-between px-6 py-3 border-b border-[var(--os-glass-border)] flex-shrink-0">
             <div className="flex items-center gap-3">
-              <span className="text-sm font-bold text-white">✏️ RESUME EDITOR</span>
-              <span className="text-[10px] text-gray-500 font-mono">Select exactly 3 projects for your resume</span>
+              <span
+                className="w-7 h-7 rounded-lg border border-[var(--os-glass-border)] flex items-center justify-center"
+                style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
+              >
+                <Pencil size={13} />
+              </span>
+              <span className="text-sm font-bold text-[var(--os-text)]">Resume editor</span>
+              <span className="text-xs text-[var(--os-muted)] hidden sm:inline">Select exactly 3 projects for your resume</span>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               <button
                 onClick={handleCopyLatex}
                 className="flex items-center gap-1.5 text-xs text-[var(--os-muted)] hover:text-[var(--os-primary)] px-3 py-1.5 rounded-full border border-[var(--os-glass-border)] transition-all"
               >
-                📋 {copied ? 'Copied!' : 'Copy LaTeX'}
+                {copied ? <Check size={12} style={{ color: 'var(--os-success)' }} /> : <Copy size={12} />}
+                {copied ? 'Copied!' : 'Copy LaTeX'}
               </button>
               <button
                 onClick={handleOpenOverleaf}
-                className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-green-400 px-3 py-1.5 rounded-lg border border-white/10 hover:border-green-500/30 transition-all"
+                className="flex items-center gap-1.5 text-xs text-[var(--os-muted)] hover:text-emerald-400 px-3 py-1.5 rounded-full border border-[var(--os-glass-border)] hover:border-emerald-500/30 transition-all"
               >
-                🍃 Open in Overleaf
+                <ExternalLink size={12} />
+                Open in Overleaf
               </button>
               <button
                 onClick={closeEditMode}
-                className="text-gray-400 hover:text-white transition-colors"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--os-muted)] hover:text-[var(--os-text)] hover:bg-white/10 transition-colors"
+                aria-label="Close resume editor"
               >
-                <X size={18} />
+                <X size={16} />
               </button>
             </div>
           </div>
@@ -281,7 +294,7 @@ export function EditModeOverlay() {
 
             {/* One-line Title Editor */}
             <div>
-              <span className="text-[10px] text-gray-500 font-mono mb-1 block">ROLE TITLE:</span>
+              <span className="text-xs font-medium text-[var(--os-muted)] mb-1 block">Role title</span>
               {isEditingTitle ? (
                 <input
                   type="text"
@@ -304,8 +317,8 @@ export function EditModeOverlay() {
 
             {/* Selected Project Slots (Drag and Drop) */}
             <div>
-              <div className="text-[10px] text-gray-500 font-mono mb-2 uppercase tracking-wider">
-                Selected Projects ({selectedProjectIds.length}/3)
+              <div className="text-xs font-semibold text-[var(--os-muted)] mb-2">
+                Selected projects ({selectedProjectIds.length}/3)
               </div>
               <DndContext
                 sensors={sensors}
@@ -346,8 +359,8 @@ export function EditModeOverlay() {
 
             {/* Domain Filter */}
             <div>
-              <div className="text-[10px] text-gray-500 font-mono mb-2 uppercase tracking-wider">
-                All Projects · Filter by Domain
+              <div className="text-xs font-semibold text-[var(--os-muted)] mb-2">
+                All projects · Filter by domain
               </div>
               <div className="flex flex-wrap gap-1.5 mb-4">
                 <button
@@ -398,13 +411,15 @@ export function EditModeOverlay() {
                         }}
                       >
                         <div className="flex items-start justify-between gap-2 mb-1">
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-[10px]">{proj.status === 'active' ? '✅' : '🔄'}</span>
-                            <span className="text-xs font-bold text-white leading-tight">{proj.title}</span>
+                          <div className="flex items-center gap-2">
+                            {proj.status === 'active'
+                              ? <CheckCircle2 size={13} className="shrink-0" style={{ color: 'var(--os-success)' }} />
+                              : <RefreshCw size={13} className="shrink-0" style={{ color: 'var(--os-primary)' }} />}
+                            <span className="text-xs font-bold text-[var(--os-text)] leading-tight">{proj.title}</span>
                           </div>
                         </div>
-                        <div className="text-[10px] text-gray-400 italic font-mono mb-1 line-clamp-1">{proj.stack}</div>
-                        <div className="text-[10px] text-gray-500 mb-2">{proj.date}</div>
+                        <div className="text-[11px] text-[var(--os-muted)] mb-1 line-clamp-1">{proj.stack}</div>
+                        <div className="text-[10px] text-[var(--os-muted)] mb-2">{proj.date}</div>
                         <div className="flex items-center gap-1.5 mb-2 flex-wrap">
                           <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold ${
                             proj.priorityTier === 1 ? 'bg-green-500/20 text-green-400' :
@@ -456,8 +471,8 @@ export function EditModeOverlay() {
             </div>
 
             {/* Combined ATS Score Panel */}
-            <div className="glass-card p-4 border border-white/10">
-              <div className="text-[10px] text-gray-500 font-mono mb-2 uppercase tracking-wider">Combined ATS Score</div>
+            <div className="glass-card p-4">
+              <div className="text-xs font-semibold text-[var(--os-muted)] mb-2">Combined ATS score</div>
               <div className="flex items-center gap-3 mb-2">
                 <span className="text-xs text-gray-400">
                   Selected: {selectedProjects.map(p => p.title.split(':')[0]).join(' + ')}
@@ -514,13 +529,15 @@ export function EditModeOverlay() {
                 onClick={handleCopyLatex}
                 className="flex items-center gap-2 text-xs bg-white/5 border border-[var(--os-glass-border)] text-[var(--os-text)] hover:bg-white/10 px-5 py-2.5 rounded-full transition-all"
               >
-                📋 {copied ? 'Copied!' : 'Copy LaTeX'}
+                {copied ? <Check size={13} style={{ color: 'var(--os-success)' }} /> : <Copy size={13} />}
+                {copied ? 'Copied!' : 'Copy LaTeX'}
               </button>
               <button
                 onClick={handleOpenOverleaf}
                 className="flex items-center gap-2 text-xs bg-emerald-500/15 border border-emerald-500/30 hover:bg-emerald-500/25 text-emerald-400 px-5 py-2.5 rounded-full transition-all"
               >
-                🍃 Open in Overleaf
+                <ExternalLink size={13} />
+                Open in Overleaf
               </button>
               <button
                 onClick={handleExport}

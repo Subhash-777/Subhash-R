@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { FileText, Trophy, Award, ArrowRight } from 'lucide-react';
 import { ResearchPaper } from '@/data/research';
 
 const TABS = ['Abstract', 'Document Sections', 'Authors', 'Figures', 'References', 'Keywords', 'Metrics'];
@@ -47,7 +48,8 @@ export function PaperViewer({ paper }: { paper: ResearchPaper }) {
                 className="flex items-center gap-2 text-xs font-semibold px-3.5 py-1.5 rounded-full transition-transform active:scale-95 flex-shrink-0"
                 style={{ backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)' }}
               >
-                📄 PDF
+                <FileText size={13} />
+                PDF
               </a>
             )}
           </div>
@@ -96,8 +98,13 @@ export function PaperViewer({ paper }: { paper: ResearchPaper }) {
                     className="mt-4 p-3.5 rounded-2xl border space-y-2"
                     style={{ borderColor: 'var(--os-secondary)', background: 'var(--os-chip-2)' }}
                   >
-                    <div className="flex items-center gap-2">
-                      <span className="text-lg">🏆</span>
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className="w-8 h-8 rounded-lg border border-[var(--os-glass-border)] flex items-center justify-center shrink-0"
+                        style={{ background: 'var(--os-chip-2)', color: 'var(--os-secondary)' }}
+                      >
+                        <Trophy size={15} />
+                      </span>
                       <div>
                         <div className="text-xs font-semibold" style={{ color: 'var(--os-secondary)' }}>{paper.award}</div>
                         <div className="text-[11px] text-[var(--os-muted)]">{paper.conference}</div>
@@ -111,7 +118,9 @@ export function PaperViewer({ paper }: { paper: ResearchPaper }) {
                         className="inline-flex items-center gap-1.5 text-xs font-medium hover:underline transition-colors"
                         style={{ color: 'var(--os-secondary)' }}
                       >
-                        🎖️ View Certificate →
+                        <Award size={12} />
+                        View Certificate
+                        <ArrowRight size={11} />
                       </a>
                     )}
                   </div>

@@ -1,14 +1,14 @@
 'use client';
 import { motion } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Cpu, BarChart3, FlaskConical, Code2, Building2, Globe, MapPin, Check, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SOCIAL_LINKS, PERSONAL_INFO } from '@/data/resume';
 
-const WHAT_I_DO = [
-  { icon: '🤖', label: 'AI / ML Engineer',    desc: 'Deep learning, computer vision, NLP' },
-  { icon: '📊', label: 'Data Scientist',       desc: 'Analytics, ML pipelines, insights' },
-  { icon: '🔬', label: 'Research Engineer',    desc: 'IEEE publications, novel algorithms' },
-  { icon: '💻', label: 'Software Developer',   desc: 'Full-stack, DevOps, cloud-native' },
+const WHAT_I_DO: { icon: LucideIcon; label: string; desc: string }[] = [
+  { icon: Cpu,          label: 'AI / ML Engineer',    desc: 'Deep learning, computer vision, NLP' },
+  { icon: BarChart3,    label: 'Data Scientist',       desc: 'Analytics, ML pipelines, insights' },
+  { icon: FlaskConical, label: 'Research Engineer',    desc: 'IEEE publications, novel algorithms' },
+  { icon: Code2,        label: 'Software Developer',   desc: 'Full-stack, DevOps, cloud-native' },
 ];
 
 export function SocialLinks() {
@@ -36,14 +36,19 @@ export function SocialLinks() {
 
       {/* What I Do */}
       <div className="glass-card p-4">
-        <div className="text-[10px] font-semibold text-gray-400 mb-3 uppercase tracking-wider">{t('What I Do')}</div>
+        <div className="text-xs font-semibold text-[var(--os-muted)] mb-3">{t('What I Do')}</div>
         <div className="space-y-2.5">
-          {WHAT_I_DO.map(({ icon, label, desc }) => (
+          {WHAT_I_DO.map(({ icon: Icon, label, desc }) => (
             <div key={label} className="flex items-start gap-2.5">
-              <span className="text-lg">{icon}</span>
+              <span
+                className="w-7 h-7 rounded-lg border border-[var(--os-glass-border)] flex items-center justify-center shrink-0 mt-0.5"
+                style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
+              >
+                <Icon size={13} />
+              </span>
               <div>
-                <div className="text-xs font-semibold text-white">{label}</div>
-                <div className="text-[10px] text-gray-500">{desc}</div>
+                <div className="text-xs font-semibold text-[var(--os-text)]">{label}</div>
+                <div className="text-[10px] text-[var(--os-muted)]">{desc}</div>
               </div>
             </div>
           ))}
@@ -52,7 +57,7 @@ export function SocialLinks() {
 
       {/* Connect With Me */}
       <div className="glass-card p-4">
-        <div className="text-[10px] font-semibold text-gray-400 mb-3 uppercase tracking-wider">{t('Connect With Me')}</div>
+        <div className="text-xs font-semibold text-[var(--os-muted)] mb-3">{t('Connect With Me')}</div>
         <div className="space-y-1">
           {SOCIAL_LINKS.map(({ platform, url, handle }) => (
             <motion.a
@@ -79,18 +84,18 @@ export function SocialLinks() {
 
       {/* Work modes */}
       <div className="glass-card p-4">
-        <div className="text-[10px] font-semibold text-gray-400 mb-3 uppercase tracking-wider">{t('Work Preferences')}</div>
+        <div className="text-xs font-semibold text-[var(--os-muted)] mb-3">{t('Work Preferences')}</div>
         <div className="space-y-2">
           {[
-            { label: 'Full-time', icon: '🏢' },
-            { label: 'Remote Work', icon: '🌐' },
-            { label: 'On-site (Chennai)', icon: '📍' },
-            { label: 'Research Projects', icon: '🔬' },
-          ].map(({ label, icon }) => (
-            <div key={label} className="flex items-center gap-2 text-xs text-gray-400">
-              <span>{icon}</span>
-              <span>{label}</span>
-              <span className="ml-auto text-green-400 text-[10px]">✓</span>
+            { label: 'Full-time', icon: Building2 },
+            { label: 'Remote Work', icon: Globe },
+            { label: 'On-site (Chennai)', icon: MapPin },
+            { label: 'Research Projects', icon: FlaskConical },
+          ].map(({ label, icon: Icon }) => (
+            <div key={label} className="flex items-center gap-2.5 text-xs text-[var(--os-muted)]">
+              <Icon size={13} style={{ color: 'var(--os-primary)' }} />
+              <span className="text-[var(--os-text)]">{label}</span>
+              <Check size={12} className="ml-auto" style={{ color: 'var(--os-success)' }} />
             </div>
           ))}
         </div>

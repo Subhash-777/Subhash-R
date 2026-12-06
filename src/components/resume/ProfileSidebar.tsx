@@ -1,8 +1,8 @@
 'use client';
 import { motion } from 'framer-motion';
-import { ExternalLink, Check, Circle } from 'lucide-react';
+import { ExternalLink, Check, Circle, Linkedin, Github, BookOpen, Mail, type LucideIcon } from 'lucide-react';
 import { PERSONAL_INFO } from '@/data/resume';
-import { PROJECT_BANK, ROLE_COMBINATIONS } from '@/data/projectBank';
+import { PROJECT_BANK, ROLE_COMBINATIONS, ROLE_TITLES } from '@/data/projectBank';
 import { useAppStore } from '@/store/app';
 import { calculateATSScore } from '@/lib/atsScorer';
 
@@ -15,11 +15,11 @@ export function ProfileSidebar() {
 
   const atsResult = calculateATSScore(selectedProjects, selectedRole);
 
-  const quickActions = [
-    { label: 'View LinkedIn Profile', href: 'https://www.linkedin.com/in/subhash-r-b21137393/', icon: '💼' },
-    { label: 'View GitHub Profile', href: 'https://github.com/Subhash-777', icon: '🐙' },
-    { label: 'View IEEE Profile', href: 'https://ieeexplore.ieee.org', icon: '📡' },
-    { label: 'Email Me', href: `mailto:${PERSONAL_INFO.email}`, icon: '✉️' },
+  const quickActions: { label: string; href: string; icon: LucideIcon }[] = [
+    { label: 'View LinkedIn Profile', href: 'https://www.linkedin.com/in/subhash-r-b21137393/', icon: Linkedin },
+    { label: 'View GitHub Profile', href: 'https://github.com/Subhash-777', icon: Github },
+    { label: 'View IEEE Profile', href: 'https://ieeexplore.ieee.org', icon: BookOpen },
+    { label: 'Email Me', href: `mailto:${PERSONAL_INFO.email}`, icon: Mail },
   ];
 
 
@@ -33,7 +33,6 @@ export function ProfileSidebar() {
     if (combo) {
       applySuggestedCombo(combo);
     }
-    const { ROLE_TITLES } = require('@/data/projectBank');
     if (ROLE_TITLES[role]) {
       setCustomRoleTitle(ROLE_TITLES[role]);
     }
@@ -130,20 +129,25 @@ export function ProfileSidebar() {
       {/* Quick Actions */}
       <div className="glass-card p-4">
         <div className="text-xs font-semibold text-[var(--os-muted)] mb-3">Quick actions</div>
-        <div className="space-y-1">
-          {quickActions.map(({ label, href, icon }) => (
+        <div className="space-y-1.5">
+          {quickActions.map(({ label, href, icon: Icon }) => (
             <a
               key={label}
               href={href}
               target={href.startsWith('http') ? '_blank' : undefined}
               rel="noopener noreferrer"
-              className="flex items-center gap-2 py-1.5 px-2 rounded-lg hover:bg-white/5 transition-colors group cursor-pointer"
+              className="flex items-center gap-2.5 py-1.5 px-2 rounded-xl hover:bg-white/5 transition-colors group cursor-pointer"
             >
-              <span className="text-sm">{icon}</span>
-              <span className="text-xs text-[var(--os-muted)] group-hover:text-[var(--os-primary)] transition-colors flex-1">
+              <span
+                className="w-7 h-7 rounded-lg border border-[var(--os-glass-border)] flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
+                style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
+              >
+                <Icon size={13} />
+              </span>
+              <span className="text-xs text-[var(--os-muted)] group-hover:text-[var(--os-text)] transition-colors flex-1 truncate">
                 {label}
               </span>
-              <ExternalLink size={10} className="text-[var(--os-muted)] group-hover:text-[var(--os-primary)] transition-colors" />
+              <ExternalLink size={11} className="text-[var(--os-muted)] group-hover:text-[var(--os-primary)] transition-colors shrink-0" />
             </a>
           ))}
         </div>

@@ -128,7 +128,7 @@ export const EASTER_EGGS: EasterEgg[] = [
     id: 'screensaver',
     name: 'Screensaver',
     triggers: [],
-    description: 'DVD-style bouncing logo after 60s idle.',
+    description: 'Theme-reactive ambient standby screensaver after 60s idle.',
     hintText: 'Sometimes doing nothing is the best action...',
     visibility: 'hinted',
     achievementId: 'screensaver',

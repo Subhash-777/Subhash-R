@@ -1,5 +1,5 @@
 'use client';
-import { MapPin, Mail, Phone, Clock, Calendar, Send } from 'lucide-react';
+import { MapPin, Mail, Phone, Clock, Calendar, Send, FileText, Sparkles } from 'lucide-react';
 import { PERSONAL_INFO } from '@/data/resume';
 
 const ICONS: Record<string, React.ElementType> = { MapPin, Mail, Phone, Clock, Calendar, Send };
@@ -57,10 +57,10 @@ export function ContactInfo() {
       >
         <div className="flex items-center gap-3">
           <div
-            className="w-10 h-10 rounded-xl border border-[var(--os-glass-border)] flex items-center justify-center text-xl"
-            style={{ background: 'var(--os-chip-1)' }}
+            className="w-10 h-10 rounded-xl border border-[var(--os-glass-border)] flex items-center justify-center"
+            style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
           >
-            📄
+            <FileText size={18} />
           </div>
           <div>
             <div className="text-xs font-semibold text-[var(--os-text)] group-hover:text-[var(--os-primary)] transition-colors">Resume.pdf</div>
@@ -77,7 +77,12 @@ export function ContactInfo() {
           border: '1px solid var(--os-glass-border)',
         }}
       >
-        <div className="text-3xl mb-2">🤝</div>
+        <div
+          className="w-11 h-11 rounded-2xl border border-[var(--os-glass-border)] flex items-center justify-center mx-auto mb-3"
+          style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
+        >
+          <Sparkles size={20} />
+        </div>
         <div className="text-sm font-bold text-[var(--os-text)] mb-1">Let&apos;s collaborate</div>
         <p className="text-[10px] text-[var(--os-muted)] leading-relaxed">
           Open to research opportunities, internships, and exciting projects. Let&apos;s build something meaningful.

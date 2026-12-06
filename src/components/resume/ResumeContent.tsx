@@ -1,6 +1,6 @@
 'use client';
 import { motion } from 'framer-motion';
-import { MapPin, Mail, Phone, ExternalLink, Github } from 'lucide-react';
+import { MapPin, Mail, Phone, Github, Globe, Linkedin, Code2, Award, ExternalLink } from 'lucide-react';
 import { PROJECT_BANK } from '@/data/projectBank';
 import { EDUCATION } from '@/data/resume';
 import { useAppStore } from '@/store/app';
@@ -117,14 +117,14 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
         
         <div className="flex flex-wrap justify-center gap-3 text-[13px] font-medium">
           {[
-            { label: 'Portfolio', url: 'https://subhash-r.vercel.app' },
-            { label: 'GitHub', url: 'https://github.com/Subhash-777' },
-            { label: 'LinkedIn', url: 'https://www.linkedin.com/in/subhash-r-b21137393/' },
-            { label: 'LeetCode', url: 'https://leetcode.com/Subhash-777/' },
-          ].map(l => (
-            <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer"
+            { label: 'Portfolio', url: 'https://subhash-r.vercel.app', icon: Globe },
+            { label: 'GitHub', url: 'https://github.com/Subhash-777', icon: Github },
+            { label: 'LinkedIn', url: 'https://www.linkedin.com/in/subhash-r-b21137393/', icon: Linkedin },
+            { label: 'LeetCode', url: 'https://leetcode.com/Subhash-777/', icon: Code2 },
+          ].map(({ label, url, icon: Icon }) => (
+            <a key={label} href={url} target="_blank" rel="noopener noreferrer"
               className="px-3.5 py-1.5 rounded-full bg-white/5 border border-[var(--os-glass-border)] hover:bg-white/10 text-[var(--os-text)] transition-all flex items-center gap-1.5">
-              <ExternalLink size={12} style={{ color: 'var(--os-primary)' }} />{l.label}
+              <Icon size={13} style={{ color: 'var(--os-primary)' }} />{label}
             </a>
           ))}
         </div>
@@ -141,13 +141,13 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
             </div>
           </div>
           <div className="text-right">
-            <span className="text-sm text-gray-500">Chennai, India</span>
+            <span className="text-sm text-[var(--os-muted)]">Chennai, India</span>
             <br/>
-            <span className="text-xs text-gray-500 font-medium tracking-wide">Aug 2023 – May 2027</span>
+            <span className="text-xs text-[var(--os-muted)] font-medium tracking-wide">Aug 2023 – May 2027</span>
           </div>
         </div>
-        <div className="mt-3 text-[13px] text-gray-400 leading-relaxed">
-          <strong className="text-gray-300">Relevant Coursework:</strong> Data Structures & Algorithms, DBMS, Operating Systems, Computer Networks, Machine Learning
+        <div className="mt-3 text-[13px] text-[var(--os-muted)] leading-relaxed">
+          <strong className="text-[var(--os-text)]">Relevant Coursework:</strong> Data Structures & Algorithms, DBMS, Operating Systems, Computer Networks, Machine Learning
         </div>
       </motion.div>
 
@@ -157,11 +157,11 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
         <SectionHeader label="Technical Skills" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
           {SKILLS.map(s => (
-            <div key={s.label} className="bg-white/[0.02] border border-white/5 p-4 rounded-xl">
-              <div className="text-sm font-bold text-white mb-2">{s.label}</div>
+            <div key={s.label} className="bg-white/5 border border-[var(--os-glass-border)] p-4 rounded-2xl">
+              <div className="text-sm font-bold text-[var(--os-text)] mb-2">{s.label}</div>
               <div className="flex flex-wrap gap-1.5">
                 {s.items.split(' · ').map(item => (
-                  <span key={item} className="text-xs px-2 py-1 rounded bg-white/5 text-gray-300 font-medium">
+                  <span key={item} className="text-xs px-2.5 py-1 rounded-full bg-white/5 border border-[var(--os-glass-border)] text-[var(--os-text)] font-medium">
                     {item}
                   </span>
                 ))}
@@ -226,10 +226,11 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
                   {pub.venue}
                   {pub.award && (
                     <span
-                      className="font-medium ml-2 px-2 py-0.5 rounded-full text-[11px]"
+                      className="inline-flex items-center gap-1 font-medium ml-2 px-2 py-0.5 rounded-full text-[11px]"
                       style={{ background: 'var(--os-chip-2)', color: 'var(--os-secondary)' }}
                     >
-                      🏆 {pub.award}
+                      <Award size={11} />
+                      {pub.award}
                     </span>
                   )}
                 </div>
