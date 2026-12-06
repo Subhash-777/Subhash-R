@@ -107,16 +107,7 @@ export function ResumeNav({
         {/* Action Buttons */}
         <div className="space-y-2">
           <button
-            onClick={() => {
-              const pin = process.env.NEXT_PUBLIC_EDIT_PIN;
-              if (pin) {
-                const input = window.prompt('Enter Edit Mode PIN:');
-                if (input === pin) openEditMode();
-                else if (input !== null) alert('Incorrect PIN.');
-              } else {
-                openEditMode();
-              }
-            }}
+            onClick={openEditMode}
             className="w-full flex items-center justify-center gap-2 py-2 rounded-lg border border-[var(--os-primary)]/40 text-[var(--os-primary)]
               hover:bg-[var(--os-chip-1)] transition-all text-xs font-medium group"
           >

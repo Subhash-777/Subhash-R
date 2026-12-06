@@ -40,16 +40,7 @@ export function ResumeLeftSidebar() {
         </div>
         <div className="space-y-2">
           <button
-            onClick={() => {
-              const pin = process.env.NEXT_PUBLIC_EDIT_PIN;
-              if (pin) {
-                const input = window.prompt('Enter Edit Mode PIN:');
-                if (input === pin) openEditMode();
-                else if (input !== null) alert('Incorrect PIN.');
-              } else {
-                openEditMode();
-              }
-            }}
+            onClick={openEditMode}
             className="w-full flex items-center justify-center gap-2 py-2.5 rounded-full border border-[var(--os-glass-border)] bg-white/5 text-[var(--os-text)] hover:bg-white/10 transition-all text-xs font-medium group"
           >
             <Pencil size={14} className="group-hover:rotate-12 transition-transform" style={{ color: 'var(--os-primary)' }} />
