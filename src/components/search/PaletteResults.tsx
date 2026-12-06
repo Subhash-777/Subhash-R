@@ -38,7 +38,7 @@ export function PaletteResults({ results, onSelect, emptyQuery }: Props) {
 
   return (
     <Command.List className="py-1">
-      <Command.Empty className="px-4 py-8 text-center text-gray-500 text-sm font-mono">
+      <Command.Empty className="px-4 py-8 text-center text-[var(--os-muted)] text-sm">
         <div className="mb-2">No results found</div>
         <div className="text-[var(--os-muted)] text-xs">
           Try a different search term, or type <span style={{ color: 'var(--os-primary)' }}>help</span> for commands

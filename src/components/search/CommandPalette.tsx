@@ -375,27 +375,28 @@ export function CommandPalette() {
             onClick={() => setPaletteOpen(false)}
           />
 
-          {/* Palette */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: -20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -20 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed z-[9991] top-[8%] sm:top-1/2 left-1/2 -translate-x-1/2 sm:-translate-y-1/2 w-[94vw] max-w-[640px]"
-          >
-            <Command
-              label="Command Palette"
-              className="rounded-2xl overflow-hidden shadow-2xl border border-white/10"
-              style={{
-                background: 'var(--os-glass-strong)',
-                backdropFilter: 'blur(36px)',
-                WebkitBackdropFilter: 'blur(36px)',
-                borderColor: 'var(--os-glass-border)',
-                boxShadow: '0 25px 60px -12px rgba(0, 0, 0, 0.75)',
-              }}
-              shouldFilter={false} // We handle our own filtering via Fuse.js / mode matching
-              loop
+          {/* Palette — flex-centered outside Framer Motion transform so animations never shift origin */}
+          <div className="fixed inset-0 z-[9991] flex items-start sm:items-center justify-center pt-[8vh] sm:pt-0 px-3 sm:px-4 pointer-events-none">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: -12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: -12 }}
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              className="pointer-events-auto w-full max-w-[640px]"
             >
+              <Command
+                label="Command Palette"
+                className="rounded-2xl overflow-hidden shadow-2xl border"
+                style={{
+                  background: 'var(--os-glass-strong)',
+                  backdropFilter: 'blur(36px)',
+                  WebkitBackdropFilter: 'blur(36px)',
+                  borderColor: 'var(--os-glass-border)',
+                  boxShadow: '0 25px 60px -12px rgba(0, 0, 0, 0.75)',
+                }}
+                shouldFilter={false} // We handle our own filtering via Fuse.js / mode matching
+                loop
+              >
               {/* Input Area */}
               <div className="flex items-center gap-3 px-4 py-3 border-b border-[var(--os-glass-border)]">
                 <div
@@ -428,7 +429,7 @@ export function CommandPalette() {
               </div>
 
               {/* Content Area */}
-              <div className="max-h-[400px] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+              <div className="max-h-[min(420px,62vh)] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                 
                 {/* Terminal Output */}
                 {terminalOutput.length > 0 && (
@@ -477,8 +478,9 @@ export function CommandPalette() {
                 </div>
                 <span className="font-medium" style={{ color: 'var(--os-primary)' }}>SubhashOS v2.0</span>
               </div>
-            </Command>
-          </motion.div>
+              </Command>
+            </motion.div>
+          </div>
         </>
       )}
     </AnimatePresence>,
