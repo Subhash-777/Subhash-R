@@ -3,18 +3,30 @@
 // Renders grouped search results inside the command palette using cmdk
 
 import { Command } from 'cmdk';
-import { FolderOpen, FlaskConical, FileText, Mail, Home, Terminal, Egg, Sparkles, Zap, GraduationCap } from 'lucide-react';
+import { CornerDownLeft } from 'lucide-react';
+import { resolveSearchIcon } from './SearchIcon';
 import type { SearchResult, SearchResultType } from '@/lib/search/types';
 
-const TYPE_CONFIG: Record<SearchResultType, { label: string; color: string; icon: React.ElementType }> = {
-  navigation: { label: 'Navigation', color: 'text-[var(--os-primary)]', icon: Home },
-  project: { label: 'Projects', color: 'text-amber-400', icon: FolderOpen },
-  skill: { label: 'Skills', color: 'text-sky-400', icon: Zap },
-  research: { label: 'Research', color: 'text-emerald-400', icon: FlaskConical },
-  resume: { label: 'Resume', color: 'text-blue-400', icon: GraduationCap },
-  command: { label: 'Commands', color: 'text-orange-400', icon: Terminal },
-  'easter-egg': { label: 'Easter Eggs', color: 'text-rose-400', icon: Egg },
-  ai: { label: 'AI', color: 'text-emerald-400', icon: Sparkles },
+const TYPE_LABELS: Record<SearchResultType, string> = {
+  navigation: 'Navigation',
+  project: 'Projects',
+  skill: 'Skills',
+  research: 'Research',
+  resume: 'Resume',
+  command: 'Commands',
+  'easter-egg': 'Easter Eggs',
+  ai: 'AI',
+};
+
+const TYPE_ACCENT: Record<SearchResultType, { bg: string; color: string }> = {
+  navigation: { bg: 'var(--os-chip-1)', color: 'var(--os-primary)' },
+  project: { bg: 'var(--os-chip-3)', color: 'var(--os-tertiary)' },
+  skill: { bg: 'var(--os-chip-3)', color: 'var(--os-tertiary)' },
+  research: { bg: 'var(--os-chip-1)', color: 'var(--os-primary)' },
+  resume: { bg: 'var(--os-chip-1)', color: 'var(--os-primary)' },
+  command: { bg: 'var(--os-chip-2)', color: 'var(--os-secondary)' },
+  'easter-egg': { bg: 'var(--os-chip-2)', color: 'var(--os-secondary)' },
+  ai: { bg: 'var(--os-chip-1)', color: 'var(--os-primary)' },
 };
 
 const TYPE_ORDER: SearchResultType[] = [
@@ -28,7 +40,6 @@ interface Props {
 }
 
 export function PaletteResults({ results, onSelect, emptyQuery }: Props) {
-  // Group results by type
   const grouped = new Map<SearchResultType, SearchResult[]>();
   results.forEach((r) => {
     const type = r.item.type;
@@ -37,54 +48,61 @@ export function PaletteResults({ results, onSelect, emptyQuery }: Props) {
   });
 
   return (
-    <Command.List className="py-1">
-      <Command.Empty className="px-4 py-8 text-center text-[var(--os-muted)] text-sm">
-        <div className="mb-2">No results found</div>
-        <div className="text-[var(--os-muted)] text-xs">
-          Try a different search term, or type <span style={{ color: 'var(--os-primary)' }}>help</span> for commands
+    <Command.List className="py-1.5">
+      <Command.Empty className="px-4 py-10 text-center text-[var(--os-muted)] text-sm">
+        <div className="font-medium text-[var(--os-text)] mb-1">No matching results</div>
+        <div className="text-xs text-[var(--os-muted)]">
+          Try another keyword, prefix <span style={{ color: 'var(--os-primary)' }}>&gt;</span> for commands, or ask a question with <span style={{ color: 'var(--os-primary)' }}>?</span>
         </div>
       </Command.Empty>
 
       {emptyQuery && results.length > 0 && (
-        <div className="px-4 py-2 text-[11px] text-[var(--os-muted)] font-medium">
-          Quick actions
+        <div className="px-4 pt-2 pb-1 text-[11px] text-[var(--os-muted)] font-medium">
+          Quick jump
         </div>
       )}
 
       {TYPE_ORDER.map((type) => {
         const group = grouped.get(type);
         if (!group || group.length === 0) return null;
-        const config = TYPE_CONFIG[type];
+        const accent = TYPE_ACCENT[type];
 
         return (
-          <Command.Group 
-            key={type} 
-            heading={!emptyQuery ? config.label : undefined}
-            className="[&:not(:last-child)]:mb-2"
+          <Command.Group
+            key={type}
+            heading={!emptyQuery ? TYPE_LABELS[type] : undefined}
+            className="[&:not(:last-child)]:mb-2 [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-[var(--os-muted)]"
           >
             {group.map((result) => {
-              const IconComp = config.icon;
+              const IconComp = resolveSearchIcon(result.item.id, result.item.type);
 
               return (
                 <Command.Item
                   key={result.item.id}
-                  value={result.item.id + " " + result.item.title}
+                  value={`${result.item.id} ${result.item.title}`}
                   onSelect={() => onSelect(result)}
-                  className="w-full flex items-center gap-3 px-4 py-2 text-left transition-colors outline-none cursor-pointer text-[var(--os-muted)] aria-selected:bg-white/10 aria-selected:text-[var(--os-text)]"
+                  className="mx-2 rounded-xl flex items-center gap-3 px-2.5 py-2 text-left transition-colors outline-none cursor-pointer text-[var(--os-muted)] aria-selected:bg-white/[0.08] aria-selected:text-[var(--os-text)]"
                 >
-                  <span className={`text-sm shrink-0 opacity-70 ${config.color}`}>
-                    {result.item.icon || <IconComp size={14} />}
+                  <span
+                    className="w-8 h-8 rounded-xl border border-[var(--os-glass-border)] flex items-center justify-center shrink-0"
+                    style={{ background: accent.bg, color: accent.color }}
+                  >
+                    <IconComp size={15} />
                   </span>
                   <div className="flex-1 min-w-0 pointer-events-none">
                     <div className="text-[13px] font-medium truncate text-[var(--os-text)]">
                       {result.item.title}
                     </div>
-                    <div className="text-[10px] text-[var(--os-muted)] truncate mt-0.5">
+                    <div className="text-[11px] text-[var(--os-muted)] truncate mt-0.5">
                       {result.item.description}
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono shrink-0 opacity-0 aria-selected:opacity-80 transition-opacity" style={{ color: 'var(--os-primary)' }}>
-                    ↵
+                  <span
+                    className="hidden sm:inline-flex items-center gap-1 text-[10px] font-medium shrink-0 opacity-0 aria-selected:opacity-90 transition-opacity px-2 py-0.5 rounded-full border border-[var(--os-glass-border)]"
+                    style={{ color: 'var(--os-primary)' }}
+                  >
+                    <CornerDownLeft size={10} />
+                    Open
                   </span>
                 </Command.Item>
               );

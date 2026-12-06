@@ -5,52 +5,58 @@
 import { buildHelpSections } from '@/lib/search/helpIndex';
 import { useMemo } from 'react';
 import { Command } from 'cmdk';
+import { Lightbulb } from 'lucide-react';
+import { resolveHelpSectionIcon } from './SearchIcon';
 
 export function PaletteHelpView() {
   const sections = useMemo(() => buildHelpSections(), []);
 
   return (
     <Command.List className="py-2">
-      {sections.map((section) => (
-        <Command.Group 
-          key={section.title} 
-          heading={
-            <div className="flex items-center gap-1.5 opacity-60">
-              <span>{section.icon}</span>
-              <span>{section.title}</span>
-            </div>
-          }
-          className="[&:not(:last-child)]:mb-2 px-0"
-        >
-          {section.items.map((item, i) => (
-            <Command.Item
-              key={`${section.title}-${i}`}
-              value={`help-${item.command}`}
-              className="flex items-center gap-3 px-4 py-1.5 text-[12px] aria-selected:bg-white/[0.05] transition-colors cursor-pointer outline-none"
-            >
-              <code
-                className="px-1.5 py-0.5 rounded text-[10px] font-mono min-w-[100px] shrink-0"
-                style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
+      {sections.map((section) => {
+        const SectionIcon = resolveHelpSectionIcon(section.title);
+        return (
+          <Command.Group
+            key={section.title}
+            heading={
+              <div className="flex items-center gap-2 text-[var(--os-muted)]">
+                <SectionIcon size={12} style={{ color: 'var(--os-primary)' }} />
+                <span>{section.title}</span>
+              </div>
+            }
+            className="[&:not(:last-child)]:mb-2 [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-semibold"
+          >
+            {section.items.map((item, i) => (
+              <Command.Item
+                key={`${section.title}-${i}`}
+                value={`help-${item.command}-${i}`}
+                className="mx-2 rounded-xl flex items-center gap-3 px-2.5 py-1.5 text-[12px] aria-selected:bg-white/[0.06] transition-colors cursor-pointer outline-none"
               >
-                {item.command}
-              </code>
-              <span className="text-[var(--os-muted)] flex-1 truncate text-[11px]">
-                {item.description}
-              </span>
-              {item.aliases && item.aliases.length > 0 && (
-                <span className="text-[9px] text-[var(--os-muted)] font-mono truncate max-w-[120px] opacity-70">
-                  aka: {item.aliases.slice(0, 2).join(', ')}
+                <code
+                  className="px-2 py-0.5 rounded-md text-[10px] font-mono min-w-[106px] shrink-0"
+                  style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
+                >
+                  {item.command}
+                </code>
+                <span className="text-[var(--os-muted)] flex-1 truncate text-[11px]">
+                  {item.description}
                 </span>
-              )}
-            </Command.Item>
-          ))}
-        </Command.Group>
-      ))}
+                {item.aliases && item.aliases.length > 0 && (
+                  <span className="text-[10px] text-[var(--os-muted)] font-mono truncate max-w-[130px] opacity-75">
+                    {item.aliases.slice(0, 2).join(', ')}
+                  </span>
+                )}
+              </Command.Item>
+            ))}
+          </Command.Group>
+        );
+      })}
 
-      <div className="px-4 py-3 text-center">
-        <div className="text-[10px] text-[var(--os-muted)]">
-          💡 Tip: Prefix commands with <span style={{ color: 'var(--os-primary)' }}>&gt;</span> in the search bar
-        </div>
+      <div className="px-4 py-3 flex items-center justify-center gap-1.5 text-[11px] text-[var(--os-muted)]">
+        <Lightbulb size={12} style={{ color: 'var(--os-secondary)' }} />
+        <span>
+          Prefix commands with <span style={{ color: 'var(--os-primary)' }}>&gt;</span> or ask AI by ending with <span style={{ color: 'var(--os-primary)' }}>?</span>
+        </span>
       </div>
     </Command.List>
   );

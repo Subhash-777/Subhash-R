@@ -6,12 +6,33 @@ import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Command } from 'cmdk';
-import { Search, Terminal, Bot, HelpCircle, Hash, X, ArrowUp, ArrowDown, CornerDownLeft } from 'lucide-react';
-import { useAppStore } from '@/store/app';
-import { useRouter } from 'next/navigation';
+import {
+  Search,
+  Terminal,
+  Sparkles,
+  HelpCircle,
+  Hash,
+  X,
+  ArrowUp,
+  ArrowDown,
+  CornerDownLeft,
+  Home,
+  FolderGit2,
+  FlaskConical,
+  FileText,
+  Mail,
+  Activity,
+  Image as ImageIcon,
+  Lock,
+  Sun,
+  Moon,
+} from 'lucide-react';
+import { useAppStore, OverlayApp } from '@/store/app';
+import { usePathname, useRouter } from 'next/navigation';
+import { getThemePreset } from '@/lib/theme/themeRegistry';
 import { routeInput } from '@/lib/search/inputRouter';
 import { fuzzySearch, searchByCategory } from '@/lib/search/fuse';
-import { findCommand, getAllCommands, getCommandsByCategory } from '@/lib/search/commandRegistry';
+import { findCommand, getAllCommands } from '@/lib/search/commandRegistry';
 import { findEasterEgg } from '@/lib/search/easterEggRegistry';
 import { checkWitchFactorCombo, incrementDeathCount, prefersReducedMotion } from '@/lib/search/easterEggEngine';
 import { buildHelpSections } from '@/lib/search/helpIndex';
@@ -23,22 +44,56 @@ import type { InputMode, SearchableItem, SearchResult } from '@/lib/search/types
 const MODE_ICONS = {
   search: Search,
   command: Terminal,
-  ai: Bot,
+  ai: Sparkles,
   help: HelpCircle,
   category: Hash,
 };
 
 const MODE_LABELS: Record<InputMode, string> = {
-  search: 'Search',
+  search: 'Spotlight',
   command: 'Command',
-  ai: 'AI Assistant',
+  ai: 'AI Ask',
   help: 'Help',
-  category: 'Category Filter',
+  category: 'Filter',
 };
 
+const WORKSPACE_TILES: {
+  num: number;
+  label: string;
+  sub: string;
+  href?: string;
+  app?: Exclude<OverlayApp, null | 'shutdown'>;
+  icon: typeof Home;
+}[] = [
+  { num: 1, label: 'Home', sub: 'Desktop', href: '/', icon: Home },
+  { num: 2, label: 'Projects', sub: 'Repos', href: '/projects', icon: FolderGit2 },
+  { num: 3, label: 'Research', sub: 'IEEE', href: '/research', icon: FlaskConical },
+  { num: 4, label: 'Resume', sub: 'ATS PDF', href: '/resume', icon: FileText },
+  { num: 5, label: 'Contact', sub: 'Connect', href: '/contact', icon: Mail },
+  { num: 6, label: 'Shell', sub: 'zsh', app: 'shell', icon: Terminal },
+  { num: 7, label: 'Telemetry', sub: 'Now', app: 'telemetry', icon: Activity },
+  { num: 8, label: 'Wallpapers', sub: 'Themes', app: 'wallpapers', icon: ImageIcon },
+  { num: 9, label: 'AI Lab', sub: 'Lab', app: 'lab', icon: Sparkles },
+  { num: 10, label: 'Lock', sub: 'Vault', app: 'lock', icon: Lock },
+];
+
 export function CommandPalette() {
-  const { paletteOpen, setPaletteOpen, setActiveEgg, unlockAchievement, addToast, setBootComplete } = useAppStore();
+  const {
+    paletteOpen,
+    setPaletteOpen,
+    setActiveEgg,
+    unlockAchievement,
+    addToast,
+    setBootComplete,
+    activeThemeId,
+    theme,
+    toggleTheme,
+    activeOverlayApp,
+    setActiveOverlayApp,
+  } = useAppStore();
   const router = useRouter();
+  const pathname = usePathname();
+  const activePreset = getThemePreset(activeThemeId);
   const [query, setQuery] = useState('');
   const [mode, setMode] = useState<InputMode>('search');
   const [terminalOutput, setTerminalOutput] = useState<string[]>([]);
@@ -115,21 +170,25 @@ export function CommandPalette() {
     return fuzzySearch(cleanedQuery, 20);
   }, [query, mode]);
 
-  // Featured items for empty state
+  // Featured quick actions for empty state (paired below the 10-workspace overview grid)
   const emptyStateItems = useMemo(() => {
-    const navCmds = getCommandsByCategory('navigation');
-    return navCmds.map((c) => ({
-      item: {
-        id: `cmd-${c.id}`,
-        title: c.label,
-        description: c.description,
-        tags: c.keywords,
-        type: 'command' as const,
-        aliases: c.aliases,
-        icon: c.icon,
-      } as SearchableItem,
-      score: 0,
-    }));
+    const featuredIds = ['download-resume', 'wallpapers', 'whoami', 'achievements', 'help'];
+    const allCmds = getAllCommands();
+    return featuredIds
+      .map((id) => allCmds.find((c) => c.id === id))
+      .filter((c): c is NonNullable<typeof c> => Boolean(c))
+      .map((c) => ({
+        item: {
+          id: `cmd-${c.id}`,
+          title: c.label,
+          description: c.description,
+          tags: c.keywords,
+          type: 'command' as const,
+          aliases: c.aliases,
+          icon: c.icon,
+        } as SearchableItem,
+        score: 0,
+      }));
   }, []);
 
   const displayResults = query.trim() ? results : emptyStateItems;
@@ -153,6 +212,7 @@ export function CommandPalette() {
 
       if (navRoutes[cmd.id]) {
         setPaletteOpen(false);
+        setActiveOverlayApp(null);
         router.push(navRoutes[cmd.id]);
         return;
       }
@@ -167,8 +227,8 @@ export function CommandPalette() {
         const achievements = useAppStore.getState().achievements;
         setTerminalOutput(
           achievements.length > 0
-            ? ['🏆 Unlocked Achievements:', ...achievements.map((a) => `  ✓ ${a}`)]
-            : ['No achievements unlocked yet. Try some Easter eggs!']
+            ? ['> Unlocked achievements:', ...achievements.map((a) => `  [ok] ${a}`)]
+            : ['No achievements unlocked yet. Explore Easter eggs in help!']
         );
         return;
       }
@@ -346,6 +406,12 @@ export function CommandPalette() {
         return;
       }
 
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setPaletteOpen(false);
+        return;
+      }
+
       if (e.key === 'Enter' && mode === 'command') {
         const { cleanedQuery } = routeInput(query);
         const cmd = findCommand(cleanedQuery);
@@ -354,8 +420,18 @@ export function CommandPalette() {
         }
       }
     },
-    [vimMode, handleVimInput, mode, query, executeCommand]
+    [vimMode, handleVimInput, mode, query, executeCommand, setPaletteOpen]
   );
+
+  const handleTileClick = (tile: (typeof WORKSPACE_TILES)[number]) => {
+    setPaletteOpen(false);
+    if (tile.href) {
+      setActiveOverlayApp(null);
+      router.push(tile.href);
+    } else if (tile.app) {
+      setActiveOverlayApp(tile.app);
+    }
+  };
 
   const ModeIcon = MODE_ICONS[mode];
 
@@ -375,109 +451,235 @@ export function CommandPalette() {
             onClick={() => setPaletteOpen(false)}
           />
 
-          {/* Palette — flex-centered outside Framer Motion transform so animations never shift origin */}
-          <div className="fixed inset-0 z-[9991] flex items-start sm:items-center justify-center pt-[8vh] sm:pt-0 px-3 sm:px-4 pointer-events-none">
+          {/* Palette — two-tier Hyprland launcher centered cleanly outside transforms */}
+          <div className="fixed inset-0 z-[9991] flex items-start sm:items-center justify-center pt-[6vh] sm:pt-0 px-3 sm:px-4 pointer-events-none">
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: -12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: -12 }}
               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="pointer-events-auto w-full max-w-[640px]"
+              className="pointer-events-auto w-full max-w-[740px]"
             >
               <Command
                 label="Command Palette"
-                className="rounded-2xl overflow-hidden shadow-2xl border"
-                style={{
-                  background: 'var(--os-glass-strong)',
-                  backdropFilter: 'blur(36px)',
-                  WebkitBackdropFilter: 'blur(36px)',
-                  borderColor: 'var(--os-glass-border)',
-                  boxShadow: '0 25px 60px -12px rgba(0, 0, 0, 0.75)',
-                }}
-                shouldFilter={false} // We handle our own filtering via Fuse.js / mode matching
+                className="w-full flex flex-col gap-2.5"
+                shouldFilter={false}
                 loop
               >
-              {/* Input Area */}
-              <div className="flex items-center gap-3 px-4 py-3 border-b border-[var(--os-glass-border)]">
+                {/* Tier 1: Top Floating Spotlight Pill */}
                 <div
-                  className="flex items-center justify-center w-7 h-7 rounded-lg shrink-0"
-                  style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
+                  className="flex items-center gap-2.5 px-3.5 py-2 rounded-full border shadow-2xl"
+                  style={{
+                    background: 'var(--os-glass-strong)',
+                    backdropFilter: 'blur(36px)',
+                    WebkitBackdropFilter: 'blur(36px)',
+                    borderColor: 'var(--os-glass-border)',
+                    boxShadow: '0 20px 50px -12px rgba(0, 0, 0, 0.65)',
+                  }}
                 >
-                  <ModeIcon size={15} />
-                </div>
-                <Command.Input
-                  autoFocus
-                  value={vimMode ? vimBuffer : query}
-                  onValueChange={(v) => { if (!vimMode) setQuery(v); }}
-                  onKeyDown={handleKeyDown}
-                  placeholder={vimMode ? ':' : 'Search anything, > commands, or ask AI...'}
-                  className="flex-1 bg-transparent border-none outline-none text-[14px] text-[var(--os-text)] placeholder:text-[var(--os-muted)]"
-                  autoComplete="off"
-                  spellCheck={false}
-                />
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="text-[10px] text-[var(--os-muted)] px-2 py-0.5 rounded-full bg-white/5 border border-[var(--os-glass-border)]">
-                    {MODE_LABELS[mode]}
-                  </span>
-                  <button
-                    onClick={() => setPaletteOpen(false)}
-                    className="p-1 rounded-md hover:bg-white/10 text-[var(--os-muted)] hover:text-[var(--os-text)] transition-colors"
+                  <div
+                    className="flex items-center justify-center w-8 h-8 rounded-full shrink-0 border border-[var(--os-glass-border)]"
+                    style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
                   >
-                    <X size={14} />
-                  </button>
-                </div>
-              </div>
+                    <ModeIcon size={15} />
+                  </div>
+                  <Command.Input
+                    autoFocus
+                    value={vimMode ? vimBuffer : query}
+                    onValueChange={(v) => { if (!vimMode) setQuery(v); }}
+                    onKeyDown={handleKeyDown}
+                    placeholder={vimMode ? ':' : 'Search workspaces, projects, > commands, or ask AI...'}
+                    className="flex-1 min-w-0 bg-transparent border-none outline-none text-[14px] text-[var(--os-text)] placeholder:text-[var(--os-muted)]"
+                    autoComplete="off"
+                    spellCheck={false}
+                  />
 
-              {/* Content Area */}
-              <div className="max-h-[min(420px,62vh)] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-                
-                {/* Terminal Output */}
-                {terminalOutput.length > 0 && (
-                  <div className="px-4 py-3 border-b border-[var(--os-glass-border)]">
-                    <div className="font-mono text-[11px] space-y-0.5">
-                      {terminalOutput.map((line, i) => (
-                        <div
-                          key={i}
-                          className={line.startsWith('[') ? 'text-emerald-400' : 'text-[var(--os-muted)]'}
-                          style={line.startsWith('>') ? { color: 'var(--os-primary)' } : undefined}
-                        >
-                          {line}
+                  {/* Inline Launcher Utility Buttons (matching real Hyprland overview bar) */}
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPaletteOpen(false);
+                        setActiveOverlayApp('wallpapers');
+                      }}
+                      title="Open Wallpapers Studio"
+                      aria-label="Open Wallpapers Studio"
+                      className="w-8 h-8 rounded-full hidden sm:flex items-center justify-center text-[var(--os-muted)] hover:text-[var(--os-primary)] hover:bg-white/10 transition-colors"
+                    >
+                      <ImageIcon size={15} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={toggleTheme}
+                      title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                      aria-label="Toggle Light/Dark theme"
+                      className="w-8 h-8 rounded-full hidden sm:flex items-center justify-center text-[var(--os-muted)] hover:text-[var(--os-primary)] hover:bg-white/10 transition-colors"
+                    >
+                      {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setQuery(mode === 'command' ? '' : '>')}
+                      title="Command Mode (>)"
+                      aria-label="Toggle Command Mode"
+                      className="w-8 h-8 rounded-full flex items-center justify-center transition-colors"
+                      style={{
+                        background: mode === 'command' ? 'var(--os-chip-2)' : 'transparent',
+                        color: mode === 'command' ? 'var(--os-secondary)' : 'var(--os-muted)',
+                      }}
+                    >
+                      <Terminal size={15} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setQuery('Who is Subhash?')}
+                      title="Ask AI Assistant"
+                      aria-label="Ask AI Assistant"
+                      className="w-8 h-8 rounded-full flex items-center justify-center transition-colors"
+                      style={{
+                        background: mode === 'ai' ? 'var(--os-chip-1)' : 'transparent',
+                        color: mode === 'ai' ? 'var(--os-primary)' : 'var(--os-muted)',
+                      }}
+                    >
+                      <Sparkles size={15} />
+                    </button>
+                    <span className="hidden md:inline-flex text-[10px] font-medium px-2.5 py-1 rounded-full bg-white/5 border border-[var(--os-glass-border)] text-[var(--os-muted)]">
+                      {MODE_LABELS[mode]}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setPaletteOpen(false)}
+                      aria-label="Close launcher"
+                      className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 text-[var(--os-muted)] hover:text-[var(--os-text)] transition-colors"
+                    >
+                      <X size={15} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Tier 2: Frosted Overview Grid + Command Results Card */}
+                <div
+                  className="rounded-3xl overflow-hidden border shadow-2xl"
+                  style={{
+                    background: 'var(--os-glass-strong)',
+                    backdropFilter: 'blur(36px)',
+                    WebkitBackdropFilter: 'blur(36px)',
+                    borderColor: 'var(--os-glass-border)',
+                    boxShadow: '0 25px 60px -12px rgba(0, 0, 0, 0.72)',
+                  }}
+                >
+                  {/* Scrollable Content Area */}
+                  <div className="max-h-[min(470px,66vh)] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                    {/* Terminal Output */}
+                    {terminalOutput.length > 0 && (
+                      <div className="px-5 py-4 border-b border-[var(--os-glass-border)]">
+                        <div className="font-mono text-[11px] space-y-0.5">
+                          {terminalOutput.map((line, i) => (
+                            <div
+                              key={i}
+                              className={line.startsWith('[') ? 'text-emerald-400' : 'text-[var(--os-muted)]'}
+                              style={line.startsWith('>') ? { color: 'var(--os-primary)' } : undefined}
+                            >
+                              {line}
+                            </div>
+                          ))}
                         </div>
-                      ))}
-                    </div>
-                    {vimMode && (
-                      <div className="mt-1 text-[11px] font-mono text-[var(--os-muted)]">
-                        :{vimBuffer}<span className="animate-blink" style={{ color: 'var(--os-primary)' }}>▋</span>
+                        {vimMode && (
+                          <div className="mt-1 text-[11px] font-mono text-[var(--os-muted)]">
+                            :{vimBuffer}<span className="animate-blink" style={{ color: 'var(--os-primary)' }}>▋</span>
+                          </div>
+                        )}
                       </div>
                     )}
+
+                    {/* Help View */}
+                    {mode === 'help' && !terminalOutput.length && <PaletteHelpView />}
+
+                    {/* AI Response */}
+                    {mode === 'ai' && query.trim() && <PaletteAIResponse query={routeInput(query).cleanedQuery} />}
+
+                    {/* Empty State: Hyprland 10-Workspace Overview + Quick Jumps */}
+                    {!query.trim() && !terminalOutput.length && mode !== 'help' && (
+                      <div className="px-4 pt-4 pb-2 border-b border-[var(--os-glass-border)]">
+                        <div className="flex items-center justify-between px-1 mb-2.5">
+                          <span className="text-xs font-semibold text-[var(--os-text)]">Workspaces</span>
+                          <span className="text-[11px] text-[var(--os-muted)]">
+                            Click to switch or type <span style={{ color: 'var(--os-primary)' }}>help</span>
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                          {WORKSPACE_TILES.map((tile) => {
+                            const Icon = tile.icon;
+                            const isCurrent = tile.href
+                              ? !activeOverlayApp && pathname === tile.href
+                              : activeOverlayApp === tile.app;
+                            return (
+                              <button
+                                key={tile.num}
+                                type="button"
+                                onClick={() => handleTileClick(tile)}
+                                className="group relative flex flex-col justify-between p-2.5 rounded-2xl border text-left transition-all hover:bg-white/[0.07]"
+                                style={{
+                                  background: isCurrent ? 'var(--os-chip-1)' : 'rgba(255,255,255,0.03)',
+                                  borderColor: isCurrent ? 'var(--os-primary)' : 'var(--os-glass-border)',
+                                }}
+                              >
+                                <div className="flex items-center justify-between w-full mb-2">
+                                  <span
+                                    className="text-[10px] font-bold px-1.5 py-0.5 rounded-md"
+                                    style={{
+                                      background: isCurrent ? 'var(--os-primary)' : 'rgba(255,255,255,0.06)',
+                                      color: isCurrent ? 'var(--os-primary-fg)' : 'var(--os-muted)',
+                                    }}
+                                  >
+                                    {tile.num}
+                                  </span>
+                                  <Icon
+                                    size={14}
+                                    style={{ color: isCurrent ? 'var(--os-primary)' : 'var(--os-muted)' }}
+                                    className="group-hover:scale-110 transition-transform"
+                                  />
+                                </div>
+                                <div>
+                                  <div className="text-xs font-semibold text-[var(--os-text)] leading-tight truncate">
+                                    {tile.label}
+                                  </div>
+                                  <div className="text-[10px] text-[var(--os-muted)] truncate">
+                                    {tile.sub}
+                                  </div>
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Search / Command Results */}
+                    {mode !== 'help' && mode !== 'ai' && !terminalOutput.length && (
+                      <PaletteResults
+                        results={displayResults}
+                        onSelect={executeResult}
+                        emptyQuery={!query.trim()}
+                      />
+                    )}
                   </div>
-                )}
 
-                {/* Help View */}
-                {mode === 'help' && !terminalOutput.length && <PaletteHelpView />}
-
-                {/* AI Response */}
-                {mode === 'ai' && query.trim() && <PaletteAIResponse query={routeInput(query).cleanedQuery} />}
-
-                {/* Search / Command Results */}
-                {mode !== 'help' && mode !== 'ai' && !terminalOutput.length && (
-                  <PaletteResults
-                    results={displayResults}
-                    onSelect={executeResult}
-                    emptyQuery={!query.trim()}
-                  />
-                )}
-              </div>
-
-              {/* Footer */}
-              <div className="flex items-center justify-between px-4 py-2 border-t border-[var(--os-glass-border)] text-[10px] text-[var(--os-muted)]">
-                <div className="flex items-center gap-3">
-                  <span className="flex items-center gap-1"><ArrowUp size={10} /><ArrowDown size={10} /> navigate</span>
-                  <span className="flex items-center gap-1"><CornerDownLeft size={10} /> select</span>
-                  <span>esc close</span>
+                  {/* Footer */}
+                  <div className="flex items-center justify-between px-4 py-2.5 border-t border-[var(--os-glass-border)] text-[11px] text-[var(--os-muted)]">
+                    <div className="flex items-center gap-3 flex-wrap">
+                      <span className="flex items-center gap-1"><ArrowUp size={10} /><ArrowDown size={10} /> navigate</span>
+                      <span className="flex items-center gap-1"><CornerDownLeft size={10} /> open</span>
+                      <span className="hidden sm:inline">&gt; command</span>
+                      <span className="hidden sm:inline"># filter</span>
+                      <span className="hidden sm:inline">? ask AI</span>
+                      <span>esc close</span>
+                    </div>
+                    <span className="font-medium shrink-0" style={{ color: 'var(--os-primary)' }}>
+                      {activePreset.name}
+                    </span>
+                  </div>
                 </div>
-                <span className="font-medium" style={{ color: 'var(--os-primary)' }}>SubhashOS v2.0</span>
-              </div>
               </Command>
             </motion.div>
           </div>
