@@ -7,7 +7,6 @@ import {
   Linkedin,
   Code2,
   BookOpen,
-  GraduationCap,
   FileDown,
   Search,
   ChevronRight,
@@ -23,7 +22,6 @@ const ICON_MAP: Record<string, LucideIcon> = {
   LinkedIn: Linkedin,
   LeetCode: Code2,
   'IEEE Xplore': BookOpen,
-  'Google Scholar': GraduationCap,
 };
 
 export function LeftSocialRail() {
@@ -103,7 +101,7 @@ export function LeftSocialRail() {
             transition={{ type: 'spring', stiffness: 380, damping: 28 }}
             className="waybar-pill flex flex-col items-center gap-2 py-3 px-2 rounded-full"
           >
-            {SOCIAL_LINKS.map((item) => {
+            {SOCIAL_LINKS.filter((item) => item.platform !== 'Google Scholar').map((item) => {
               const Icon = ICON_MAP[item.platform] || BookOpen;
               return (
                 <a
