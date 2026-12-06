@@ -41,8 +41,7 @@ export function SystemTray() {
   } = useAppStore();
 
   const pct = Math.round(level * 100);
-  const notifRef = useRef<HTMLDivElement>(null);
-  const pickerRef = useRef<HTMLDivElement>(null);
+  const trayRef = useRef<HTMLDivElement>(null);
 
   const dynamicNotifications = useMemo(() => {
     const notes: string[] = [];
@@ -55,10 +54,8 @@ export function SystemTray() {
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
-      if (notifRef.current && !notifRef.current.contains(e.target as Node)) {
+      if (trayRef.current && !trayRef.current.contains(e.target as Node)) {
         setNotificationsOpen(false);
-      }
-      if (pickerRef.current && !pickerRef.current.contains(e.target as Node)) {
         setQuickThemePickerOpen(false);
       }
     };
@@ -67,96 +64,102 @@ export function SystemTray() {
   }, [setNotificationsOpen, setQuickThemePickerOpen]);
 
   const toggleOverlay = (app: OverlayApp) => {
+    setNotificationsOpen(false);
+    setQuickThemePickerOpen(false);
     setActiveOverlayApp(activeOverlayApp === app ? null : app);
   };
 
   return (
-    <div className="waybar-pill h-9 sm:h-11 px-1.5 sm:px-3.5 rounded-full flex items-center gap-0.5 sm:gap-2.5 shrink-0">
+    <div
+      ref={trayRef}
+      className="relative waybar-pill h-9 sm:h-11 px-1.5 sm:px-3.5 rounded-full flex items-center gap-0.5 sm:gap-2.5 shrink-0"
+    >
       {/* Eyedropper -> Quick Theme Picker */}
-      <div className="relative" ref={pickerRef}>
-        <button
-          onClick={() => setQuickThemePickerOpen(!quickThemePickerOpen)}
-          title="Quick Theme Picker"
-          aria-label="Quick Theme Picker"
-          className="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center transition-colors hover:bg-white/10"
-          style={{
-            color: quickThemePickerOpen ? 'var(--os-primary)' : 'var(--os-text)',
-          }}
-        >
-          <Pipette size={14} />
-        </button>
+      <button
+        onClick={() => {
+          setNotificationsOpen(false);
+          setQuickThemePickerOpen(!quickThemePickerOpen);
+        }}
+        title="Quick Theme Picker"
+        aria-label="Quick Theme Picker"
+        className="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center transition-colors hover:bg-white/10"
+        style={{
+          color: quickThemePickerOpen ? 'var(--os-primary)' : 'var(--os-text)',
+        }}
+      >
+        <Pipette size={14} />
+      </button>
 
-        <AnimatePresence>
-          {quickThemePickerOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: 8, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, scale: 0.96 }}
-              transition={{ duration: 0.16 }}
-              className="absolute right-0 top-10 sm:top-11 w-64 max-w-[calc(100vw-1.5rem)] rounded-2xl p-2.5 z-[60]"
-              style={{
-                background: 'var(--os-glass-strong)',
-                backdropFilter: 'blur(28px)',
-                border: '1px solid var(--os-glass-border)',
-                boxShadow: '0 20px 50px rgba(0, 0, 0, 0.45)',
-              }}
-            >
-              <div className="flex items-center justify-between px-2 py-1 mb-1">
-                <span className="text-xs font-semibold text-[var(--os-text)]">Theme Presets</span>
-                <button
-                  onClick={() => {
-                    setQuickThemePickerOpen(false);
-                    setActiveOverlayApp('wallpapers');
-                  }}
-                  className="text-[0.6875rem] font-medium hover:underline"
-                  style={{ color: 'var(--os-primary)' }}
-                >
-                  Open Studio
-                </button>
-              </div>
-              <div className="space-y-1">
-                {THEME_PRESETS.map((preset) => {
-                  const isLocked = preset.secret && !unlockedThemes.includes(preset.id);
-                  const isSelected = activeThemeId === preset.id;
-                  return (
-                    <button
-                      key={preset.id}
-                      onClick={() => {
-                        if (isLocked) return;
-                        setActiveThemeId(preset.id as ThemeId);
-                        setQuickThemePickerOpen(false);
-                      }}
-                      className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-left transition-colors ${
-                        isLocked
-                          ? 'opacity-50 cursor-not-allowed'
-                          : 'hover:bg-white/10 cursor-pointer'
-                      }`}
-                      style={isSelected ? { background: 'var(--os-chip-1)' } : undefined}
-                    >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <span
-                          className="w-3.5 h-3.5 rounded-full shrink-0 border border-white/20"
-                          style={{ background: preset.dark.primary }}
-                        />
-                        <div className="min-w-0">
-                          <div className="text-xs font-medium text-[var(--os-text)] truncate">
-                            {preset.name}
-                          </div>
-                          <div className="text-[0.625rem] text-[var(--os-muted)] truncate">
-                            {isLocked ? 'Unlock via satella / rbd' : preset.interest}
-                          </div>
+      <AnimatePresence>
+        {quickThemePickerOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: 8, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.96 }}
+            transition={{ duration: 0.16 }}
+            className="absolute right-0 top-11 sm:top-12 w-64 max-w-[calc(100vw-1rem)] rounded-2xl p-2.5 z-[60]"
+            style={{
+              background: 'var(--os-glass-strong)',
+              backdropFilter: 'blur(28px)',
+              border: '1px solid var(--os-glass-border)',
+              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.45)',
+            }}
+          >
+            <div className="flex items-center justify-between px-2 py-1 mb-1">
+              <span className="text-xs font-semibold text-[var(--os-text)]">Theme Presets</span>
+              <button
+                onClick={() => {
+                  setQuickThemePickerOpen(false);
+                  setActiveOverlayApp('wallpapers');
+                }}
+                className="text-[0.6875rem] font-medium hover:underline"
+                style={{ color: 'var(--os-primary)' }}
+              >
+                Open Studio
+              </button>
+            </div>
+            <div className="space-y-1">
+              {THEME_PRESETS.map((preset) => {
+                const isLocked = preset.secret && !unlockedThemes.includes(preset.id);
+                const isSelected = activeThemeId === preset.id;
+                return (
+                  <button
+                    key={preset.id}
+                    onClick={() => {
+                      if (isLocked) return;
+                      setActiveThemeId(preset.id as ThemeId);
+                      setQuickThemePickerOpen(false);
+                    }}
+                    className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-left transition-colors ${
+                      isLocked
+                        ? 'opacity-50 cursor-not-allowed'
+                        : 'hover:bg-white/10 cursor-pointer'
+                    }`}
+                    style={isSelected ? { background: 'var(--os-chip-1)' } : undefined}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        className="w-3.5 h-3.5 rounded-full shrink-0 border border-white/20"
+                        style={{ background: preset.dark.primary }}
+                      />
+                      <div className="min-w-0">
+                        <div className="text-xs font-medium text-[var(--os-text)] truncate">
+                          {preset.name}
+                        </div>
+                        <div className="text-[0.625rem] text-[var(--os-muted)] truncate">
+                          {isLocked ? 'Unlock via satella / rbd' : preset.interest}
                         </div>
                       </div>
-                      {isSelected && <Check size={13} style={{ color: 'var(--os-primary)' }} />}
-                      {isLocked && <Lock size={12} className="text-[var(--os-muted)]" />}
-                    </button>
-                  );
-                })}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+                    </div>
+                    {isSelected && <Check size={13} style={{ color: 'var(--os-primary)' }} />}
+                    {isLocked && <Lock size={12} className="text-[var(--os-muted)]" />}
+                  </button>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Wallpaper Studio Button (Workspace 8) */}
       <button
@@ -205,54 +208,55 @@ export function SystemTray() {
       </div>
 
       {/* Notifications */}
-      <div className="relative" ref={notifRef}>
-        <button
-          onClick={() => setNotificationsOpen(!notificationsOpen)}
-          title="Notifications"
-          aria-label="Toggle Notifications"
-          className="relative w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center transition-colors hover:bg-white/10 text-[var(--os-text)]"
-        >
-          <Bell size={14} />
-          {notificationCount > 0 && (
-            <span
-              className="absolute top-1 right-1 w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full"
-              style={{ background: 'var(--os-secondary)' }}
-            />
-          )}
-        </button>
+      <button
+        onClick={() => {
+          setQuickThemePickerOpen(false);
+          setNotificationsOpen(!notificationsOpen);
+        }}
+        title="Notifications"
+        aria-label="Toggle Notifications"
+        className="relative w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center transition-colors hover:bg-white/10 text-[var(--os-text)]"
+      >
+        <Bell size={14} />
+        {notificationCount > 0 && (
+          <span
+            className="absolute top-1 right-1 w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full"
+            style={{ background: 'var(--os-secondary)' }}
+          />
+        )}
+      </button>
 
-        <AnimatePresence>
-          {notificationsOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: 8, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, scale: 0.96 }}
-              transition={{ duration: 0.16 }}
-              className="absolute right-0 top-10 sm:top-11 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl p-3 z-[60]"
-              style={{
-                background: 'var(--os-glass-strong)',
-                backdropFilter: 'blur(28px)',
-                border: '1px solid var(--os-glass-border)',
-                boxShadow: '0 20px 50px rgba(0, 0, 0, 0.45)',
-              }}
-            >
-              <div className="text-xs font-semibold text-[var(--os-text)] mb-2 pb-1.5 border-b border-[var(--os-glass-border)]">
-                System notifications
-              </div>
-              <div className="space-y-1.5 max-h-56 overflow-y-auto">
-                {dynamicNotifications.map((msg, i) => (
-                  <div
-                    key={i}
-                    className="text-xs text-[var(--os-muted)] p-2 rounded-xl bg-white/5 border border-[var(--os-glass-border)] leading-snug"
-                  >
-                    {msg}
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+      <AnimatePresence>
+        {notificationsOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: 8, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.96 }}
+            transition={{ duration: 0.16 }}
+            className="absolute right-0 top-11 sm:top-12 w-72 max-w-[calc(100vw-1rem)] rounded-2xl p-3 z-[60]"
+            style={{
+              background: 'var(--os-glass-strong)',
+              backdropFilter: 'blur(28px)',
+              border: '1px solid var(--os-glass-border)',
+              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.45)',
+            }}
+          >
+            <div className="text-xs font-semibold text-[var(--os-text)] mb-2 pb-1.5 border-b border-[var(--os-glass-border)]">
+              System notifications
+            </div>
+            <div className="space-y-1.5 max-h-56 overflow-y-auto">
+              {dynamicNotifications.map((msg, i) => (
+                <div
+                  key={i}
+                  className="text-xs text-[var(--os-muted)] p-2 rounded-xl bg-white/5 border border-[var(--os-glass-border)] leading-snug"
+                >
+                  {msg}
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Power Shutdown Outro Button */}
       <button
