@@ -462,24 +462,27 @@ export function CommandPalette() {
             >
               <Command
                 label="Command Palette"
-                className="w-full flex flex-col gap-2.5"
+                className="w-full flex flex-col gap-3"
                 shouldFilter={false}
                 loop
               >
-                {/* Tier 1: Top Floating Spotlight Pill */}
+                {/* Tier 1: Top Floating Spotlight Pill — unified focus glow on outer capsule, zero inner input border */}
                 <div
-                  className="flex items-center gap-2.5 px-3.5 py-2 rounded-full border shadow-2xl"
+                  className="group/pill flex items-center gap-3 px-4 py-2.5 rounded-full border shadow-2xl transition-all duration-200 focus-within:border-[color-mix(in_srgb,var(--os-primary)_38%,var(--os-glass-border))]"
                   style={{
                     background: 'var(--os-glass-strong)',
                     backdropFilter: 'blur(36px)',
                     WebkitBackdropFilter: 'blur(36px)',
                     borderColor: 'var(--os-glass-border)',
-                    boxShadow: '0 20px 50px -12px rgba(0, 0, 0, 0.65)',
+                    boxShadow: '0 22px 54px -14px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06)',
                   }}
                 >
                   <div
-                    className="flex items-center justify-center w-8 h-8 rounded-full shrink-0 border border-[var(--os-glass-border)]"
-                    style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
+                    className="flex items-center justify-center w-8 h-8 rounded-full shrink-0 transition-colors"
+                    style={{
+                      background: mode === 'search' ? 'rgba(255,255,255,0.06)' : 'var(--os-chip-1)',
+                      color: 'var(--os-primary)',
+                    }}
                   >
                     <ModeIcon size={15} />
                   </div>
@@ -489,13 +492,25 @@ export function CommandPalette() {
                     onValueChange={(v) => { if (!vimMode) setQuery(v); }}
                     onKeyDown={handleKeyDown}
                     placeholder={vimMode ? ':' : 'Search workspaces, projects, > commands, or ask AI...'}
-                    className="flex-1 min-w-0 bg-transparent border-none outline-none text-[14px] text-[var(--os-text)] placeholder:text-[var(--os-muted)]"
+                    className="spotlight-input flex-1 min-w-0 bg-transparent border-0 outline-none focus:outline-none focus-visible:outline-none focus:ring-0 text-[15px] font-normal tracking-tight text-[var(--os-text)] placeholder:text-[var(--os-muted)]/75 caret-[var(--os-primary)]"
                     autoComplete="off"
                     spellCheck={false}
                   />
 
-                  {/* Inline Launcher Utility Buttons (matching real Hyprland overview bar) */}
-                  <div className="flex items-center gap-1 shrink-0">
+                  {query.trim().length > 0 && !vimMode && (
+                    <button
+                      type="button"
+                      onClick={() => setQuery('')}
+                      title="Clear search"
+                      aria-label="Clear search"
+                      className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-white/5 hover:bg-white/10 text-[var(--os-muted)] hover:text-[var(--os-text)] transition-colors shrink-0"
+                    >
+                      Clear
+                    </button>
+                  )}
+
+                  {/* Inline Launcher Utility Buttons */}
+                  <div className="flex items-center gap-1 shrink-0 pl-2 border-l border-[var(--os-glass-border)]">
                     <button
                       type="button"
                       onClick={() => {
@@ -543,9 +558,14 @@ export function CommandPalette() {
                     >
                       <Sparkles size={15} />
                     </button>
-                    <span className="hidden md:inline-flex text-[10px] font-medium px-2.5 py-1 rounded-full bg-white/5 border border-[var(--os-glass-border)] text-[var(--os-muted)]">
-                      {MODE_LABELS[mode]}
-                    </span>
+                    {mode !== 'search' && (
+                      <span
+                        className="hidden md:inline-flex text-[10px] font-medium px-2.5 py-1 rounded-full border border-[var(--os-glass-border)]"
+                        style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
+                      >
+                        {MODE_LABELS[mode]}
+                      </span>
+                    )}
                     <button
                       type="button"
                       onClick={() => setPaletteOpen(false)}
