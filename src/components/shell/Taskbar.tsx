@@ -132,70 +132,80 @@ export function Taskbar() {
       </div>
 
       {/* ── ISLAND 2: HOVER-EXPANDING STATUS & SPOTLIGHT PILL (CENTER) ── */}
-      <button
-        onClick={() => setPaletteOpen(true)}
+      <div
         onMouseEnter={() => setCenterHovered(true)}
         onMouseLeave={() => setCenterHovered(false)}
-        aria-label="Open Command Palette"
-        className="pointer-events-auto hidden md:flex waybar-pill h-10 sm:h-11 pl-4 pr-3.5 rounded-full items-center gap-2.5 transition-all duration-300 cursor-pointer max-w-[470px] group"
+        className="pointer-events-auto hidden md:flex waybar-pill h-10 sm:h-11 pl-4 pr-1.5 rounded-full items-center gap-2 transition-all duration-300 max-w-[490px]"
       >
-        <span
-          className="w-2 h-2 rounded-full shrink-0"
-          style={{
-            background: musicPlaying ? 'var(--os-primary)' : 'var(--os-secondary)',
-            boxShadow: `0 0 8px ${musicPlaying ? 'var(--os-primary)' : 'var(--os-secondary)'}`,
-          }}
-        />
-        <AnimatePresence mode="wait">
-          {musicPlaying ? (
-            <motion.span
-              key="playing"
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              className="text-xs font-medium text-[var(--os-text)] truncate"
-            >
-              ▶ {currentTrack.title} · {currentTrack.artist}
-            </motion.span>
-          ) : centerHovered ? (
-            <motion.span
-              key="hovered"
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              className="text-xs font-medium text-[var(--os-text)] flex items-center gap-2 truncate"
-            >
-              <span>Open to work · Chennai</span>
-              <span className="text-[var(--os-muted)]">·</span>
-              <span style={{ color: 'var(--os-primary)' }}>⌘K Search</span>
-            </motion.span>
-          ) : (
-            <motion.span
-              key="idle"
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              className="text-xs font-medium text-[var(--os-text)] flex items-center gap-2 truncate"
-            >
-              <span>{formattedDate}</span>
-              <span className="text-[var(--os-muted)]">·</span>
-              <span>{formattedTime.toLowerCase()}</span>
-              <span className="text-[var(--os-muted)] hidden xl:inline">·</span>
-              <span className="text-[var(--os-muted)] hidden xl:inline">{preset.waybarCenterLabel}</span>
-            </motion.span>
-          )}
-        </AnimatePresence>
+        <button
+          type="button"
+          onClick={() => setPaletteOpen(true)}
+          aria-label="Status — click to open search"
+          className="flex items-center gap-2.5 min-w-0 cursor-pointer py-1 focus:outline-none"
+        >
+          <span
+            className="w-2 h-2 rounded-full shrink-0"
+            style={{
+              background: musicPlaying ? 'var(--os-primary)' : 'var(--os-secondary)',
+              boxShadow: `0 0 8px ${musicPlaying ? 'var(--os-primary)' : 'var(--os-secondary)'}`,
+            }}
+          />
+          <AnimatePresence mode="wait">
+            {centerHovered ? (
+              <motion.span
+                key="hovered"
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                className="text-xs font-medium text-[var(--os-text)] flex items-center gap-2 truncate"
+              >
+                <span>Open to work · Chennai</span>
+                <span className="text-[var(--os-muted)]">·</span>
+                <span style={{ color: 'var(--os-primary)' }}>⌘K Search</span>
+              </motion.span>
+            ) : musicPlaying ? (
+              <motion.span
+                key="playing"
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                className="text-xs font-medium text-[var(--os-text)] truncate"
+              >
+                ▶ {currentTrack.title} · {currentTrack.artist}
+              </motion.span>
+            ) : (
+              <motion.span
+                key="idle"
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                className="text-xs font-medium text-[var(--os-text)] flex items-center gap-2 truncate"
+              >
+                <span>{formattedDate}</span>
+                <span className="text-[var(--os-muted)]">·</span>
+                <span>{formattedTime.toLowerCase()}</span>
+                <span className="text-[var(--os-muted)] hidden xl:inline">·</span>
+                <span className="text-[var(--os-muted)] hidden xl:inline">{preset.waybarCenterLabel}</span>
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </button>
 
-        {/* Pipe Divider + Search Icon Trigger */}
+        {/* Pipe Divider + Dedicated Search Icon Button */}
         <span
-          className="h-3.5 w-px bg-[var(--os-glass-border)] shrink-0 ml-0.5"
+          className="h-4 w-px bg-[var(--os-glass-border)] shrink-0 ml-0.5"
           aria-hidden="true"
         />
-        <Search
-          size={13}
-          className="text-[var(--os-muted)] group-hover:text-[var(--os-primary)] transition-colors shrink-0"
-        />
-      </button>
+        <button
+          type="button"
+          onClick={() => setPaletteOpen(true)}
+          aria-label="Open search bar (Ctrl+K)"
+          title="Search (Ctrl+K)"
+          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-[var(--os-muted)] hover:text-[var(--os-primary)] hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+        >
+          <Search size={13} />
+        </button>
+      </div>
 
       {/* ── ISLAND 3: SYSTEM TRAY (RIGHT) ──────────────────────────── */}
       <div className="pointer-events-auto">
