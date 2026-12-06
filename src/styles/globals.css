@@ -84,6 +84,17 @@
 html {
   scroll-behavior: smooth;
   height: 100%;
+  font-size: 16px;
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 110%; /* 17.6px root scale on desktop; mobile (< 1024px) remains 16px */
+  }
+
+  svg.lucide {
+    zoom: 1.1;
+  }
 }
 
 body {

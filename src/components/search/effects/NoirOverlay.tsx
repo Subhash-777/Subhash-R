@@ -294,7 +294,7 @@ export function NoirOverlay() {
       </div>
 
       {/* Earth-90214 badge */}
-      <div className="absolute top-6 right-6 text-[10px] font-mono text-gray-500 bg-black/80 px-2 py-1 rounded border border-gray-700 pointer-events-none z-10">
+      <div className="absolute top-6 right-6 text-[0.625rem] font-mono text-gray-500 bg-black/80 px-2 py-1 rounded border border-gray-700 pointer-events-none z-10">
         Earth-90214
       </div>
 
@@ -319,13 +319,13 @@ export function NoirOverlay() {
         </div>
         
         {/* Tooltip */}
-        <div className="absolute -top-12 right-0 w-max opacity-0 group-hover:opacity-100 transition-opacity bg-black/90 text-gray-300 text-[10px] font-mono p-2 rounded shadow-lg pointer-events-none border border-gray-700">
+        <div className="absolute -top-12 right-0 w-max opacity-0 group-hover:opacity-100 transition-opacity bg-black/90 text-gray-300 text-[0.625rem] font-mono p-2 rounded shadow-lg pointer-events-none border border-gray-700">
           "I don't get it... is this purple?"
         </div>
       </motion.div>
 
       {/* Click to dismiss hint */}
-      <div className="absolute bottom-6 left-0 right-0 text-center text-[10px] text-gray-500 font-mono pointer-events-none z-10">
+      <div className="absolute bottom-6 left-0 right-0 text-center text-[0.625rem] text-gray-500 font-mono pointer-events-none z-10">
         Click anywhere to dismiss · Auto-restores in 40s
       </div>
     </motion.div>

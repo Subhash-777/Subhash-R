@@ -87,7 +87,7 @@ export function MusicPlayer() {
 
         {/* Scrubber */}
         <div className="flex items-center gap-2">
-          <span className="text-[10px] text-[var(--os-muted)] w-8 text-right tabular-nums">
+          <span className="text-[0.625rem] text-[var(--os-muted)] w-8 text-right tabular-nums">
             {formatTime(musicProgress)}
           </span>
           <input
@@ -103,7 +103,7 @@ export function MusicPlayer() {
               background: `linear-gradient(to right, var(--os-primary) ${pct}%, rgba(255,255,255,0.14) ${pct}%)`,
             }}
           />
-          <span className="text-[10px] text-[var(--os-muted)] w-8 tabular-nums">
+          <span className="text-[0.625rem] text-[var(--os-muted)] w-8 tabular-nums">
             {formatTime(musicDuration)}
           </span>
         </div>
@@ -113,7 +113,7 @@ export function MusicPlayer() {
           <p className="text-xs font-medium font-tamil text-[var(--os-text)] opacity-90 truncate">
             {track.captionTa}
           </p>
-          <p className="text-[11px] text-[var(--os-muted)] truncate">{track.captionEn}</p>
+          <p className="text-[0.6875rem] text-[var(--os-muted)] truncate">{track.captionEn}</p>
         </div>
 
         {/* Transport Controls */}

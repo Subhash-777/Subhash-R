@@ -84,7 +84,7 @@ export function PaletteAIResponse({ query }: Props) {
       {loading && (
         <div className="flex items-center gap-2 py-4">
           <Loader2 size={14} className="animate-spin" style={{ color: 'var(--os-primary)' }} />
-          <span className="text-[12px] text-[var(--os-muted)]">Asking SubhashOS Assistant...</span>
+          <span className="text-xs text-[var(--os-muted)]">Asking SubhashOS Assistant...</span>
         </div>
       )}
 
@@ -99,7 +99,7 @@ export function PaletteAIResponse({ query }: Props) {
                 <Bot size={13} style={{ color: 'var(--os-primary)' }} />
               )}
             </div>
-            <div className={`text-[12px] leading-relaxed ${response?.error ? 'text-red-400/80' : 'text-[var(--os-text)]'}`}>
+            <div className={`text-xs leading-relaxed ${response?.error ? 'text-red-400/80' : 'text-[var(--os-text)]'}`}>
               {displayedText}
               {displayedText.length < (response?.answer.length || 0) && (
                 <span className="animate-blink" style={{ color: 'var(--os-primary)' }}>▋</span>
@@ -114,7 +114,7 @@ export function PaletteAIResponse({ query }: Props) {
                 <button
                   key={i}
                   onClick={() => fetchAnswer(s)}
-                  className="text-[10px] px-2.5 py-1 rounded-full transition-colors"
+                  className="text-[0.625rem] px-2.5 py-1 rounded-full transition-colors"
                   style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
                 >
                   {s}
@@ -130,14 +130,14 @@ export function PaletteAIResponse({ query }: Props) {
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <Bot size={13} style={{ color: 'var(--os-primary)' }} />
-            <span className="text-[11px] text-[var(--os-muted)]">Ask me about Subhash...</span>
+            <span className="text-[0.6875rem] text-[var(--os-muted)]">Ask me about Subhash...</span>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {SUGGESTION_CHIPS.map((chip, i) => (
               <button
                 key={i}
                 onClick={() => fetchAnswer(chip)}
-                className="text-[10px] text-[var(--os-muted)] bg-white/5 hover:bg-white/10 hover:text-[var(--os-primary)] px-2.5 py-1.5 rounded-full transition-colors border border-[var(--os-glass-border)]"
+                className="text-[0.625rem] text-[var(--os-muted)] bg-white/5 hover:bg-white/10 hover:text-[var(--os-primary)] px-2.5 py-1.5 rounded-full transition-colors border border-[var(--os-glass-border)]"
               >
                 {chip}
               </button>

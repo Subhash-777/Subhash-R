@@ -33,7 +33,7 @@ export function PublicationMeta({ paper }: { paper: ResearchPaper }) {
                 <Icon size={12} />
               </span>
               <div className="flex-1 min-w-0">
-                <div className="text-[10px] text-[var(--os-muted)] mb-0.5">{label}</div>
+                <div className="text-[0.625rem] text-[var(--os-muted)] mb-0.5">{label}</div>
                 {href ? (
                   <a
                     href={href}
@@ -79,7 +79,7 @@ export function PublicationMeta({ paper }: { paper: ResearchPaper }) {
             </span>
             <div>
               <div className="text-xs font-bold" style={{ color: 'var(--os-secondary)' }}>{paper.award}</div>
-              <div className="text-[10px] text-[var(--os-muted)]">{paper.conference} · {paper.year}</div>
+              <div className="text-[0.625rem] text-[var(--os-muted)]">{paper.conference} · {paper.year}</div>
             </div>
           </div>
           {paper.certificateUrl && (

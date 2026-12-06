@@ -23,7 +23,7 @@ export default function ResumePage() {
 
   return (
     <>
-      <div className="flex-1 h-full flex flex-col lg:flex-row overflow-hidden justify-center max-w-[1800px] mx-auto w-full">
+      <div className="flex-1 h-full flex flex-col lg:flex-row overflow-hidden justify-center max-w-[112.5rem] mx-auto w-full">
         {/* Mobile Top Mode Switcher Bar (< lg) */}
         <div className="lg:hidden shrink-0 bg-[var(--os-glass-strong)] border-b border-[var(--os-glass-border)] p-3 flex flex-col gap-2 z-20">
           <div className="flex items-center justify-between">
@@ -72,7 +72,7 @@ export default function ResumePage() {
         </div>
 
         {/* Left Sidebar — desktop only */}
-        <div className="w-[300px] border-r border-[var(--os-glass-border)] bg-[var(--os-glass)] backdrop-blur-xl flex-shrink-0 hidden xl:flex flex-col overflow-y-auto">
+        <div className="w-[18.75rem] border-r border-[var(--os-glass-border)] bg-[var(--os-glass)] backdrop-blur-xl flex-shrink-0 hidden xl:flex flex-col overflow-y-auto">
           <ResumeLeftSidebar />
         </div>
 
@@ -82,7 +82,7 @@ export default function ResumePage() {
         </div>
 
         {/* Right Sidebar — desktop lg+ */}
-        <div className="w-[340px] border-l border-[var(--os-glass-border)] bg-[var(--os-glass)] backdrop-blur-xl flex-shrink-0 hidden lg:flex flex-col overflow-y-auto">
+        <div className="w-[21.25rem] border-l border-[var(--os-glass-border)] bg-[var(--os-glass)] backdrop-blur-xl flex-shrink-0 hidden lg:flex flex-col overflow-y-auto">
           <ProfileSidebar />
         </div>
       </div>

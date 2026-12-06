@@ -20,7 +20,7 @@ export function RepoStats({ project }: { project: Project }) {
             {project.tags.map((tag, i) => (
               <span
                 key={tag}
-                className="text-[11px] px-2.5 py-0.5 rounded-full"
+                className="text-[0.6875rem] px-2.5 py-0.5 rounded-full"
                 style={{
                   background: i === 0 ? 'var(--os-chip-1)' : i === 1 ? 'var(--os-chip-2)' : 'rgba(255,255,255,0.06)',
                   color: i === 0 ? 'var(--os-chip-1-fg)' : i === 1 ? 'var(--os-chip-2-fg)' : 'var(--os-muted)',
@@ -49,7 +49,7 @@ export function RepoStats({ project }: { project: Project }) {
           {project.techStack.map(tech => (
             <span
               key={tech}
-              className="text-[11px] px-2.5 py-1 rounded-full bg-white/5 border border-[var(--os-glass-border)] text-[var(--os-text)]"
+              className="text-[0.6875rem] px-2.5 py-1 rounded-full bg-white/5 border border-[var(--os-glass-border)] text-[var(--os-text)]"
             >
               {tech}
             </span>
@@ -67,7 +67,7 @@ export function RepoStats({ project }: { project: Project }) {
           />
           <div className="h-full flex-1" style={{ background: 'var(--os-secondary)' }} />
         </div>
-        <div className="flex justify-between text-[11px] text-[var(--os-muted)]">
+        <div className="flex justify-between text-[0.6875rem] text-[var(--os-muted)]">
           <span style={{ color: 'var(--os-primary)' }}>{project.language} {langPct}%</span>
           <span>Other {otherPct.toFixed(1)}%</span>
         </div>

@@ -280,12 +280,12 @@ function VisionLabWorkspace() {
           style={{ borderColor: 'var(--os-primary)' }}
         >
           <span
-            className="text-[10px] font-mono px-1 rounded self-start"
+            className="text-[0.625rem] font-mono px-1 rounded self-start"
             style={{ backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)' }}
           >
             person 0.96
           </span>
-          <span className="text-[9px] font-mono text-white/80">Swin-T × R50</span>
+          <span className="text-[0.5625rem] font-mono text-white/80">Swin-T × R50</span>
         </div>
         <div
           className="absolute top-0 bottom-0 w-0.5 bg-white/80 pointer-events-none"

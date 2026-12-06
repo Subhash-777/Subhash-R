@@ -105,7 +105,7 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
           {customRoleTitle || selectedRole}
         </div>
         
-        <div className="flex flex-wrap justify-center gap-4 text-[13px] text-[var(--os-muted)] mb-6">
+        <div className="flex flex-wrap justify-center gap-4 text-[0.8125rem] text-[var(--os-muted)] mb-6">
           <span className="flex items-center gap-1.5"><MapPin size={14} style={{ color: 'var(--os-primary)' }} />Chennai, India</span>
           <a href="tel:+919962187680" className="flex items-center gap-1.5 hover:text-[var(--os-text)] transition-colors">
             <Phone size={14} style={{ color: 'var(--os-primary)' }} />+91 9962187680
@@ -115,7 +115,7 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
           </a>
         </div>
         
-        <div className="flex flex-wrap justify-center gap-3 text-[13px] font-medium">
+        <div className="flex flex-wrap justify-center gap-3 text-[0.8125rem] font-medium">
           {[
             { label: 'Portfolio', url: 'https://subhash-r.vercel.app', icon: Globe },
             { label: 'GitHub', url: 'https://github.com/Subhash-777', icon: Github },
@@ -146,7 +146,7 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
             <span className="text-xs text-[var(--os-muted)] font-medium tracking-wide">Aug 2023 – May 2027</span>
           </div>
         </div>
-        <div className="mt-3 text-[13px] text-[var(--os-muted)] leading-relaxed">
+        <div className="mt-3 text-[0.8125rem] text-[var(--os-muted)] leading-relaxed">
           <strong className="text-[var(--os-text)]">Relevant Coursework:</strong> Data Structures & Algorithms, DBMS, Operating Systems, Computer Networks, Machine Learning
         </div>
       </motion.div>
@@ -191,7 +191,7 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
               </div>
               <ul className="space-y-2 pl-4 border-l-2 border-[var(--os-glass-border)] transition-colors">
                 {proj.bullets.map((bullet, i) => (
-                  <li key={i} className="text-[13px] text-[var(--os-text)] leading-relaxed relative before:content-[''] before:absolute before:-left-[21px] before:top-2 before:w-1.5 before:h-1.5 before:bg-[var(--os-primary)] before:rounded-full">
+                  <li key={i} className="text-[0.8125rem] text-[var(--os-text)] leading-relaxed relative before:content-[''] before:absolute before:-left-[21px] before:top-2 before:w-1.5 before:h-1.5 before:bg-[var(--os-primary)] before:rounded-full">
                     {bullet
                       .replace(/\$\\to\$/g, ' → ')
                       .replace(/\$\\kappa\$/g, 'κ')
@@ -222,11 +222,11 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
               </div>
               <div>
                 <div className="text-sm font-bold text-[var(--os-text)] leading-snug">{pub.title}</div>
-                <div className="text-[13px] text-[var(--os-muted)] mt-1">
+                <div className="text-[0.8125rem] text-[var(--os-muted)] mt-1">
                   {pub.venue}
                   {pub.award && (
                     <span
-                      className="inline-flex items-center gap-1 font-medium ml-2 px-2 py-0.5 rounded-full text-[11px]"
+                      className="inline-flex items-center gap-1 font-medium ml-2 px-2 py-0.5 rounded-full text-[0.6875rem]"
                       style={{ background: 'var(--os-chip-2)', color: 'var(--os-secondary)' }}
                     >
                       <Award size={11} />
@@ -235,7 +235,7 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
                   )}
                 </div>
                 <a href={pub.doiUrl} target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] hover:underline mt-2"
+                  className="inline-flex items-center gap-1 text-[0.6875rem] hover:underline mt-2"
                   style={{ color: 'var(--os-primary)' }}>
                   <ExternalLink size={10} /> DOI: {pub.doi}
                 </a>
@@ -255,8 +255,8 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
                 <div className="text-sm font-bold text-[var(--os-text)]">{a.title}</div>
                 <div className="text-xs text-[var(--os-muted)]">{a.year}</div>
               </div>
-              <div className="text-[11px] mb-2 font-medium" style={{ color: 'var(--os-primary)' }}>{a.event}</div>
-              <div className="text-[13px] text-[var(--os-muted)] leading-relaxed">{a.bullet}</div>
+              <div className="text-[0.6875rem] mb-2 font-medium" style={{ color: 'var(--os-primary)' }}>{a.event}</div>
+              <div className="text-[0.8125rem] text-[var(--os-muted)] leading-relaxed">{a.bullet}</div>
             </div>
           ))}
         </div>
@@ -267,13 +267,13 @@ export function ResumeContent({ mode }: { mode: ResumeMode }) {
         <SectionHeader label="Certifications" />
         <div className="mt-4 flex flex-wrap gap-2">
           {CERTIFICATIONS.map((cert, i) => (
-            <div key={i} className="px-3 py-2 rounded-xl bg-white/5 text-[13px] text-[var(--os-text)] border border-[var(--os-glass-border)]">
+            <div key={i} className="px-3 py-2 rounded-xl bg-white/5 text-[0.8125rem] text-[var(--os-text)] border border-[var(--os-glass-border)]">
               {cert}
             </div>
           ))}
           <a href="https://drive.google.com/drive/folders/1bT21k_daffiNjxOZ8LUu7qmINlcJuSgU?usp=drive_link"
             target="_blank" rel="noopener noreferrer" 
-            className="px-3 py-2 rounded-xl text-[13px] font-medium transition-colors flex items-center gap-1.5"
+            className="px-3 py-2 rounded-xl text-[0.8125rem] font-medium transition-colors flex items-center gap-1.5"
             style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}>
             View All Credentials <ExternalLink size={12} />
           </a>

@@ -24,10 +24,10 @@ export function SearchBarTrigger() {
         size={13}
         className="text-[var(--os-muted)] group-hover:text-[var(--os-primary)] transition-colors shrink-0"
       />
-      <span className="text-[11px] text-[var(--os-muted)] group-hover:text-[var(--os-text)] transition-colors flex-1 text-left truncate">
+      <span className="text-[0.6875rem] text-[var(--os-muted)] group-hover:text-[var(--os-text)] transition-colors flex-1 text-left truncate">
         Search anything...
       </span>
-      <kbd className="hidden sm:inline-flex items-center gap-0.5 text-[9px] text-[var(--os-muted)] bg-white/5 border border-[var(--os-glass-border)] px-1.5 py-0.5 rounded font-mono shrink-0">
+      <kbd className="hidden sm:inline-flex items-center gap-0.5 text-[0.5625rem] text-[var(--os-muted)] bg-white/5 border border-[var(--os-glass-border)] px-1.5 py-0.5 rounded font-mono shrink-0">
         <Command size={9} />K
       </kbd>
     </button>

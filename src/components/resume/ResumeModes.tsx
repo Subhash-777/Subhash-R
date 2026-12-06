@@ -9,7 +9,7 @@ export function ResumeModes({ mode, setMode }: { mode: ResumeMode, setMode: (m: 
         <button
           key={m}
           onClick={() => setMode(m)}
-          className={`flex-1 py-1.5 rounded-md text-[10px] font-medium transition-colors
+          className={`flex-1 py-1.5 rounded-md text-[0.625rem] font-medium transition-colors
             ${mode === m
               ? 'bg-[var(--os-primary)] text-[var(--os-on-primary)]'
               : 'text-[var(--os-muted)] hover:bg-white/10 hover:text-[var(--os-text)]'

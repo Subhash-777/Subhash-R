@@ -16,18 +16,18 @@ export function MilestoneCalendar() {
   const weekdays = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 
   return (
-    <div className="glass-card p-4 w-full flex flex-col gap-3">
+    <div className="glass-card p-3.5 w-full flex flex-col gap-2.5">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <CalendarIcon size={14} style={{ color: 'var(--os-primary)' }} />
           <span className="text-sm font-bold text-[var(--os-text)]">Milestone calendar</span>
         </div>
-        <span className="text-[11px] text-[var(--os-muted)]">Tap dotted dates</span>
+        <span className="text-[0.6875rem] text-[var(--os-muted)]">Tap dotted dates</span>
       </div>
 
       <div className="grid grid-cols-7 gap-y-1 text-center">
         {weekdays.map((w) => (
-          <span key={w} className="text-[10px] font-medium text-[var(--os-muted)] pb-1">
+          <span key={w} className="text-[0.625rem] font-medium text-[var(--os-muted)] pb-1">
             {w}
           </span>
         ))}
@@ -41,7 +41,7 @@ export function MilestoneCalendar() {
               key={day}
               type="button"
               onClick={() => milestone && setSelected(milestone)}
-              className={`relative h-7 rounded-lg text-[11px] flex items-center justify-center transition-colors ${
+              className={`relative h-7 lg:h-[1.55rem] rounded-lg text-[0.6875rem] flex items-center justify-center transition-colors ${
                 milestone ? 'hover:bg-white/10 cursor-pointer font-semibold' : 'cursor-default opacity-75'
               }`}
               style={
@@ -74,8 +74,8 @@ export function MilestoneCalendar() {
         href={selected.href}
         className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-white/5 border border-[var(--os-glass-border)] hover:bg-white/10 transition-colors"
       >
-        <span className="text-[11px] text-[var(--os-text)] truncate">{selected.label}</span>
-        <span className="text-[10px] font-semibold shrink-0 ml-2" style={{ color: 'var(--os-primary)' }}>
+        <span className="text-[0.6875rem] text-[var(--os-text)] truncate">{selected.label}</span>
+        <span className="text-[0.625rem] font-semibold shrink-0 ml-2" style={{ color: 'var(--os-primary)' }}>
           Open →
         </span>
       </Link>

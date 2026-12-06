@@ -44,8 +44,8 @@ export function SystemToast() {
           >
             {toast.icon && <span className="text-lg shrink-0 mt-0.5">{toast.icon}</span>}
             <div className="flex-1 min-w-0">
-              <div className="text-[12px] font-semibold text-gray-200 truncate">{toast.title}</div>
-              <div className="text-[10px] text-gray-500 mt-0.5 truncate">{toast.message}</div>
+              <div className="text-xs font-semibold text-gray-200 truncate">{toast.title}</div>
+              <div className="text-[0.625rem] text-gray-500 mt-0.5 truncate">{toast.message}</div>
             </div>
             <button
               onClick={() => removeToast(toast.id)}

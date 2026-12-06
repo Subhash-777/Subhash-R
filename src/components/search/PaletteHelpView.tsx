@@ -24,25 +24,25 @@ export function PaletteHelpView() {
                 <span>{section.title}</span>
               </div>
             }
-            className="[&:not(:last-child)]:mb-2 [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-semibold"
+            className="[&:not(:last-child)]:mb-2 [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-[0.6875rem] [&_[cmdk-group-heading]]:font-semibold"
           >
             {section.items.map((item, i) => (
               <Command.Item
                 key={`${section.title}-${i}`}
                 value={`help-${item.command}-${i}`}
-                className="mx-2 rounded-xl flex items-center gap-3 px-2.5 py-1.5 text-[12px] aria-selected:bg-white/[0.06] transition-colors cursor-pointer outline-none"
+                className="mx-2 rounded-xl flex items-center gap-3 px-2.5 py-1.5 text-xs aria-selected:bg-white/[0.06] transition-colors cursor-pointer outline-none"
               >
                 <code
-                  className="px-2 py-0.5 rounded-md text-[10px] font-mono min-w-[106px] shrink-0"
+                  className="px-2 py-0.5 rounded-md text-[0.625rem] font-mono min-w-[106px] shrink-0"
                   style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
                 >
                   {item.command}
                 </code>
-                <span className="text-[var(--os-muted)] flex-1 truncate text-[11px]">
+                <span className="text-[var(--os-muted)] flex-1 truncate text-[0.6875rem]">
                   {item.description}
                 </span>
                 {item.aliases && item.aliases.length > 0 && (
-                  <span className="text-[10px] text-[var(--os-muted)] font-mono truncate max-w-[130px] opacity-75">
+                  <span className="text-[0.625rem] text-[var(--os-muted)] font-mono truncate max-w-[130px] opacity-75">
                     {item.aliases.slice(0, 2).join(', ')}
                   </span>
                 )}
@@ -52,7 +52,7 @@ export function PaletteHelpView() {
         );
       })}
 
-      <div className="px-4 py-3 flex items-center justify-center gap-1.5 text-[11px] text-[var(--os-muted)]">
+      <div className="px-4 py-3 flex items-center justify-center gap-1.5 text-[0.6875rem] text-[var(--os-muted)]">
         <Lightbulb size={12} style={{ color: 'var(--os-secondary)' }} />
         <span>
           Prefix commands with <span style={{ color: 'var(--os-primary)' }}>&gt;</span> or ask AI by ending with <span style={{ color: 'var(--os-primary)' }}>?</span>

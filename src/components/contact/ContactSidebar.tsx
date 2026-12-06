@@ -25,7 +25,7 @@ export function ContactSidebar() {
   };
 
   return (
-    <div className="flex flex-col justify-between w-full lg:w-[380px] xl:w-[400px] glass-card rounded-3xl p-6 sm:p-7 relative overflow-hidden shrink-0">
+    <div className="flex flex-col justify-between w-full lg:w-[23.75rem] xl:w-[25rem] glass-card rounded-3xl p-6 sm:p-7 relative overflow-hidden shrink-0">
       <div className="z-10 flex flex-col gap-6">
         <div>
           <div className="flex items-center gap-2 mb-3">
@@ -49,7 +49,7 @@ export function ContactSidebar() {
                 <Mail className="text-[var(--os-primary)]" size={18} />
               </div>
               <div className="min-w-0">
-                <div className="text-[11px] text-[var(--os-muted)] mb-0.5">Email (tap to copy)</div>
+                <div className="text-[0.6875rem] text-[var(--os-muted)] mb-0.5">Email (tap to copy)</div>
                 <div className="text-xs sm:text-sm font-medium text-[var(--os-text)] truncate">{PERSONAL_INFO.email}</div>
               </div>
             </div>
@@ -64,7 +64,7 @@ export function ContactSidebar() {
               <Phone className="text-[var(--os-primary)]" size={18} />
             </div>
             <div>
-              <div className="text-[11px] text-[var(--os-muted)] mb-0.5">Phone</div>
+              <div className="text-[0.6875rem] text-[var(--os-muted)] mb-0.5">Phone</div>
               <div className="text-xs sm:text-sm font-medium text-[var(--os-text)]">{PERSONAL_INFO.phone}</div>
             </div>
           </a>
@@ -74,7 +74,7 @@ export function ContactSidebar() {
               <MapPin className="text-[var(--os-secondary)]" size={18} />
             </div>
             <div>
-              <div className="text-[11px] text-[var(--os-muted)] mb-0.5">Location</div>
+              <div className="text-[0.6875rem] text-[var(--os-muted)] mb-0.5">Location</div>
               <div className="text-xs sm:text-sm font-medium text-[var(--os-text)]">Chennai, Tamil Nadu, India</div>
             </div>
           </div>

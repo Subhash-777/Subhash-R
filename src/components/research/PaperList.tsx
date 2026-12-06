@@ -44,20 +44,20 @@ export function PaperList({ selected, onSelect }: { selected: ResearchPaper; onS
 
               {/* PDF badge */}
               <div className="flex items-center gap-1.5 ml-6 mb-1">
-                <span className="text-[9px] border border-red-500/40 text-red-400 px-1.5 py-0.5 rounded">PDF</span>
+                <span className="text-[0.5625rem] border border-red-500/40 text-red-400 px-1.5 py-0.5 rounded">PDF</span>
                 {paper.award && (
-                  <span className="flex items-center gap-1 text-[10px] font-medium" style={{ color: 'var(--os-secondary)' }}>
+                  <span className="flex items-center gap-1 text-[0.625rem] font-medium" style={{ color: 'var(--os-secondary)' }}>
                     <Trophy size={9} /> Best Paper
                   </span>
                 )}
               </div>
 
               {/* Authors */}
-              <div className="text-[10px] text-gray-500 ml-6 truncate">
+              <div className="text-[0.625rem] text-gray-500 ml-6 truncate">
                 {paper.authors.join('; ')}
               </div>
-              <div className="text-[10px] text-gray-600 ml-6">{paper.conference}</div>
-              <div className="text-[10px] text-gray-600 ml-6">{paper.dates}</div>
+              <div className="text-[0.625rem] text-gray-600 ml-6">{paper.conference}</div>
+              <div className="text-[0.625rem] text-gray-600 ml-6">{paper.dates}</div>
             </motion.button>
           );
         })}

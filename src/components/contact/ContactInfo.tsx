@@ -31,7 +31,7 @@ export function ContactInfo() {
                   <Icon size={12} />
                 </div>
                 <div>
-                  <div className="text-[10px] text-[var(--os-muted)]">{label}</div>
+                  <div className="text-[0.625rem] text-[var(--os-muted)]">{label}</div>
                   <div className={`text-xs font-medium mt-0.5 ${href ? 'text-[var(--os-primary)] group-hover:underline' : 'text-[var(--os-text)]'}`}>
                     {value}
                   </div>
@@ -64,7 +64,7 @@ export function ContactInfo() {
           </div>
           <div>
             <div className="text-xs font-semibold text-[var(--os-text)] group-hover:text-[var(--os-primary)] transition-colors">Resume.pdf</div>
-            <div className="text-[10px] text-[var(--os-muted)]">Click to view / download</div>
+            <div className="text-[0.625rem] text-[var(--os-muted)]">Click to view / download</div>
           </div>
         </div>
       </a>
@@ -84,14 +84,14 @@ export function ContactInfo() {
           <Sparkles size={20} />
         </div>
         <div className="text-sm font-bold text-[var(--os-text)] mb-1">Let&apos;s collaborate</div>
-        <p className="text-[10px] text-[var(--os-muted)] leading-relaxed">
+        <p className="text-[0.625rem] text-[var(--os-muted)] leading-relaxed">
           Open to research opportunities, internships, and exciting projects. Let&apos;s build something meaningful.
         </p>
         <div className="flex flex-wrap justify-center gap-1.5 mt-3">
           {['AI/ML', 'DevOps', 'Research', 'Open Source'].map((tag, idx) => (
             <span
               key={tag}
-              className="text-[9px] border border-[var(--os-glass-border)] px-2 py-0.5 rounded-full font-medium"
+              className="text-[0.5625rem] border border-[var(--os-glass-border)] px-2 py-0.5 rounded-full font-medium"
               style={{
                 background: idx % 2 === 0 ? 'var(--os-chip-1)' : 'var(--os-chip-3)',
                 color: 'var(--os-text)',

@@ -23,7 +23,7 @@ export function WhoamiCard() {
           {PERSONAL_INFO.name} · Chennai
         </span>
         <span
-          className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full"
+          className="inline-flex items-center gap-1.5 text-[0.6875rem] font-medium px-2.5 py-0.5 rounded-full"
           style={{
             background: 'rgba(52, 211, 153, 0.14)',
             color: 'var(--os-success)',
@@ -43,7 +43,7 @@ export function WhoamiCard() {
         </p>
       </div>
 
-      <ul className="space-y-1.5 text-[13px] text-[var(--os-text)]">
+      <ul className="space-y-1.5 text-[0.8125rem] text-[var(--os-text)]">
         <li className="flex items-start gap-2">
           <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: 'var(--os-secondary)' }} />
           <span>2× IEEE Published Researcher (Best Paper Award)</span>

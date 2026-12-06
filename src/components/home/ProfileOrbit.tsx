@@ -8,10 +8,10 @@ export function ProfileOrbit() {
   const preset = getThemePreset(activeThemeId);
 
   return (
-    <div className="relative flex items-center justify-center w-full h-[320px] sm:h-[430px] lg:h-[560px] my-2 lg:my-0 select-none">
+    <div className="relative flex items-center justify-center w-full h-[320px] sm:h-[430px] lg:h-[31rem] xl:h-[32.5rem] my-2 lg:my-0 select-none">
       {/* Soft Theme-Synced Glow Disc Behind Portrait */}
       <div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[53%] w-[235px] h-[235px] sm:w-[325px] sm:h-[325px] lg:w-[385px] lg:h-[385px] rounded-full pointer-events-none transition-all duration-500"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[53%] w-[235px] h-[235px] sm:w-[325px] sm:h-[325px] lg:w-[21.5rem] lg:h-[21.5rem] rounded-full pointer-events-none transition-all duration-500"
         style={{
           background: `radial-gradient(circle, color-mix(in srgb, var(--os-disc) 28%, transparent) 0%, color-mix(in srgb, var(--os-disc) 8%, transparent) 55%, transparent 75%)`,
           border: '1px solid color-mix(in srgb, var(--os-primary) 26%, transparent)',
@@ -22,7 +22,7 @@ export function ProfileOrbit() {
       {/* Outlined Display Name Backdrop Behind Shoulders */}
       <div
         aria-hidden="true"
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[66%] z-0 pointer-events-none whitespace-nowrap font-sans font-extrabold tracking-[0.1em] text-[52px] sm:text-[82px] lg:text-[104px] transition-colors duration-500"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[66%] z-0 pointer-events-none whitespace-nowrap font-sans font-extrabold tracking-[0.1em] text-[52px] sm:text-[82px] lg:text-[5.5rem] xl:text-[6.25rem] transition-colors duration-500"
         style={{
           color: 'transparent',
           WebkitTextStroke: '1.25px color-mix(in srgb, var(--os-text) 22%, transparent)',
@@ -41,7 +41,7 @@ export function ProfileOrbit() {
       />
 
       {/* Portrait Cutout */}
-      <div className="relative z-10 flex items-center justify-center pointer-events-none w-[290px] h-[310px] sm:w-[395px] sm:h-[425px] lg:w-[435px] lg:h-[510px] xl:w-[505px] xl:h-[550px] translate-y-1 lg:translate-y-2">
+      <div className="relative z-10 flex items-center justify-center pointer-events-none w-[290px] h-[310px] sm:w-[395px] sm:h-[425px] lg:w-[26.5rem] lg:h-[30rem] xl:w-[29.5rem] xl:h-[32rem] translate-y-1 lg:translate-y-2">
         <Image
           src="/images/profile.png"
           alt="Subhash R"

@@ -24,10 +24,10 @@ export function SocialLinks() {
           <span className="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse" />
           <span className="text-sm font-bold text-green-400">{t('Available')}</span>
         </div>
-        <p className="text-[10px] text-gray-400">{PERSONAL_INFO.availability}</p>
+        <p className="text-[0.625rem] text-gray-400">{PERSONAL_INFO.availability}</p>
         <div className="flex justify-center gap-2 mt-2 flex-wrap">
           {PERSONAL_INFO.work_modes?.map(m => (
-            <span key={m} className="text-[9px] bg-green-500/10 border border-green-500/20 text-green-400 px-2 py-0.5 rounded-full">
+            <span key={m} className="text-[0.5625rem] bg-green-500/10 border border-green-500/20 text-green-400 px-2 py-0.5 rounded-full">
               {m}
             </span>
           ))}
@@ -48,7 +48,7 @@ export function SocialLinks() {
               </span>
               <div>
                 <div className="text-xs font-semibold text-[var(--os-text)]">{label}</div>
-                <div className="text-[10px] text-[var(--os-muted)]">{desc}</div>
+                <div className="text-[0.625rem] text-[var(--os-muted)]">{desc}</div>
               </div>
             </div>
           ))}
@@ -72,7 +72,7 @@ export function SocialLinks() {
                 <div className="text-xs font-medium text-[var(--os-text)] group-hover:text-[var(--os-primary)] transition-colors">
                   {platform}
                 </div>
-                <div className="text-[10px] text-[var(--os-muted)] group-hover:text-[var(--os-primary)] transition-colors">
+                <div className="text-[0.625rem] text-[var(--os-muted)] group-hover:text-[var(--os-primary)] transition-colors">
                   {handle}
                 </div>
               </div>

@@ -57,7 +57,7 @@ export function PaletteResults({ results, onSelect, emptyQuery }: Props) {
       </Command.Empty>
 
       {emptyQuery && results.length > 0 && (
-        <div className="px-4 pt-2 pb-1 text-[11px] text-[var(--os-muted)] font-medium">
+        <div className="px-4 pt-2 pb-1 text-[0.6875rem] text-[var(--os-muted)] font-medium">
           Quick jump
         </div>
       )}
@@ -71,7 +71,7 @@ export function PaletteResults({ results, onSelect, emptyQuery }: Props) {
           <Command.Group
             key={type}
             heading={!emptyQuery ? TYPE_LABELS[type] : undefined}
-            className="[&:not(:last-child)]:mb-2 [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-[var(--os-muted)]"
+            className="[&:not(:last-child)]:mb-2 [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-[0.6875rem] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-[var(--os-muted)]"
           >
             {group.map((result) => {
               const IconComp = resolveSearchIcon(result.item.id, result.item.type);
@@ -90,15 +90,15 @@ export function PaletteResults({ results, onSelect, emptyQuery }: Props) {
                     <IconComp size={15} />
                   </span>
                   <div className="flex-1 min-w-0 pointer-events-none">
-                    <div className="text-[13px] font-medium truncate text-[var(--os-text)]">
+                    <div className="text-[0.8125rem] font-medium truncate text-[var(--os-text)]">
                       {result.item.title}
                     </div>
-                    <div className="text-[11px] text-[var(--os-muted)] truncate mt-0.5">
+                    <div className="text-[0.6875rem] text-[var(--os-muted)] truncate mt-0.5">
                       {result.item.description}
                     </div>
                   </div>
                   <span
-                    className="hidden sm:inline-flex items-center gap-1 text-[10px] font-medium shrink-0 opacity-0 aria-selected:opacity-90 transition-opacity px-2 py-0.5 rounded-full border border-[var(--os-glass-border)]"
+                    className="hidden sm:inline-flex items-center gap-1 text-[0.625rem] font-medium shrink-0 opacity-0 aria-selected:opacity-90 transition-opacity px-2 py-0.5 rounded-full border border-[var(--os-glass-border)]"
                     style={{ color: 'var(--os-primary)' }}
                   >
                     <CornerDownLeft size={10} />

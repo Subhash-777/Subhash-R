@@ -47,8 +47,8 @@ export function ProjectExplorer({ selected, onSelect }: { selected: Project; onS
                 </span>
               </div>
               <div className="flex items-center justify-between ml-4">
-                <span className="text-[10px] text-gray-600">{project.language}</span>
-                <span className="text-[10px] text-gray-600">Updated {project.updated}</span>
+                <span className="text-[0.625rem] text-gray-600">{project.language}</span>
+                <span className="text-[0.625rem] text-gray-600">Updated {project.updated}</span>
               </div>
             </motion.button>
           );

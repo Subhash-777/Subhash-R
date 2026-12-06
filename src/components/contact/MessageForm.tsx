@@ -102,7 +102,7 @@ export function MessageForm() {
               placeholder="John Doe"
               className={`glass-input rounded-xl px-4 py-3 ${errors.name ? 'border-red-500/50' : ''}`}
             />
-            {errors.name && <span className="text-[10px] text-red-400 pl-1">{errors.name}</span>}
+            {errors.name && <span className="text-[0.625rem] text-red-400 pl-1">{errors.name}</span>}
           </div>
           
           <div className="flex flex-col gap-1.5">
@@ -115,7 +115,7 @@ export function MessageForm() {
               placeholder="john@example.com"
               className={`glass-input rounded-xl px-4 py-3 ${errors.email ? 'border-red-500/50' : ''}`}
             />
-            {errors.email && <span className="text-[10px] text-red-400 pl-1">{errors.email}</span>}
+            {errors.email && <span className="text-[0.625rem] text-red-400 pl-1">{errors.email}</span>}
           </div>
         </div>
 
@@ -133,13 +133,13 @@ export function MessageForm() {
             </select>
             <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[var(--os-muted)] text-xs">▼</div>
           </div>
-          {errors.subject && <span className="text-[10px] text-red-400 pl-1">{errors.subject}</span>}
+          {errors.subject && <span className="text-[0.625rem] text-red-400 pl-1">{errors.subject}</span>}
         </div>
 
         <div className="flex flex-col gap-1.5 flex-1 min-h-[120px]">
           <div className="flex justify-between items-end pl-1 pr-2">
             <label htmlFor="contact-message" className="text-xs font-medium text-[var(--os-muted)]">{t('Message')}</label>
-            <span className="text-[10px] text-[var(--os-muted)] tabular-nums">{form.message.length} / 2000</span>
+            <span className="text-[0.625rem] text-[var(--os-muted)] tabular-nums">{form.message.length} / 2000</span>
           </div>
           <textarea
             id="contact-message"
@@ -149,7 +149,7 @@ export function MessageForm() {
             maxLength={2000}
             className={`glass-input flex-1 min-h-[100px] rounded-xl px-4 py-3 resize-none ${errors.message ? 'border-red-500/50' : ''}`}
           />
-          {errors.message && <span className="text-[10px] text-red-400 pl-1">{errors.message}</span>}
+          {errors.message && <span className="text-[0.625rem] text-red-400 pl-1">{errors.message}</span>}
         </div>
 
         <div className="pt-1">

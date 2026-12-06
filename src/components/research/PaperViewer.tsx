@@ -107,7 +107,7 @@ export function PaperViewer({ paper }: { paper: ResearchPaper }) {
                       </span>
                       <div>
                         <div className="text-xs font-semibold" style={{ color: 'var(--os-secondary)' }}>{paper.award}</div>
-                        <div className="text-[11px] text-[var(--os-muted)]">{paper.conference}</div>
+                        <div className="text-[0.6875rem] text-[var(--os-muted)]">{paper.conference}</div>
                       </div>
                     </div>
                     {paper.certificateUrl && (
@@ -149,7 +149,7 @@ export function PaperViewer({ paper }: { paper: ResearchPaper }) {
                             {author}
                           </div>
                           {isSubhash && (
-                            <div className="text-[11px] text-[var(--os-muted)]">Amrita Vishwa Vidyapeetham, Chennai</div>
+                            <div className="text-[0.6875rem] text-[var(--os-muted)]">Amrita Vishwa Vidyapeetham, Chennai</div>
                           )}
                         </div>
                       </div>
@@ -185,7 +185,7 @@ export function PaperViewer({ paper }: { paper: ResearchPaper }) {
                   ].map(m => (
                     <div key={m.label} className="glass-card p-3 text-center">
                       <div className="text-xl font-bold" style={{ color: 'var(--os-primary)' }}>{m.value}</div>
-                      <div className="text-[11px] text-[var(--os-muted)] mt-1">{m.label}</div>
+                      <div className="text-[0.6875rem] text-[var(--os-muted)] mt-1">{m.label}</div>
                     </div>
                   ))}
                 </div>

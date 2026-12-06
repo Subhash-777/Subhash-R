@@ -16,19 +16,19 @@ export default function Home() {
   const [desktopSideMode, setDesktopSideMode] = useState<'calendar' | 'terminal'>('calendar');
 
   return (
-    <div className="w-full h-full overflow-y-auto px-4 py-2 lg:py-3 flex flex-col">
-      <div className="w-full max-w-[1380px] mx-auto my-auto lg:grid lg:grid-cols-[340px_1fr_360px] gap-6 lg:py-2 lg:px-4 items-stretch">
+    <div className="w-full h-full overflow-y-auto px-4 py-2 lg:py-2 flex flex-col">
+      <div className="w-full max-w-[88rem] mx-auto my-auto lg:grid lg:grid-cols-[20.75rem_1fr_22rem] gap-5 xl:gap-6 lg:py-1 lg:px-4 items-stretch">
         {/* --- DESKTOP LEFT COLUMN (Widgets) --- */}
-        <div className="hidden lg:flex flex-col w-full h-full justify-between gap-4 py-1">
+        <div className="hidden lg:flex flex-col w-full h-full justify-between gap-3 py-0.5">
           <CookieClock />
           <MusicPlayer />
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between px-1">
-              <span className="text-[11px] font-medium text-[var(--os-muted)]">Desktop widget</span>
+              <span className="text-[0.6875rem] font-medium text-[var(--os-muted)]">Desktop widget</span>
               <div className="flex items-center gap-1 p-0.5 rounded-full bg-white/5 border border-[var(--os-glass-border)]">
                 <button
                   onClick={() => setDesktopSideMode('calendar')}
-                  className="px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-colors"
+                  className="px-2.5 py-0.5 rounded-full text-[0.6875rem] font-medium transition-colors"
                   style={
                     desktopSideMode === 'calendar'
                       ? { backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)' }
@@ -39,7 +39,7 @@ export default function Home() {
                 </button>
                 <button
                   onClick={() => setDesktopSideMode('terminal')}
-                  className="px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-colors"
+                  className="px-2.5 py-0.5 rounded-full text-[0.6875rem] font-medium transition-colors"
                   style={
                     desktopSideMode === 'terminal'
                       ? { backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)' }
@@ -89,7 +89,7 @@ export default function Home() {
                     <button
                       key={id}
                       onClick={() => setActiveWidgetTab(id)}
-                      className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium transition-all"
+                      className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[0.6875rem] font-medium transition-all"
                       style={
                         active
                           ? { backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)' }

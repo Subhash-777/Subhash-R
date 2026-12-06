@@ -108,7 +108,7 @@ export function SystemTray() {
                     setQuickThemePickerOpen(false);
                     setActiveOverlayApp('wallpapers');
                   }}
-                  className="text-[11px] font-medium hover:underline"
+                  className="text-[0.6875rem] font-medium hover:underline"
                   style={{ color: 'var(--os-primary)' }}
                 >
                   Open Studio
@@ -142,7 +142,7 @@ export function SystemTray() {
                           <div className="text-xs font-medium text-[var(--os-text)] truncate">
                             {preset.name}
                           </div>
-                          <div className="text-[10px] text-[var(--os-muted)] truncate">
+                          <div className="text-[0.625rem] text-[var(--os-muted)] truncate">
                             {isLocked ? 'Unlock via satella / rbd' : preset.interest}
                           </div>
                         </div>
@@ -194,7 +194,7 @@ export function SystemTray() {
 
       {/* Battery Indicator */}
       <div
-        className="hidden md:flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold"
+        className="hidden md:flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.6875rem] font-semibold"
         style={{
           background: 'rgba(52, 211, 153, 0.14)',
           color: 'var(--os-success)',

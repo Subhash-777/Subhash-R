@@ -153,7 +153,7 @@ export default function BootAnimation() {
         <button
           type="button"
           onClick={finishBoot}
-          className="text-[11px] text-[var(--os-muted)] hover:text-[var(--os-text)] transition-colors"
+          className="text-[0.6875rem] text-[var(--os-muted)] hover:text-[var(--os-text)] transition-colors"
         >
           Click anywhere or press Esc to skip
         </button>

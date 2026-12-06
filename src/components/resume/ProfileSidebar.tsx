@@ -83,17 +83,17 @@ export function ProfileSidebar() {
             {atsResult.label}
           </span>
         </div>
-        <div className="text-[11px] text-[var(--os-muted)] mb-2">{selectedRole}</div>
+        <div className="text-[0.6875rem] text-[var(--os-muted)] mb-2">{selectedRole}</div>
         {/* Matched Keywords */}
         <div className="space-y-1">
           {atsResult.matched.slice(0, 4).map(kw => (
-            <div key={kw} className="flex items-center gap-1.5 text-[11px]">
+            <div key={kw} className="flex items-center gap-1.5 text-[0.6875rem]">
               <Check size={11} style={{ color: 'var(--os-success)' }} />
               <span className="text-[var(--os-text)]">{kw} found</span>
             </div>
           ))}
           {atsResult.missing.slice(0, 2).map(kw => (
-            <div key={kw} className="flex items-center gap-1.5 text-[11px]">
+            <div key={kw} className="flex items-center gap-1.5 text-[0.6875rem]">
               <Circle size={10} style={{ color: 'var(--os-secondary)' }} />
               <span className="text-[var(--os-muted)]">{kw} missing</span>
             </div>
@@ -106,19 +106,19 @@ export function ProfileSidebar() {
         <div className="text-xs font-semibold text-[var(--os-muted)] mb-3">Role fit</div>
         <div className="mb-2">
           <span
-            className="inline-flex items-center gap-1.5 text-[11px] px-3 py-1 rounded-full font-semibold"
+            className="inline-flex items-center gap-1.5 text-[0.6875rem] px-3 py-1 rounded-full font-semibold"
             style={{ backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)' }}
           >
             {selectedRole}
           </span>
         </div>
-        <div className="text-[11px] text-[var(--os-muted)] mb-2">Suggested combos</div>
+        <div className="text-[0.6875rem] text-[var(--os-muted)] mb-2">Suggested combos</div>
         <div className="flex flex-wrap gap-1.5">
           {suggestedRoles.map(role => (
             <button
               key={role}
               onClick={() => handleRoleClick(role)}
-              className="text-[10px] bg-white/5 text-[var(--os-muted)] hover:text-[var(--os-text)] hover:bg-white/10 border border-[var(--os-glass-border)] px-2.5 py-1 rounded-full transition-all"
+              className="text-[0.625rem] bg-white/5 text-[var(--os-muted)] hover:text-[var(--os-text)] hover:bg-white/10 border border-[var(--os-glass-border)] px-2.5 py-1 rounded-full transition-all"
             >
               {role}
             </button>

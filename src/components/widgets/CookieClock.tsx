@@ -66,10 +66,10 @@ export function CookieClock() {
   }, []);
 
   return (
-    <div className="glass-card px-5 py-4 w-full flex items-center justify-center select-none">
+    <div className="glass-card px-5 py-3.5 w-full flex items-center justify-center select-none">
       <div className="flex items-center justify-center gap-6 w-full">
         {/* Scalloped Analog + Digital Clock */}
-        <div className="relative w-36 h-36 shrink-0">
+        <div className="relative w-36 h-36 lg:w-[8.25rem] lg:h-[8.25rem] shrink-0">
           <svg viewBox="0 0 200 200" className="w-full h-full">
             <path
               ref={frontRingRef}
@@ -138,7 +138,7 @@ export function CookieClock() {
             <span className="text-sm font-bold text-[var(--os-text)] tracking-tight -mt-8">
               {String(hours).padStart(2, '0')}:{String(minutes).padStart(2, '0')}
             </span>
-            <span className="text-[9px] font-semibold mt-9" style={{ color: 'var(--os-primary)' }}>
+            <span className="text-[0.5625rem] font-semibold mt-9" style={{ color: 'var(--os-primary)' }}>
               {ampm}
             </span>
           </div>

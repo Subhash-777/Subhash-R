@@ -13,7 +13,7 @@ export function BatteryWidget() {
         {charging ? <BatteryCharging className="text-yellow-400" /> : <Battery className={color} />}
         <div>
           <div className="text-xs font-semibold text-white">Battery Status</div>
-          <div className="text-[10px] text-gray-400">{charging ? 'Charging' : 'Discharging'}</div>
+          <div className="text-[0.625rem] text-gray-400">{charging ? 'Charging' : 'Discharging'}</div>
         </div>
       </div>
       <div className={`text-xl font-bold font-mono ${color}`}>{pct}%</div>

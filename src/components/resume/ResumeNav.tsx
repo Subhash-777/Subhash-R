@@ -64,11 +64,11 @@ export function ResumeNav({
                   <span className={`text-xs truncate font-medium ${isActive ? 'text-[var(--os-primary)]' : 'text-[var(--os-text)]'}`}>{name}</span>
                   {active && <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />}
                 </div>
-                <div className="text-[10px] text-[var(--os-muted)] truncate">{label}</div>
+                <div className="text-[0.625rem] text-[var(--os-muted)] truncate">{label}</div>
               </div>
               {badge !== null && (
                 <span
-                  className="text-[9px] border border-[var(--os-glass-border)] px-1.5 py-0.5 rounded-full font-bold"
+                  className="text-[0.5625rem] border border-[var(--os-glass-border)] px-1.5 py-0.5 rounded-full font-bold"
                   style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
                 >
                   {badge}
@@ -82,15 +82,15 @@ export function ResumeNav({
       {/* Resume mode selector */}
       <div className="p-3 border-t border-[var(--os-glass-border)]">
         <div className="flex items-center gap-1 mb-2">
-          <span className="text-[11px] font-medium text-[var(--os-muted)]">Resume modes</span>
-          <span className="text-[10px] text-[var(--os-muted)] ml-1 cursor-help" title="Switch between views">ⓘ</span>
+          <span className="text-[0.6875rem] font-medium text-[var(--os-muted)]">Resume modes</span>
+          <span className="text-[0.625rem] text-[var(--os-muted)] ml-1 cursor-help" title="Switch between views">ⓘ</span>
         </div>
         <div className="flex gap-1 mb-3">
           {(['Recruiter', 'Developer', 'Researcher'] as ResumeMode[]).map(m => (
             <button
               key={m}
               onClick={() => setMode(m)}
-              className={`flex-1 py-1.5 rounded-lg text-[10px] font-medium transition-colors
+              className={`flex-1 py-1.5 rounded-lg text-[0.625rem] font-medium transition-colors
                 ${mode === m
                   ? 'bg-[var(--os-primary)] text-[var(--os-on-primary)]'
                   : 'bg-white/5 text-[var(--os-muted)] hover:bg-white/10 hover:text-[var(--os-text)]'
@@ -100,7 +100,7 @@ export function ResumeNav({
             </button>
           ))}
         </div>
-        <div className="text-[9px] text-[var(--os-muted)] mb-3">
+        <div className="text-[0.5625rem] text-[var(--os-muted)] mb-3">
           Optimized for {mode === 'Recruiter' ? 'recruiters and hiring managers' : mode === 'Developer' ? 'technical interviewers' : 'academic reviewers'}
         </div>
 

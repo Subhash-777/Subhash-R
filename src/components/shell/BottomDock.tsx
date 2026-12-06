@@ -61,7 +61,7 @@ export function BottomDock() {
                   strokeWidth={isActive ? 2.4 : 1.9}
                 />
                 <span
-                  className="text-[9px] font-semibold mt-0.5"
+                  className="text-[0.5625rem] font-semibold mt-0.5"
                   style={{ color: isActive ? 'var(--os-primary)' : 'var(--os-muted)' }}
                 >
                   {label}

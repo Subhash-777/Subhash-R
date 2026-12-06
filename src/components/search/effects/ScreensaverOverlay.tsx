@@ -627,7 +627,7 @@ export function ScreensaverOverlay() {
       {/* Bottom Wake Cue */}
       <div className="absolute bottom-6 left-0 right-0 flex justify-center pointer-events-none px-4">
         <div
-          className="px-4 py-1.5 rounded-full border backdrop-blur-md text-[11px] font-medium"
+          className="px-4 py-1.5 rounded-full border backdrop-blur-md text-[0.6875rem] font-medium"
           style={{
             background: tokens.glass,
             borderColor: tokens.glassBorder,

@@ -70,7 +70,7 @@ export function TerminalBio() {
   return (
     <div className="glass-card terminal-window font-mono text-sm w-full flex flex-col shrink-0">
       <div className="flex items-center justify-between px-4 py-2 border-b border-white/10">
-        <span className="text-[11px] font-bold" style={{ color: 'var(--os-success)' }}>
+        <span className="text-[0.6875rem] font-bold" style={{ color: 'var(--os-success)' }}>
           subhash@subhashOS ~
         </span>
         <div className="flex gap-1.5">

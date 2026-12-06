@@ -145,7 +145,7 @@ export function WallpapersStudio() {
           </div>
           {activeThemeId === 'custom' && (
             <span
-              className="text-[11px] font-semibold px-2.5 py-1 rounded-full"
+              className="text-[0.6875rem] font-semibold px-2.5 py-1 rounded-full"
               style={{ backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)' }}
             >
               Active
@@ -195,7 +195,7 @@ export function WallpapersStudio() {
               >
                 <div className="flex items-center justify-between">
                   <span
-                    className="text-[10px] font-semibold px-2 py-0.5 rounded-full"
+                    className="text-[0.625rem] font-semibold px-2 py-0.5 rounded-full"
                     style={{
                       background: previewTokens.glass,
                       color: previewTokens.text,
@@ -213,7 +213,7 @@ export function WallpapersStudio() {
                       <Check size={12} />
                     </span>
                   ) : !isUnlocked ? (
-                    <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-black/50 text-white/80">
+                    <span className="inline-flex items-center gap-1 text-[0.625rem] px-2 py-0.5 rounded-full bg-black/50 text-white/80">
                       <Lock size={10} />
                       <span>Click to unlock</span>
                     </span>
@@ -232,7 +232,7 @@ export function WallpapersStudio() {
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <div className="text-sm font-bold text-[var(--os-text)] truncate">{preset.name}</div>
-                  <div className="text-[11px] text-[var(--os-muted)] truncate">{preset.tagline}</div>
+                  <div className="text-[0.6875rem] text-[var(--os-muted)] truncate">{preset.tagline}</div>
                 </div>
 
                 {/* 3 Seed Dots */}
@@ -250,7 +250,7 @@ export function WallpapersStudio() {
       {/* Live 60 / 30 / 10 / 2 Contract Readout */}
       <div className="rounded-2xl p-3 bg-white/5 border border-[var(--os-glass-border)] flex flex-wrap items-center justify-between gap-3">
         <span className="text-xs font-semibold text-[var(--os-text)]">Active 60 / 30 / 10 / 2 tokens</span>
-        <div className="flex items-center gap-2 flex-wrap text-[11px]">
+        <div className="flex items-center gap-2 flex-wrap text-[0.6875rem]">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-[var(--os-glass-border)] text-[var(--os-text)]">
             <span className="w-2.5 h-2.5 rounded-full border border-white/20" style={{ background: tokens.base }} />
             60% Base

@@ -458,7 +458,7 @@ export function CommandPalette() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: -12 }}
               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="pointer-events-auto w-full max-w-[740px]"
+              className="pointer-events-auto w-full max-w-[46.25rem]"
             >
               <Command
                 label="Command Palette"
@@ -492,7 +492,7 @@ export function CommandPalette() {
                     onValueChange={(v) => { if (!vimMode) setQuery(v); }}
                     onKeyDown={handleKeyDown}
                     placeholder={vimMode ? ':' : 'Search workspaces, projects, > commands, or ask AI...'}
-                    className="spotlight-input flex-1 min-w-0 bg-transparent border-0 outline-none focus:outline-none focus-visible:outline-none focus:ring-0 text-[15px] font-normal tracking-tight text-[var(--os-text)] placeholder:text-[var(--os-muted)]/75 caret-[var(--os-primary)]"
+                    className="spotlight-input flex-1 min-w-0 bg-transparent border-0 outline-none focus:outline-none focus-visible:outline-none focus:ring-0 text-[0.9375rem] font-normal tracking-tight text-[var(--os-text)] placeholder:text-[var(--os-muted)]/75 caret-[var(--os-primary)]"
                     autoComplete="off"
                     spellCheck={false}
                   />
@@ -503,7 +503,7 @@ export function CommandPalette() {
                       onClick={() => setQuery('')}
                       title="Clear search"
                       aria-label="Clear search"
-                      className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-white/5 hover:bg-white/10 text-[var(--os-muted)] hover:text-[var(--os-text)] transition-colors shrink-0"
+                      className="text-[0.6875rem] font-medium px-2 py-0.5 rounded-full bg-white/5 hover:bg-white/10 text-[var(--os-muted)] hover:text-[var(--os-text)] transition-colors shrink-0"
                     >
                       Clear
                     </button>
@@ -560,7 +560,7 @@ export function CommandPalette() {
                     </button>
                     {mode !== 'search' && (
                       <span
-                        className="hidden md:inline-flex text-[10px] font-medium px-2.5 py-1 rounded-full border border-[var(--os-glass-border)]"
+                        className="hidden md:inline-flex text-[0.625rem] font-medium px-2.5 py-1 rounded-full border border-[var(--os-glass-border)]"
                         style={{ background: 'var(--os-chip-1)', color: 'var(--os-primary)' }}
                       >
                         {MODE_LABELS[mode]}
@@ -593,7 +593,7 @@ export function CommandPalette() {
                     {/* Terminal Output */}
                     {terminalOutput.length > 0 && (
                       <div className="px-5 py-4 border-b border-[var(--os-glass-border)]">
-                        <div className="font-mono text-[11px] space-y-0.5">
+                        <div className="font-mono text-[0.6875rem] space-y-0.5">
                           {terminalOutput.map((line, i) => (
                             <div
                               key={i}
@@ -605,7 +605,7 @@ export function CommandPalette() {
                           ))}
                         </div>
                         {vimMode && (
-                          <div className="mt-1 text-[11px] font-mono text-[var(--os-muted)]">
+                          <div className="mt-1 text-[0.6875rem] font-mono text-[var(--os-muted)]">
                             :{vimBuffer}<span className="animate-blink" style={{ color: 'var(--os-primary)' }}>▋</span>
                           </div>
                         )}
@@ -623,7 +623,7 @@ export function CommandPalette() {
                       <div className="px-4 pt-4 pb-2 border-b border-[var(--os-glass-border)]">
                         <div className="flex items-center justify-between px-1 mb-2.5">
                           <span className="text-xs font-semibold text-[var(--os-text)]">Workspaces</span>
-                          <span className="text-[11px] text-[var(--os-muted)]">
+                          <span className="text-[0.6875rem] text-[var(--os-muted)]">
                             Click to switch or type <span style={{ color: 'var(--os-primary)' }}>help</span>
                           </span>
                         </div>
@@ -646,7 +646,7 @@ export function CommandPalette() {
                               >
                                 <div className="flex items-center justify-between w-full mb-2">
                                   <span
-                                    className="text-[10px] font-bold px-1.5 py-0.5 rounded-md"
+                                    className="text-[0.625rem] font-bold px-1.5 py-0.5 rounded-md"
                                     style={{
                                       background: isCurrent ? 'var(--os-primary)' : 'rgba(255,255,255,0.06)',
                                       color: isCurrent ? 'var(--os-primary-fg)' : 'var(--os-muted)',
@@ -664,7 +664,7 @@ export function CommandPalette() {
                                   <div className="text-xs font-semibold text-[var(--os-text)] leading-tight truncate">
                                     {tile.label}
                                   </div>
-                                  <div className="text-[10px] text-[var(--os-muted)] truncate">
+                                  <div className="text-[0.625rem] text-[var(--os-muted)] truncate">
                                     {tile.sub}
                                   </div>
                                 </div>
@@ -686,7 +686,7 @@ export function CommandPalette() {
                   </div>
 
                   {/* Footer */}
-                  <div className="flex items-center justify-between px-4 py-2.5 border-t border-[var(--os-glass-border)] text-[11px] text-[var(--os-muted)]">
+                  <div className="flex items-center justify-between px-4 py-2.5 border-t border-[var(--os-glass-border)] text-[0.6875rem] text-[var(--os-muted)]">
                     <div className="flex items-center gap-3 flex-wrap">
                       <span className="flex items-center gap-1"><ArrowUp size={10} /><ArrowDown size={10} /> navigate</span>
                       <span className="flex items-center gap-1"><CornerDownLeft size={10} /> open</span>

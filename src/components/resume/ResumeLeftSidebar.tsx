@@ -59,7 +59,7 @@ export function ResumeLeftSidebar() {
           
           {/* Export Animation Text */}
           {exportingLines.length > 0 && (
-            <div className="mt-3 bg-black/40 p-2 rounded border border-white/5 font-mono text-[9px] text-gray-400 space-y-1">
+            <div className="mt-3 bg-black/40 p-2 rounded border border-white/5 font-mono text-[0.5625rem] text-gray-400 space-y-1">
               {exportingLines.map((line, i) => (
                 <div key={i} className="animate-pulse">{line}</div>
               ))}
@@ -77,8 +77,8 @@ export function ResumeLeftSidebar() {
         <div className="space-y-2.5">
           {profileSummary.map(({ label, value, colorVar }) => (
             <div key={label} className="flex items-center justify-between border-b border-[var(--os-glass-border)] pb-2 last:border-0 last:pb-0">
-              <span className="text-[11px] text-[var(--os-muted)]">{label}</span>
-              <span className="text-[11px] font-medium" style={{ color: colorVar }}>{value}</span>
+              <span className="text-[0.6875rem] text-[var(--os-muted)]">{label}</span>
+              <span className="text-[0.6875rem] font-medium" style={{ color: colorVar }}>{value}</span>
             </div>
           ))}
         </div>
@@ -87,7 +87,7 @@ export function ResumeLeftSidebar() {
       {/* System Summary — boot-log style */}
       <div className="glass-card p-4 mt-auto">
         <div className="text-xs font-semibold text-[var(--os-muted)] mb-3">System summary</div>
-        <div className="terminal-window rounded-xl p-2.5 font-mono text-[10px] space-y-1.5">
+        <div className="terminal-window rounded-xl p-2.5 font-mono text-[0.625rem] space-y-1.5">
           {SYSTEM_SUMMARY_LINES.map((item, i) => (
             <div
               key={i}

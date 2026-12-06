@@ -29,7 +29,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           <div>
             <div className="flex items-center gap-3 flex-wrap">
               <h2 className="text-lg font-bold text-[var(--os-text)]">{project.name}</h2>
-              <span className="text-[10px] border border-[var(--os-glass-border)] text-[var(--os-muted)] px-2 py-0.5 rounded-full">
+              <span className="text-[0.625rem] border border-[var(--os-glass-border)] text-[var(--os-muted)] px-2 py-0.5 rounded-full">
                 {project.visibility}
               </span>
               {project.stars !== undefined && (

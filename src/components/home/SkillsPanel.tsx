@@ -69,7 +69,7 @@ export function SkillsPanel() {
       <div>
         <div className="flex items-center justify-between mb-3.5">
           <h2 className="text-base font-bold text-[var(--os-text)]">Core stack</h2>
-          <span className="text-[11px] text-[var(--os-muted)]">Repo-verified</span>
+          <span className="text-[0.6875rem] text-[var(--os-muted)]">Repo-verified</span>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
@@ -105,7 +105,7 @@ export function SkillsPanel() {
               <span
                 key={rawSkill}
                 style={pillStyle}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border transition-transform hover:scale-[1.03]"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[0.6875rem] font-medium border transition-transform hover:scale-[1.03]"
               >
                 <span className="text-xs opacity-90">{SKILL_ICONS[label] || SKILL_ICONS[rawSkill]}</span>
                 <span>{label}</span>
@@ -117,7 +117,7 @@ export function SkillsPanel() {
 
       {/* Compact Language Mix Monitor */}
       <div className="pt-3 border-t border-[var(--os-glass-border)]">
-        <div className="flex items-center justify-between text-[11px] text-[var(--os-muted)] mb-1.5">
+        <div className="flex items-center justify-between text-[0.6875rem] text-[var(--os-muted)] mb-1.5">
           <span>Language mix across 26 repos</span>
           <span className="text-[var(--os-text)] font-medium">TS 55% · Py 30% · SQL/C 15%</span>
         </div>

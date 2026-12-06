@@ -192,7 +192,7 @@ export function BinksOverlay() {
       <div ref={lyricsContainerRef} className="absolute inset-0 pointer-events-none z-20" />
 
       {/* Dismiss hint */}
-      <div className="absolute bottom-4 left-0 right-0 text-center text-[12px] text-white/60 font-mono z-30 uppercase tracking-[0.2em] font-semibold drop-shadow-md">
+      <div className="absolute bottom-4 left-0 right-0 text-center text-xs text-white/60 font-mono z-30 uppercase tracking-[0.2em] font-semibold drop-shadow-md">
         {t('Click anywhere to dismiss')}
       </div>
     </div>

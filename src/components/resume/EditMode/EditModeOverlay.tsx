@@ -76,7 +76,7 @@ function SortableProjectSlot({ id, proj, selectedRole, onRemove }: any) {
           </button>
         </div>
         <div className="flex items-center gap-2 mt-1">
-          <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold ${
+          <span className={`text-[0.5625rem] px-1.5 py-0.5 rounded-full font-bold ${
             proj.priorityTier === 1 ? 'bg-green-500/20 text-green-400' :
             proj.priorityTier === 2 ? 'bg-yellow-500/20 text-yellow-400' :
             'bg-gray-500/20 text-gray-400'
@@ -84,7 +84,7 @@ function SortableProjectSlot({ id, proj, selectedRole, onRemove }: any) {
             Tier {proj.priorityTier}
           </span>
           {proj.domain.slice(0, 2).map((d: any) => (
-            <span key={d} className="text-[9px] text-gray-500">{DOMAIN_LABELS[d as ProjectDomain]}</span>
+            <span key={d} className="text-[0.5625rem] text-gray-500">{DOMAIN_LABELS[d as ProjectDomain]}</span>
           ))}
         </div>
         <div className="mt-2">
@@ -99,7 +99,7 @@ function SortableProjectSlot({ id, proj, selectedRole, onRemove }: any) {
                 style={{ width: `${projAts.score}%` }}
               />
             </div>
-            <span className="text-[10px] font-mono text-gray-400">{projAts.score}%</span>
+            <span className="text-[0.625rem] font-mono text-gray-400">{projAts.score}%</span>
           </div>
         </div>
       </div>
@@ -369,7 +369,7 @@ export function EditModeOverlay() {
                     {Array.from({ length: Math.max(0, 3 - selectedProjectIds.length) }).map((_, index) => (
                       <div
                         key={`empty-${index}`}
-                        className="p-3 rounded-xl border transition-all min-h-[100px] bg-white/[0.02] border-dashed border-white/10 flex items-center justify-center text-[11px] text-gray-600 font-mono"
+                        className="p-3 rounded-xl border transition-all min-h-[100px] bg-white/[0.02] border-dashed border-white/10 flex items-center justify-center text-[0.6875rem] text-gray-600 font-mono"
                       >
                         Slot {selectedProjectIds.length + index + 1} — Drop a project here
                       </div>
@@ -387,7 +387,7 @@ export function EditModeOverlay() {
               <div className="flex flex-wrap gap-1.5 mb-4">
                 <button
                   onClick={clearFilters}
-                  className="text-[11px] px-3 py-1 rounded-full transition-all font-medium"
+                  className="text-[0.6875rem] px-3 py-1 rounded-full transition-all font-medium"
                   style={
                     activeFilter.length === 0
                       ? { backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)' }
@@ -400,7 +400,7 @@ export function EditModeOverlay() {
                   <button
                     key={domain}
                     onClick={() => toggleFilter(domain)}
-                    className="text-[11px] px-3 py-1 rounded-full transition-all font-medium"
+                    className="text-[0.6875rem] px-3 py-1 rounded-full transition-all font-medium"
                     style={
                       activeFilter.includes(domain)
                         ? { backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)' }
@@ -440,10 +440,10 @@ export function EditModeOverlay() {
                             <span className="text-xs font-bold text-[var(--os-text)] leading-tight">{proj.title}</span>
                           </div>
                         </div>
-                        <div className="text-[11px] text-[var(--os-muted)] mb-1 line-clamp-1">{proj.stack}</div>
-                        <div className="text-[10px] text-[var(--os-muted)] mb-2">{proj.date}</div>
+                        <div className="text-[0.6875rem] text-[var(--os-muted)] mb-1 line-clamp-1">{proj.stack}</div>
+                        <div className="text-[0.625rem] text-[var(--os-muted)] mb-2">{proj.date}</div>
                         <div className="flex items-center gap-1.5 mb-2 flex-wrap">
-                          <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold ${
+                          <span className={`text-[0.5625rem] px-1.5 py-0.5 rounded-full font-bold ${
                             proj.priorityTier === 1 ? 'bg-green-500/20 text-green-400' :
                             proj.priorityTier === 2 ? 'bg-yellow-500/20 text-yellow-400' :
                             'bg-gray-500/20 text-gray-400'
@@ -451,7 +451,7 @@ export function EditModeOverlay() {
                             Tier {proj.priorityTier}
                           </span>
                           {proj.domain.map(d => (
-                            <span key={d} className="text-[9px] bg-white/5 text-gray-500 px-1.5 py-0.5 rounded-full">
+                            <span key={d} className="text-[0.5625rem] bg-white/5 text-gray-500 px-1.5 py-0.5 rounded-full">
                               {DOMAIN_LABELS[d]}
                             </span>
                           ))}
@@ -468,13 +468,13 @@ export function EditModeOverlay() {
                               style={{ width: `${projAts.score}%` }}
                             />
                           </div>
-                          <span className="text-[9px] font-mono text-gray-500">ATS: {projAts.score}%</span>
+                          <span className="text-[0.5625rem] font-mono text-gray-500">ATS: {projAts.score}%</span>
                         </div>
                         {/* Action Button */}
                         <button
                           onClick={() => isSelected ? removeProject(proj.id) : addProject(proj.id)}
                           disabled={!isSelected && isFull}
-                          className="w-full text-[11px] py-1.5 rounded-full transition-all font-medium border"
+                          className="w-full text-[0.6875rem] py-1.5 rounded-full transition-all font-medium border"
                           style={
                             isSelected
                               ? { backgroundColor: 'var(--os-primary)', color: 'var(--os-primary-fg)', borderColor: 'transparent' }
@@ -521,7 +521,7 @@ export function EditModeOverlay() {
                   {atsResult.score}%
                 </span>
               </div>
-              <div className="flex items-center gap-4 text-[10px]">
+              <div className="flex items-center gap-4 text-[0.625rem]">
                 <span className="text-gray-400">Matched: {atsResult.matched.length} key terms</span>
                 {atsResult.missing.length > 0 && (
                   <span className="text-gray-500">Missing: {atsResult.missing.slice(0, 3).join(', ')}</span>
