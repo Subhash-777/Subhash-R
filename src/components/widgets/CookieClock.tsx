@@ -1,8 +1,6 @@
 'use client';
 import { useRef, useEffect } from 'react';
 import { useLiveClock } from '@/hooks/useLiveClock';
-import { useAppStore } from '@/store/app';
-import { getThemePreset } from '@/lib/theme/themeRegistry';
 
 const SCALLOPED_PATH = (() => {
   const cx = 100;
@@ -34,8 +32,6 @@ function describeArc(cx: number, cy: number, r: number, startAngle: number, endA
 
 export function CookieClock() {
   const { hours, minutes, seconds, ampm, date, month, hourDeg, minuteDeg, secondDeg } = useLiveClock();
-  const activeThemeId = useAppStore((s) => s.activeThemeId);
-  const preset = getThemePreset(activeThemeId);
 
   const frontRingRef = useRef<SVGPathElement>(null);
   const orbitGlowRef = useRef<SVGCircleElement>(null);
@@ -70,8 +66,8 @@ export function CookieClock() {
   }, []);
 
   return (
-    <div className="glass-card p-4 w-full flex flex-col items-center gap-3 select-none">
-      <div className="flex items-center justify-center gap-5 w-full">
+    <div className="glass-card px-5 py-4 w-full flex items-center justify-center select-none">
+      <div className="flex items-center justify-center gap-6 w-full">
         {/* Scalloped Analog + Digital Clock */}
         <div className="relative w-36 h-36 shrink-0">
           <svg viewBox="0 0 200 200" className="w-full h-full">
@@ -162,12 +158,6 @@ export function CookieClock() {
             <span className="text-[8px] text-[var(--os-muted)]">Month</span>
           </div>
         </div>
-      </div>
-
-      {/* Quote Pill */}
-      <div className="w-full py-1.5 px-3 rounded-full bg-white/5 border border-[var(--os-glass-border)] text-center text-[11px] text-[var(--os-muted)] truncate">
-        <span className="font-semibold" style={{ color: 'var(--os-secondary)' }}>99</span>{' '}
-        {preset.quote}
       </div>
     </div>
   );

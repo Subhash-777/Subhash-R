@@ -16,10 +16,10 @@ export default function Home() {
   const [desktopSideMode, setDesktopSideMode] = useState<'calendar' | 'terminal'>('calendar');
 
   return (
-    <div className="w-full h-full overflow-y-auto px-4 py-2 lg:py-3">
-      <div className="w-full max-w-[1380px] mx-auto lg:grid lg:grid-cols-[340px_1fr_360px] gap-6 lg:h-full lg:py-2 lg:px-4 items-stretch">
+    <div className="w-full h-full overflow-y-auto px-4 py-2 lg:py-3 flex flex-col">
+      <div className="w-full max-w-[1380px] mx-auto my-auto lg:grid lg:grid-cols-[340px_1fr_360px] gap-6 lg:py-2 lg:px-4 items-stretch">
         {/* --- DESKTOP LEFT COLUMN (Widgets) --- */}
-        <div className="hidden lg:flex flex-col w-full h-full justify-between gap-3 py-1">
+        <div className="hidden lg:flex flex-col w-full h-full justify-between gap-4 py-1">
           <CookieClock />
           <MusicPlayer />
           <div className="flex flex-col gap-2">
@@ -60,7 +60,7 @@ export default function Home() {
         </div>
 
         {/* --- DESKTOP RIGHT COLUMN (Identity & Core Stack) --- */}
-        <div className="hidden lg:flex flex-col gap-4 w-full h-full py-1">
+        <div className="hidden lg:flex flex-col justify-between gap-4 w-full h-full py-1">
           <WhoamiCard />
           <SkillsPanel />
         </div>
