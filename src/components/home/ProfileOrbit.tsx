@@ -41,7 +41,7 @@ export function ProfileOrbit() {
       />
 
       {/* Portrait Cutout */}
-      <div className="relative z-10 flex items-center justify-center pointer-events-none w-[290px] h-[310px] sm:w-[395px] sm:h-[425px] lg:w-[505px] lg:h-[550px] translate-y-1 lg:translate-y-2">
+      <div className="relative z-10 flex items-center justify-center pointer-events-none w-[290px] h-[310px] sm:w-[395px] sm:h-[425px] lg:w-[435px] lg:h-[510px] xl:w-[505px] xl:h-[550px] translate-y-1 lg:translate-y-2">
         <Image
           src="/images/profile.png"
           alt="Subhash R"

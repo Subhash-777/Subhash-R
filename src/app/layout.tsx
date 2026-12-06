@@ -3,7 +3,8 @@ import '../styles/globals.css';
 import { ThemeProvider } from '@/components/shell/ThemeProvider';
 import { WallpaperBackdrop } from '@/components/shell/WallpaperBackdrop';
 import { Taskbar } from '@/components/shell/Taskbar';
-import { AppRail } from '@/components/shell/AppRail';
+import { LeftSocialRail } from '@/components/shell/LeftSocialRail';
+import { RightNavRail } from '@/components/shell/RightNavRail';
 import { BottomDock } from '@/components/shell/BottomDock';
 import { PageTransition } from '@/components/shell/PageTransition';
 import { BootGate } from '@/components/boot/BootGate';
@@ -51,7 +52,8 @@ export default function RootLayout({
                 <PageTransition>{children}</PageTransition>
               </main>
 
-              <AppRail />
+              <LeftSocialRail />
+              <RightNavRail />
               <BottomDock />
               <WorkspaceOverlayManager />
             </PaletteProvider>
