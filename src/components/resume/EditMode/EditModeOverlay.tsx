@@ -1,5 +1,6 @@
 'use client';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Zap, Eye, Download, ChevronDown, Pencil, Copy, Check, ExternalLink, CheckCircle2, RefreshCw } from 'lucide-react';
 import { useAppStore } from '@/store/app';
@@ -133,10 +134,27 @@ export function EditModeOverlay() {
     }
   };
 
+  const [mounted, setMounted] = useState(false);
   const [isRoleDropdownOpen, setIsRoleDropdownOpen] = useState(false);
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [copied, setCopied] = useState(false);
   const { exportPDF, isExporting, exportingLines } = useExportPDF();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isEditModeOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        closeEditMode();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isEditModeOpen, closeEditMode]);
   const handleExport = () => exportPDF(selectedProjects as any, selectedRole, customRoleTitle);
 
   const selectedProjects = useMemo(() =>
@@ -194,12 +212,14 @@ export function EditModeOverlay() {
     form.submit();
     document.body.removeChild(form);
   };
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {isEditModeOpen && (
         <motion.div
-          className="fixed inset-0 z-50 backdrop-blur-xl flex flex-col"
-          style={{ background: 'color-mix(in srgb, var(--os-base) 92%, transparent)' }}
+          className="fixed inset-0 z-[80] backdrop-blur-xl flex flex-col"
+          style={{ background: 'color-mix(in srgb, var(--os-base) 95%, transparent)' }}
           variants={overlayVariants}
           initial="hidden"
           animate="visible"
@@ -233,9 +253,11 @@ export function EditModeOverlay() {
                 Open in Overleaf
               </button>
               <button
+                type="button"
                 onClick={closeEditMode}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--os-muted)] hover:text-[var(--os-text)] hover:bg-white/10 transition-colors"
+                className="w-9 h-9 rounded-full border border-[var(--os-glass-border)] bg-white/5 flex items-center justify-center text-[var(--os-muted)] hover:text-[var(--os-text)] hover:bg-white/15 transition-colors cursor-pointer"
                 aria-label="Close resume editor"
+                title="Close (Esc)"
               >
                 <X size={16} />
               </button>
@@ -552,6 +574,7 @@ export function EditModeOverlay() {
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
